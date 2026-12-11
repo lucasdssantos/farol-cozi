@@ -7,7 +7,7 @@
 <meta name="claude:search" content="Tela de oportunidades de um painel comercial chamado Farol, com menu lateral vinho, abas Para hoje, Ação agora, Toda a carteira e Prospects, cartões de cidades e uma tabela de clientes com status, oportunidade, motivo, última compra e botão de rota. Dá para buscar, filtrar, ordenar, paginar e montar uma rota de visitas. Parecido com um CRM de carteira de clientes.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Figtree:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
 <style>
 /* Layout: sidebar vinho fixa à esquerda, área principal com cabeçalho, abas, cartões de cidade e tabela. */
@@ -21,7 +21,7 @@
 }
 *{box-sizing:border-box}
 html,body{height:100%;margin:0}
-body{font-family:var(--font-ui);background:var(--bg);color:var(--ink);font-size:14px;line-height:1.35}
+body{font-family:var(--font-ui);background:#fffdfa;color:#251818;font-size:14px;line-height:1.35}
 button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:2px solid var(--red);outline-offset:2px}
 .app{display:flex;height:100%}
@@ -41,7 +41,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .ver{padding:10px 18px 0;font-size:10px;color:#c58a8a}
 
 /* Main */
-.main{flex:1;min-width:0;display:flex;flex-direction:column}
+.main{flex:1;min-width:0;display:flex;flex-direction:column;--bg:#f6f4f3;--line:#e8e4e2;--ink:#201a19;--mute:#7b7370;--font-ui:'Figtree',system-ui,sans-serif;font-family:var(--font-ui);font-size:13px;background:var(--bg);color:var(--ink)}
 .top{height:46px;flex:none;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;padding:0 16px}
 .ico-btn{width:28px;height:28px;border:0;background:none;border-radius:6px;display:grid;place-items:center;color:var(--mute)}
 .ico-btn:hover{background:var(--bg)}
@@ -77,7 +77,7 @@ select.btn{padding-right:6px;appearance:auto}
 .phd button.toggle{border:0;background:none;display:flex;align-items:center;gap:6px;font-weight:600;font-size:12px;padding:0}
 .phd small{color:var(--mute);font-size:11px}
 .chev{font-size:14px;transition:transform .15s}
-.collapsed .chev{transform:rotate(-90deg)}
+.collapsed .chev{font-size:14px;transition:transform .15s}
 .chips{display:flex;gap:4px;margin-left:auto}
 .chip{border:1px solid var(--line);background:#fff;border-radius:6px;padding:3px 9px;font-size:11px;font-weight:600;color:#4a4240}
 .chip.on{background:var(--bg);border-color:#cfc8c5;color:var(--ink)}
@@ -86,7 +86,7 @@ select.btn{padding-right:6px;appearance:auto}
 .city:hover{border-color:#d7b6b7}
 .city.on{border-color:var(--red);background:var(--red-soft)}
 .city b{display:block;font-size:12px;margin-bottom:3px}
-.city .n{font-family:var(--font-display);font-size:22px;font-weight:700;letter-spacing:-.5px}
+.city .n{font-size:22px;font-weight:700;letter-spacing:-.5px}
 .city .n span{font-size:10.5px;font-weight:500;color:var(--mute);letter-spacing:0;margin-left:3px}
 .city .m{font-size:10.5px;color:var(--mute);margin-top:3px}
 .city .m strong{color:var(--ink)}
@@ -105,7 +105,7 @@ select.btn{padding-right:6px;appearance:auto}
 .show span{color:var(--mute)}
 .show b{display:inline-block;margin-right:5px}
 .tw{overflow-x:auto}
-table{width:100%;border-collapse:collapse;min-width:980px}
+table{width:100%;border-collapse:collapse;min-width:900px}
 th{font-size:11px;color:var(--mute);font-weight:600;text-align:left;padding:10px 12px;white-space:nowrap;border-bottom:1px solid var(--line)}
 th button{border:0;background:none;padding:0;font:inherit;color:inherit;display:inline-flex;gap:3px;align-items:center}
 th button:hover{color:var(--ink)}
@@ -118,15 +118,15 @@ tbody tr:hover{background:#fcfaf9}
 .st{display:flex;align-items:center;gap:6px;font-size:11.5px;white-space:nowrap}
 .st i{width:7px;height:7px;border-radius:50%}
 .st small{color:var(--mute)}
-.tag{display:inline-block;border-radius:6px;padding:3px 8px;font-size:11px;font-weight:600;white-space:nowrap}
-.t-Reativar{background:#fee2e2;color:#991b1b;border:1px solid #fecaca}
-.t-Comprou{background:#d1fae5;color:#065f46;border:1px solid #a7f3d0}
-.t-Acompanhar{background:#dbeafe;color:#1e40af;border:1px solid #bfdbfe}
-.t-Priorizar{background:#dcfce7;color:#166534;border:1px solid #bbf7d0}
-.t-Retomada{background:#fef3c7;color:#92400e;border:1px solid #fde68a}
-.why{font-size:10.5px;line-height:1.35;min-width:200px}
-.why .a{color:#b45309;font-weight:600}
-.why .b{color:var(--ink);font-weight:600;font-size:11.5px}
+.tag{display:inline-block;border-radius:5px;padding:3px 8px;font-size:11px;font-weight:600;white-space:nowrap}
+.t-Reativar{background:var(--red-soft);color:#b91c1c}
+.t-Comprou{background:#e3f6ea;color:var(--green)}
+.t-Acompanhar{background:#e4edff;color:var(--blue)}
+.t-Priorizar{background:#fef3c7;color:var(--amber)}
+.t-Retomada{background:#ffedd5;color:var(--orange)}
+.why{font-size:10.5px;line-height:1.35;min-width:170px}
+.why .a{color:var(--orange);font-weight:500}
+.why .b{color:var(--orange);font-weight:700;font-size:11.5px}
 .why .c{color:var(--mute)}
 .num{font-variant-numeric:tabular-nums;font-size:11.5px}
 .rota{border:1px solid #e0b8b9;background:#fff;color:var(--red);border-radius:6px;height:26px;padding:0 9px;font-size:11px;font-weight:600;display:inline-flex;align-items:center;gap:5px}
@@ -281,7 +281,7 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 const fmtV=v=>v?(v>=1000?`R$ ${Math.round(v/1000)} mil`:`R$ ${Math.round(v)}`):'—';
 const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
 
-const STC={Frio:'#b9b0aa',Ativo:'#16a34a',Morno:'#f59e0b',Quente:'#f97316',Prospect:'#b9b0aa'};
+const STC={Frio:'#60a5fa',Ativo:'#22c55e',Morno:'#eab308',Quente:'#f97316',Prospect:'#a8a29e'};
 const OPPC={'Reativar':'Reativar','Comprou recentemente':'Comprou','Acompanhar':'Acompanhar','Priorizar':'Priorizar','Retomada provável':'Retomada'};
 
 /* ---------- navegação lateral ---------- */
