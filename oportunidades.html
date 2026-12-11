@@ -39,7 +39,7 @@ button{cursor:pointer;touch-action:manipulation}
 .app{display:flex;height:100%}
 
 /* Sidebar */
-.side{width:256px;transition:width .18s;flex:none;background:var(--wine);color:var(--side-ink);display:flex;flex-direction:column;overflow-y:auto;padding:0 0 12px}
+.side{width:232px;transition:width .18s;flex:none;background:var(--wine);color:var(--side-ink);display:flex;flex-direction:column;overflow-y:auto;padding:0 0 12px}
 .brand{display:flex;align-items:center;gap:8px;height:var(--top-h);flex:none;margin-bottom:8px;padding:0 16px;font-family:var(--font-display);font-weight:700;font-size:16px;color:var(--on-accent)}
 .brand svg{width:20px;height:32px;flex:none}
 .brand .c{color:var(--side-accent)}
@@ -54,7 +54,7 @@ button{cursor:pointer;touch-action:manipulation}
 .nav .badge{margin-left:auto;background:var(--red);color:var(--on-accent);border-radius:99px;font-size:11px;min-width:18px;height:18px;display:grid;place-items:center;font-weight:700}
 .side .sp{flex:1;min-height:12px}
 .side.off{transform:translateX(-100%);visibility:hidden;transition:transform .2s,visibility 0s .2s}
-.side.rail{width:56px;overflow-x:hidden}
+.side.rail{width:48px;overflow-x:hidden}
 .side.rail .brand{justify-content:center;padding:0}
 .side.rail .brand>span,.side.rail .lb,.side.rail .ver{display:none}
 .side.rail .sec{font-size:0;line-height:0;height:0;padding:0;margin:8px 12px;border-top:1px solid var(--side-rule);overflow:hidden}
@@ -84,7 +84,7 @@ button{cursor:pointer;touch-action:manipulation}
 .scroll.has-rb{scroll-padding-bottom:128px}
 .scroll.has-rb{padding-bottom:92px}
 .scroll.has-rb .pag{bottom:-18px}
-.wrap{width:100%;max-width:1680px;margin-inline:auto}
+.wrap{width:100%;max-width:1360px;margin-inline:auto}
 
 /* Tabs + toolbar */
 .bar{display:flex;align-items:center;justify-content:space-between;gap:var(--s-2) var(--s-3);flex-wrap:wrap;margin-bottom:var(--s-3)}
@@ -249,7 +249,7 @@ html.no-icons .ico-btn[data-fb],html.no-icons .seg button[data-fb]{width:auto;mi
 html.no-icons .search input{padding-left:10px}
 html.no-icons .side.rail .nav a::before,html.no-icons .side.rail .nav button::before{content:attr(data-ab);font-size:12px;font-weight:700}
 @media(max-width:900px){
-  .app{padding-left:56px}
+  .app{padding-left:48px}
   .side{position:fixed;inset:0 auto 0 0;z-index:50}
   .side:not(.rail){box-shadow:0 0 40px rgba(0,0,0,.35)}
   .upd .long,.upd .ago{display:none}
@@ -588,7 +588,7 @@ const PREF='farol-menu';
 const getPref=()=>{try{return localStorage.getItem(PREF)}catch(_){return null}};
 const setPref=v=>{try{localStorage.setItem(PREF,v)}catch(_){}};
 const pq=matchMedia('(max-width:600px)');
-const initOpen=()=>mq.matches?false:(getPref()?getPref()!=='rail':innerWidth>=1440);
+const initOpen=()=>mq.matches?false:getPref()==='open';
 let sideOpen=initOpen();
 function applySide(){
   side.classList.toggle('rail',!sideOpen&&!pq.matches);
