@@ -464,8 +464,8 @@ html.no-icons .side.rail .nav a::before,html.no-icons .side.rail .nav button::be
               <th scope="col" class="c-st">Status</th>
               <th scope="col" class="c-opp"><span class="thl">Oportunidade <button type="button" class="info" aria-label="Sobre a classificação de oportunidade: sugerida pelo Farol" title="Classificação sugerida pelo Farol"><i class="ph ph-info" aria-hidden="true"></i></button></span></th>
               <th scope="col" aria-sort="none" class="c-why"><button data-s="why">Por que agora <span class="ar" data-a="why"></span></button></th>
-              <th scope="col" class="r c-last" aria-sort="none"><button data-s="last">Última compra <span class="ar" data-a="last"></span></button></th>
-              <th scope="col" class="r c-v" aria-sort="none"><button data-s="v">Compras 180d <span class="ar" data-a="v"></span></button></th>
+              <th scope="col" class="c-last" aria-sort="none"><button data-s="last">Última compra <span class="ar" data-a="last"></span></button></th>
+              <th scope="col" class="c-v" aria-sort="none"><button data-s="v">Compras 180d <span class="ar" data-a="v"></span></button></th>
               <th scope="col" class="c-rota"><span class="sr-only">Rota</span></th><th scope="col" class="c-more"><span class="sr-only">Mais ações</span></th>
             </tr></thead>
             <tbody id="tb"></tbody>
@@ -629,7 +629,7 @@ function draw(){
   ['#act','#actM'].forEach(id=>{const a=$(id);a.hidden=!fl.length;a.innerHTML=actH});
   document.querySelectorAll('.ar').forEach(a=>a.innerHTML=`<i class="ph ph-${S.sort.k===a.dataset.a?(S.sort.dir>0?'caret-up':'caret-down'):'caret-up-down'}" aria-hidden="true"></i>`);
   const none='<tr><td colspan="8"><div class="empty">Nenhum cliente com esses filtros. Limpe a busca ou escolha outra cidade.</div></td></tr>';
-  $('#tb').innerHTML=slice.length?slice.map(x=>{const c=rowCells(x);return `<tr data-id="${x.id}"><td>${c.emp}</td><td>${c.st}</td><td>${c.opp}</td><td>${c.why}</td><td class="r num">${x.last}${x.lastNote?`<div class="note">${esc(x.lastNote)}</div>`:''}</td><td class="r num" title="${x.v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'})}">${fmtV(x.v)}</td><td class="r">${c.btn}</td><td>${c.kb}</td></tr>`}).join(''):none;
+  $('#tb').innerHTML=slice.length?slice.map(x=>{const c=rowCells(x);return `<tr data-id="${x.id}"><td>${c.emp}</td><td>${c.st}</td><td>${c.opp}</td><td>${c.why}</td><td class="num">${x.last}${x.lastNote?`<div class="note">${esc(x.lastNote)}</div>`:''}</td><td class="num" title="${x.v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'})}">${fmtV(x.v)}</td><td class="r">${c.btn}</td><td>${c.kb}</td></tr>`}).join(''):none;
   $('#grid').innerHTML=slice.map(x=>{const c=rowCells(x);return `<div class="rc"><div class="h">${c.emp}${c.kb}</div><div class="st">${c.st}${c.opp}</div>${c.why}<div class="f"><span>Última: ${x.last} · ${fmtV(x.v)}</span>${c.btn}</div></div>`}).join('')||'<div class="empty">Nenhum cliente com esses filtros.</div>';
   $('#pag').innerHTML=`<button type="button" id="pp" ${S.page<=1?'disabled':''}><i class="ph ph-caret-left" aria-hidden="true"></i>Anterior</button><span>Página ${S.page} de ${pages}</span><button type="button" id="pn" ${S.page>=pages?'disabled':''}>Próximo<i class="ph ph-caret-right" aria-hidden="true"></i></button>`;
   const mp=S.view==='map';
