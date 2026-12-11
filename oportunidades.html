@@ -8,17 +8,17 @@
 <meta name="claude:search" content="Tela de oportunidades de um painel comercial chamado Farol, com menu lateral vinho, abas Para hoje, Ação agora, Toda a carteira e Prospects, cartões de cidades e uma tabela de clientes com status, oportunidade, motivo, última compra e botão de rota. Dá para buscar, filtrar, ordenar, paginar e montar uma rota de visitas. Parecido com um CRM de carteira de clientes.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Figtree:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css" onerror="document.documentElement.classList.add('no-icons')">
 <style>
 /* Layout: sidebar vinho fixa à esquerda, área principal com cabeçalho, abas, cartões de cidade e tabela. */
 :root{
   --wine:#7f1d1d; --wine-2:#901f1f; --red:#dc2626; --red-soft:#fef2f2;
-  --ink:#251818; --mute:#7e6f67; --line:#f1e4d5; --bg:#fffdfa; --card:#ffffff; --muted-bg:#fbf4ea;
-  --ink-2:#4a4240; --line-strong:#cfc8c5; --red-line:#e4b4b5; --paper:#fffdfa; --text:#251818;
+  --ink:#201a19; --ink-2:#4a4240; --mute:#6f6761; --line:#e8e4e2; --line-soft:#f0edeb; --line-strong:#cfc8c5; --red-line:#e4b4b5;
+  --bg:#f6f4f3; --row-hover:#fcfaf9; --card:#ffffff; --muted-bg:#fbf4ea; --paper:#fffdfa; --text:#251818;
   --orange:#c2410c; --green:#15803d; --blue:#2563eb; --amber:#b45309;
-  --font-ui:'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
-  --font-display:'Space Grotesk','DM Sans',system-ui,sans-serif;
+  --font-ui:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --font-display:'Space Grotesk','Figtree',system-ui,sans-serif;
   color-scheme:light;
 }
 *{box-sizing:border-box}
@@ -51,7 +51,7 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 .ver{padding:10px 18px 0;font-size:12px;color:#e8c4c4}
 
 /* Main */
-.main{flex:1;min-width:0;display:flex;flex-direction:column;--bg:#f6f4f3;--line:#e8e4e2;--ink:#201a19;--mute:#6f6761;--font-ui:'Figtree',system-ui,sans-serif;font-family:var(--font-ui);font-size:13px;background:var(--bg);color:var(--ink)}
+.main{flex:1;min-width:0;display:flex;flex-direction:column;font-family:var(--font-ui);font-size:13px;background:var(--bg);color:var(--ink)}
 .top{height:46px;flex:none;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;padding:0 16px}
 .ico-btn{width:28px;height:28px;border:0;background:none;border-radius:6px;display:grid;place-items:center;color:var(--mute)}
 .ico-btn:hover{background:var(--bg)}
@@ -119,6 +119,8 @@ select.btn{padding-right:6px;appearance:auto;background-color:#fff;color:var(--i
 .tbl{background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}
 .filt{display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid var(--line);flex-wrap:wrap}
 .filt label{color:var(--mute);font-size:12px}
+.sortwrap{display:none;align-items:center;gap:6px;margin-left:auto}
+.cards .sortwrap{display:flex}
 .pills{display:flex;gap:4px}
 .pill{border:1px solid var(--line);background:#fff;border-radius:6px;padding:4px 10px;font-size:12px;font-weight:600}
 .pill:not(.on):hover{background:var(--muted-bg)}
@@ -132,16 +134,16 @@ th{font-size:12px;color:var(--mute);font-weight:600;text-align:left;padding:10px
 th button{border:0;background:none;padding:4px 2px;min-height:24px;font:inherit;color:inherit;display:inline-flex;gap:3px;align-items:center}
 th button:hover{color:var(--ink)}
 th.r,td.r{text-align:right}
-td{padding:9px 12px;border-bottom:1px solid #f0edeb;vertical-align:middle}
-tbody tr:hover{background:#fcfaf9}
-.emp .en{display:block;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.01em;max-width:290px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+td{padding:9px 12px;border-bottom:1px solid var(--line-soft);vertical-align:middle}
+tbody tr:hover{background:var(--row-hover)}
+.emp .en{display:block;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.01em;max-width:300px;overflow-wrap:anywhere}
 .emp .en i{font-size:12px;color:var(--mute);margin-left:4px;vertical-align:-1px}
 .emp small{color:var(--mute);font-size:12px}
 .emp .cod{margin-right:6px}
 .st{display:flex;align-items:center;gap:6px;font-size:12px;white-space:nowrap}
-.st .dot{width:7px;height:7px;border-radius:50%;flex:none}
+.st .dot{width:8px;height:8px;border-radius:50%;flex:none}
 .st small{color:var(--mute)}
-.tag{display:inline-block;border-radius:5px;padding:3px 8px;font-size:12px;font-weight:600;white-space:nowrap}
+.tag{display:inline-flex;align-items:center;gap:4px;border-radius:5px;padding:3px 8px;font-size:12px;font-weight:600;white-space:nowrap}
 .t-Reativar{background:var(--red-soft);color:#b91c1c}
 .t-Comprou{background:#e3f6ea;color:#166534}
 .t-Acompanhar{background:#e4edff;color:#1e40af}
@@ -202,6 +204,10 @@ dialog::backdrop{background:rgba(30,10,10,.45)}
 .info{border:0;background:none;padding:2px;margin-left:2px;color:var(--mute);border-radius:4px;vertical-align:middle;min-height:24px;min-width:24px}
 .info:hover{color:var(--ink)}
 .lbl{color:var(--mute);font-size:12px}
+html.no-icons .ph{display:none}
+html.no-icons .ico-btn[data-fb]::after,html.no-icons .seg button[data-fb]::after{content:attr(data-fb);font-size:12px;font-weight:600}
+html.no-icons .ico-btn[data-fb],html.no-icons .seg button[data-fb]{width:auto;min-width:28px;padding:0 8px}
+html.no-icons .search input{padding-left:10px}
 @media(max-width:900px){
   .side{position:fixed;inset:0 auto 0 0;z-index:50;transform:translateX(-100%);visibility:hidden;transition:transform .2s,visibility 0s .2s}
   .side.open{transform:none;visibility:visible;transition:transform .2s,visibility 0s}
@@ -233,7 +239,7 @@ dialog::backdrop{background:rgba(30,10,10,.45)}
 
   <div class="main">
     <header class="top">
-      <button class="ico-btn" id="menuBtn" aria-label="Alternar menu" aria-controls="side" aria-expanded="true" title="Alternar menu"><i class="ph ph-sidebar-simple" aria-hidden="true"></i></button>
+      <button class="ico-btn" id="menuBtn" data-fb="Menu" aria-label="Alternar menu" aria-controls="side" aria-expanded="true" title="Alternar menu"><i class="ph ph-sidebar-simple" aria-hidden="true"></i></button>
       <div class="search">
         <i class="ph ph-magnifying-glass" aria-hidden="true"></i>
         <input id="q" name="q" type="search" placeholder="Cidade, CNPJ, nome ou código…" aria-label="Buscar cliente" autocomplete="off" spellcheck="false">
@@ -247,11 +253,11 @@ dialog::backdrop{background:rgba(30,10,10,.45)}
       <div class="bar">
         <div class="tabs" id="tabs" role="group" aria-label="Visão da carteira"></div>
         <div class="sp"></div>
-        <button class="btn" id="exp" title="Copia a lista filtrada em CSV"><i class="ph ph-download-simple" aria-hidden="true"></i>Exportar</button>
+        <button class="btn" id="exp" title="Copia a lista filtrada em formato CSV"><i class="ph ph-copy" aria-hidden="true"></i>Copiar CSV</button>
         <select class="btn" id="cons" name="consultor" aria-label="Consultor"></select>
         <div class="seg" role="group" aria-label="Visualização">
-          <button id="vList" class="on" aria-label="Lista" aria-pressed="true" title="Lista"><i class="ph ph-list-bullets" aria-hidden="true"></i></button>
-          <button id="vCard" aria-label="Cartões" aria-pressed="false" title="Cartões"><i class="ph ph-squares-four" aria-hidden="true"></i></button>
+          <button id="vList" class="on" data-fb="Lista" aria-label="Lista" aria-pressed="true" title="Lista"><i class="ph ph-list-bullets" aria-hidden="true"></i></button>
+          <button id="vCard" data-fb="Cartões" aria-label="Cartões" aria-pressed="false" title="Cartões"><i class="ph ph-squares-four" aria-hidden="true"></i></button>
         </div>
       </div>
 
@@ -268,6 +274,7 @@ dialog::backdrop{background:rgba(30,10,10,.45)}
         <div class="filt">
           <span id="sitL" class="lbl">Situação:</span>
           <div class="pills" id="sit" role="group" aria-labelledby="sitL"></div>
+          <label class="sortwrap" for="sortSel">Ordenar por <select id="sortSel" name="ordem" class="btn"><option value="">Padrão</option><option value="n:1">Empresa (A–Z)</option><option value="why:-1">Mais parado</option><option value="last:-1">Última compra</option><option value="v:-1">Maior compra 180d</option></select></label>
         </div>
         <h2 class="sr-only">Clientes</h2>
         <div class="show" id="show" aria-live="polite" aria-atomic="true"></div>
@@ -335,14 +342,15 @@ const nfBRL=new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'});
 const fmtV=v=>v?(v>=1000?`R$ ${nfInt.format(Math.round(v/1000))} mil`:`R$ ${nfInt.format(Math.round(v))}`):'—';
 const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
 
-const STC={Frio:'#60a5fa',Ativo:'#22c55e',Morno:'#eab308',Quente:'#f97316',Prospect:'#a8a29e'};
+const STC={Frio:'#3b82f6',Ativo:'#16a34a',Morno:'#d97706',Quente:'#ea580c',Prospect:'#78716c'};
+const OPPI={'Reativar':'arrow-counter-clockwise','Comprou recentemente':'check-circle','Acompanhar':'eye','Priorizar':'flag','Retomada provável':'arrows-clockwise'};
 const OPPC={'Reativar':'Reativar','Comprou recentemente':'Comprou','Acompanhar':'Acompanhar','Priorizar':'Priorizar','Retomada provável':'Retomada'};
 
 /* ---------- navegação lateral ---------- */
 const ic={a:'sparkle',b:'squares-four',c:'target',d:'map-trifold',e:'chart-bar',f:'users-three',g:'presentation-chart',h:'truck',i:'file-text',j:'calendar-x',k:'path',l:'chat-circle-text',m:'megaphone',p:'sliders-horizontal',q:'sign-out',r:'bell',s:'download-simple',t:'package',u:'snowflake',v:'chart-line-up',w:'whatsapp-logo',x:'identification-card',y:'gear'};
 const NAV=[
  ['Gestão Comercial',[['a','Copiloto | IA'],['b','Panorama da Carteira'],['c','Oportunidades',1],['d','Previsão por Cidade'],['e','Resultado da Carteira'],['f','Gestão de Consultores'],['g','Painel da Equipe'],['h','Fechamento de cargas'],['i','Relatórios'],['j','Afastamentos',0,1],['k','Controle de Rotas']]],
- ['S&OP',[['v','Previsão de Demanda x Estoq…'],['t','Saída de linha'],['u','Capital de giro congelado'],['p','Configuração de cobertura']]],
+ ['S&OP',[['v','Previsão de Demanda x Estoque'],['t','Saída de linha'],['u','Capital de giro congelado'],['p','Configuração de cobertura']]],
  ['CX & Marketing',[['l','Atendimento'],['m','Campanhas'],['w','Analytics WhatsApp'],['x','Perfil de Clientes']]]
 ];
 const NAV2=[['s','Instalar o Farol'],['r','Ativar notificações'],['y','Configurações'],['q','Sair']];
@@ -394,10 +402,10 @@ function rowCells(x){
   return {
     emp:`<div class="emp"><span class="en" title="${esc(x.n)}">${esc(x.n)}${x.g?grpIco:''}</span><small><span class="cod">cód. ${esc(x.cod)}</span>${esc(x.city)} · ${x.uf}</small></div>`,
     st:`<div class="st"><span class="dot" aria-hidden="true" style="background:${STC[x.st]}"></span>${x.st}<small>· ${esc(x.stSub)}</small></div>`,
-    opp:`<span class="tag t-${OPPC[x.opp]}">${x.opp}</span>`,
+    opp:`<span class="tag t-${OPPC[x.opp]}"><i class="ph ph-${OPPI[x.opp]}" aria-hidden="true"></i>${x.opp}</span>`,
     why:`<div class="why"><div class="a">${esc(x.l1)}</div><div class="b">${esc(x.l2)}</div><div class="c">${esc(x.l3)}</div></div>`,
     btn:`<button type="button" class="rota ${on?'on':''}" data-r="${x.id}" aria-pressed="${on}" aria-label="Rota: ${esc(x.n)}"><i class="ph ph-${on?'check-circle':'path'}" aria-hidden="true"></i>Rota</button>`,
-    kb:`<div class="kebab"><button type="button" class="ico-btn" data-m="${x.id}" aria-label="Mais ações: ${esc(x.n)}" aria-haspopup="menu" aria-expanded="false"><i class="ph ph-dots-three-vertical" aria-hidden="true"></i></button></div>`
+    kb:`<div class="kebab"><button type="button" class="ico-btn" data-fb="Mais" data-m="${x.id}" aria-label="Mais ações: ${esc(x.n)}" aria-haspopup="menu" aria-expanded="false"><i class="ph ph-dots-three-vertical" aria-hidden="true"></i></button></div>`
   };
 }
 function focusKey(){const a=document.activeElement;if(!a||a===document.body||a.id==='q')return null;
@@ -425,6 +433,7 @@ function draw(){
   $('#pag').innerHTML=`<button type="button" id="pp" ${S.page<=1?'disabled':''}><i class="ph ph-caret-left" aria-hidden="true"></i>Anterior</button><span>Página ${S.page} de ${pages}</span><button type="button" id="pn" ${S.page>=pages?'disabled':''}>Próximo<i class="ph ph-caret-right" aria-hidden="true"></i></button>`;
   $('#tbl').classList.toggle('cards',S.view==='card');
   $('#vList').classList.toggle('on',S.view==='list');$('#vCard').classList.toggle('on',S.view==='card');
+  $('#sortSel').value=S.sort.k?S.sort.k+':'+S.sort.dir:'';
   $('#vList').setAttribute('aria-pressed',S.view==='list');$('#vCard').setAttribute('aria-pressed',S.view==='card');
   document.querySelectorAll('thead th').forEach(th=>{const b=th.querySelector('[data-s]');if(b)th.setAttribute('aria-sort',S.sort.k===b.dataset.s?(S.sort.dir>0?'ascending':'descending'):'none')});
   const n=S.route.size;
@@ -432,7 +441,7 @@ function draw(){
   $('#rb').classList.toggle('show',n>0);
 }
 
-if(matchMedia('(max-width:700px)').matches)S.view='card';
+if(matchMedia('(max-width:700px)').matches){S.view='card';$('#onde').classList.add('collapsed');$('#ondeT').setAttribute('aria-expanded','false')}
 
 /* ---------- eventos ---------- */
 $('#cons').innerHTML=CONSULTORES.map((c,i)=>`<option value="${i}">${c}</option>`).join('');
@@ -445,6 +454,7 @@ $('#cities').addEventListener('click',e=>{const b=e.target.closest('[data-k]');i
 $('#ondeT').addEventListener('click',()=>{const p=$('#onde');p.classList.toggle('collapsed');$('#ondeT').setAttribute('aria-expanded',!p.classList.contains('collapsed'))});
 document.querySelectorAll('th [data-s]').forEach(b=>b.addEventListener('click',()=>{
   const k=b.dataset.s; S.sort=S.sort.k===k?{k,dir:-S.sort.dir}:{k,dir:k==='n'?1:-1};render()}));
+$('#sortSel').addEventListener('change',e=>{const v=e.target.value;S.sort=v?{k:v.split(':')[0],dir:+v.split(':')[1]}:{k:null,dir:1};S.page=1;render()});
 $('#vList').onclick=()=>{S.view='list';render()};
 $('#vCard').onclick=()=>{S.view='card';render()};
 $('#tbl').addEventListener('click',e=>{
@@ -529,6 +539,7 @@ let tt;function toast(m,undo){
   t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),undo?6000:2400);
 }
 render();
+document.fonts.load('16px Phosphor').then(f=>{if(!f.length)document.documentElement.classList.add('no-icons')},()=>document.documentElement.classList.add('no-icons'));
 </script>
 </body>
 </html>
