@@ -126,7 +126,7 @@ h1,h2{font-size:17px;line-height:1.3}
 .chip.on{background:var(--muted-bg);border-color:transparent;color:var(--ink)}
 .cities{display:flex;gap:12px;overflow-x:auto;padding:var(--s-1) var(--s-4) var(--s-3);scroll-snap-type:x proximity;scroll-padding-inline:var(--s-4)}
 .cities::after{content:'';flex:none;width:1px}
-.city{flex:1 0 192px;max-width:240px;min-width:0;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:var(--r-md);padding:var(--s-3) 14px;scroll-snap-align:start;position:relative;font-variant-numeric:tabular-nums}
+.city{flex:0 0 258px;min-width:0;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:calc(var(--r-md) - 4px);padding:14px 16px;scroll-snap-align:start;position:relative;font-variant-numeric:tabular-nums;box-shadow:0 1px 2px rgba(96,56,32,.05)}
 .city{transition:box-shadow .15s,border-color .15s,transform .15s}
 .city:hover{border-color:var(--red-line);box-shadow:0 6px 16px -8px rgba(96,56,32,.22);transform:translateY(-1px)}
 .city:active{background:var(--red-soft)}
@@ -134,20 +134,20 @@ h1,h2{font-size:17px;line-height:1.3}
 .cities,.tw{scrollbar-width:thin;scrollbar-color:var(--line-strong) transparent}
 .nw{white-space:nowrap}
 .city.on{border-color:var(--red);background:var(--red-soft)}
-.city.on::after{content:'✓';position:absolute;top:8px;right:10px;font-size:13px;font-weight:700;color:var(--red)}
-.city .cn{display:flex;align-items:baseline;gap:6px;font-size:14px;margin-bottom:4px}
-.city.on .cn{padding-right:16px}
-.city .cn b{font-weight:700;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
-.city .cn i{font-style:normal;font-size:12px;color:var(--mute);flex:none}
-.city .n{font-size:30px;font-weight:700;letter-spacing:-.8px;line-height:1.1;white-space:nowrap;color:var(--ink)}
-.city .n span{font-size:12px;font-weight:600;color:var(--ink-2);letter-spacing:0;margin-left:5px}
-.city .n em{font-style:normal;font-weight:400;color:var(--mute)}
-.city .m{font-size:12px;color:var(--mute);margin-top:8px}
-.city .m strong{color:var(--ink);font-weight:700;font-size:14px;margin-right:2px}
-.city .m2{font-size:12px;color:var(--mute);margin-top:2px}
-.city .p{font-size:12px;color:var(--blue);margin-top:8px;padding-top:8px;border-top:1px dashed var(--line-strong)}
+.city.on::after{content:'✓';position:absolute;top:12px;right:14px;font-size:13px;font-weight:700;color:var(--red)}
+.city .cn{display:flex;align-items:baseline;gap:6px;font-size:14px;font-weight:700;color:var(--ink);margin-bottom:10px}
+.city.on .cn{padding-right:20px}
+.city .cn b{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.city .cn i{font-style:normal;font-weight:400;font-size:12px;color:var(--mute);flex:none}
+.city .mx{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s-3)}
+.city .lb2{display:block;font-size:12px;color:var(--mute);margin-bottom:2px}
+.city .v{font-size:18px;font-weight:700;letter-spacing:-.5px;line-height:1.2;white-space:nowrap;color:var(--ink)}
+.city .v small{font-size:12px;font-weight:400;color:var(--mute);letter-spacing:0}
+.city .stt{display:flex;align-items:center;gap:6px;margin-top:10px;font-size:12px;color:var(--t-reativar-fg)}
+.city .stt.ok{color:var(--mute)}
+.city .stt::before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor;flex:none}
+.city .p{margin-top:10px;padding-top:10px;border-top:1px solid var(--line-soft);font-size:12px;color:var(--blue)}
 .city .p strong{font-weight:700}
-.city .m2 strong{font-weight:600;color:var(--ink-2)}
 .cap{padding:0 var(--s-4) var(--s-3);font-size:12px;color:var(--mute)}
 .panel.collapsed .cities,.panel.collapsed .cap,.panel.collapsed .sortc{display:none}
 
@@ -382,7 +382,7 @@ html.no-icons .side.rail .nav a::before,html.no-icons .side.rail .nav button::be
           <div class="sortc"><span class="lbl" id="chipsL">Ordenar por</span><div class="chips" id="chips" role="group" aria-labelledby="chipsL"></div></div>
         </div>
         <div id="ondeBody"><div class="cities" id="cities"></div>
-        <div class="cap">Mostrando as 8 cidades com mais clientes pedindo ação. Use o filtro de consultor ou a busca para estreitar.</div></div>
+        <div class="cap">Mostrando as 8 cidades com mais clientes pedindo ação. Passe o mouse sobre os indicadores para ver os valores completos.</div></div>
       </section>
 
       <section class="tbl" id="tbl">
@@ -517,11 +517,13 @@ function tabsHtml(){
 function citiesHtml(){
   const order={'Mais clientes':(a,b)=>b.c-a.c,'Maior R$':(a,b)=>parseFloat(b.v.replace(/\D/g,''))-parseFloat(a.v.replace(/\D/g,'')),'% da carteira local':(a,b)=>b.c/b.t-a.c/a.t,'Mais prospects':(a,b)=>b.p-a.p};
   $('#chips').innerHTML=Object.keys(order).map(k=>`<button type="button" class="chip ${S.chip===k?'on':''}" aria-pressed="${S.chip===k}" data-c="${k}">${k}</button>`).join('');
-  $('#cities').innerHTML=CITIES.slice().sort(order[S.chip]).map(c=>{const [nm,uf]=c.n.split(' · ');const val=fmtV(parseFloat(c.v.replace(/\D/g,''))/100);return `<button type="button" class="city ${S.city===c.k?'on':''}" data-k="${esc(c.k)}" aria-pressed="${S.city===c.k}">
+  const cmp=n=>n>=1000?new Intl.NumberFormat('pt-BR',{notation:'compact',maximumFractionDigits:n>=1e6?1:0}).format(n):n.toLocaleString('pt-BR');
+  $('#cities').innerHTML=CITIES.slice().sort(order[S.chip]).map(c=>{const [nm,uf]=c.n.split(' · ');const val=parseFloat(c.v.replace(/\D/g,''))/100;return `<button type="button" class="city ${S.city===c.k?'on':''}" data-k="${esc(c.k)}" aria-pressed="${S.city===c.k}">
     <span class="cn" title="${esc(c.n)}"><b>${esc(nm)}</b>${uf?`<i>${esc(uf)}</i>`:''}</span>
-    <div class="n">${c.c}<span>clientes <em>de ${c.t}</em></span></div>
-    <div class="m" title="Valor em orçamentos abertos nos últimos 180 dias"><strong>${val}</strong> em orçamentos</div>
-    <div class="m2">parado há <strong>${c.d} d</strong></div><div class="p"><strong>+${c.p}</strong> prospects na região</div></button>`}).join('');
+    <div class="mx"><div><span class="lb2">Clientes</span><div class="v" title="${c.c.toLocaleString('pt-BR')} clientes pedindo ação de ${c.t.toLocaleString('pt-BR')} na cidade">${cmp(c.c)} <small>/ ${cmp(c.t)}</small></div></div>
+    <div><span class="lb2">Em orçamentos</span><div class="v" title="${esc(c.v)} em orçamentos abertos nos últimos 180 dias">R$ ${cmp(val)}</div></div></div>
+    <div class="stt ${c.d<90?'ok':''}">Parado há ${c.d} dias</div>
+    <div class="p"><strong>+${c.p.toLocaleString('pt-BR')}</strong> prospects na região</div></button>`}).join('');
 }
 const grpIco='<i class="ph ph-tree-structure" aria-hidden="true"></i>';
 function rowCells(x){
