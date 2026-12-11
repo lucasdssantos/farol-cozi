@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Farol Oportunidades</title>
+<meta name="claude:search" content="Tela de oportunidades de um painel comercial chamado Farol, com menu lateral vinho, abas Para hoje, Ação agora, Toda a carteira e Prospects, cartões de cidades e uma tabela de clientes com status, oportunidade, motivo, última compra e botão de rota. Dá para buscar, filtrar, ordenar, paginar e montar uma rota de visitas. Parecido com um CRM de carteira de clientes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Layout: sidebar vinho fixa à esquerda, área principal com cabeçalho, abas, cartões de cidade e tabela. */
+:root{
+  --wine:#7d1517; --wine-2:#6a1113; --red:#d4232a; --red-soft:#fdecec;
+  --ink:#201a19; --mute:#7b7370; --line:#e8e4e2; --bg:#f6f4f3; --card:#ffffff;
+  --orange:#c2410c; --green:#15803d; --blue:#2563eb; --amber:#b45309;
+  --font-ui:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{font-family:var(--font-ui);background:var(--bg);color:var(--ink);font-size:13px;line-height:1.35}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.app{display:flex;height:100%}
+
+/* Sidebar */
+.side{width:232px;flex:none;background:var(--wine);color:#f3dcdc;display:flex;flex-direction:column;overflow-y:auto;padding:14px 0 10px}
+.brand{display:flex;align-items:center;gap:8px;padding:0 18px 16px;font-weight:700;font-size:17px;color:#fff;letter-spacing:-.2px}
+.brand i{width:22px;height:22px;border-radius:6px;background:#fff;display:grid;place-items:center}
+.brand i::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--red)}
+.sec{padding:10px 18px 4px;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#d29a9a;font-weight:600}
+.nav a{display:flex;align-items:center;gap:10px;padding:7px 18px;color:#f3dcdc;text-decoration:none;font-size:12.5px;font-weight:500;border-left:3px solid transparent}
+.nav a:hover{background:rgba(255,255,255,.07)}
+.nav a.on{background:rgba(0,0,0,.22);color:#fff;border-left-color:#fff;font-weight:600}
+.nav svg{width:15px;height:15px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.nav .badge{margin-left:auto;background:var(--red);color:#fff;border-radius:99px;font-size:10px;min-width:16px;height:16px;display:grid;place-items:center;font-weight:700}
+.side .sp{flex:1;min-height:12px}
+.ver{padding:10px 18px 0;font-size:10px;color:#c58a8a}
+
+/* Main */
+.main{flex:1;min-width:0;display:flex;flex-direction:column}
+.top{height:46px;flex:none;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;padding:0 16px}
+.ico-btn{width:28px;height:28px;border:0;background:none;border-radius:6px;display:grid;place-items:center;color:var(--mute)}
+.ico-btn:hover{background:var(--bg)}
+.ico-btn svg,.s-ico{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.search{flex:0 1 400px;position:relative}
+.search input{width:100%;height:30px;border:1px solid var(--line);border-radius:7px;padding:0 10px 0 30px;font:inherit;background:#fff}
+.search svg{position:absolute;left:9px;top:7px;width:15px;height:15px;stroke:var(--mute);fill:none;stroke-width:1.8}
+.top .sp{flex:1}
+.upd{font-size:11px;color:var(--mute);display:flex;align-items:center;gap:6px;white-space:nowrap}
+.scroll{flex:1;overflow-y:auto;padding:16px 20px 28px}
+.wrap{max-width:1180px;margin:0 auto}
+
+/* Tabs + toolbar */
+.bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tab{border:1px solid var(--line);background:#fff;border-radius:7px;padding:6px 11px;font-size:12px;font-weight:600;color:#4a4240;display:flex;gap:6px;align-items:center}
+.tab small{font-size:11px;font-weight:500;color:var(--mute)}
+.tab.on{background:var(--red);border-color:var(--red);color:#fff}
+.tab.on small{color:#ffd9da}
+.bar .sp{flex:1}
+.btn{border:1px solid var(--line);background:#fff;border-radius:7px;height:30px;padding:0 11px;display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600}
+.btn:hover{background:#faf8f7}
+.btn svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+select.btn{padding-right:6px;appearance:auto}
+.seg{display:flex;border:1px solid var(--line);border-radius:7px;overflow:hidden;background:#fff}
+.seg button{border:0;background:none;width:30px;height:28px;display:grid;place-items:center;color:var(--mute)}
+.seg button.on{background:var(--red);color:#fff}
+.seg svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.8}
+
+/* Onde ir */
+.panel{background:#fff;border:1px solid var(--line);border-radius:10px;margin-bottom:14px}
+.ph{display:flex;align-items:center;gap:10px;padding:9px 12px;flex-wrap:wrap}
+.ph button.toggle{border:0;background:none;display:flex;align-items:center;gap:6px;font-weight:600;font-size:12px;padding:0}
+.ph small{color:var(--mute);font-size:11px}
+.chev{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;transition:transform .15s}
+.collapsed .chev{transform:rotate(-90deg)}
+.chips{display:flex;gap:4px;margin-left:auto}
+.chip{border:1px solid var(--line);background:#fff;border-radius:6px;padding:3px 9px;font-size:11px;font-weight:600;color:#4a4240}
+.chip.on{background:var(--bg);border-color:#cfc8c5;color:var(--ink)}
+.cities{display:flex;gap:8px;overflow-x:auto;padding:2px 12px 10px;scroll-snap-type:x mandatory}
+.city{flex:0 0 172px;min-width:0;text-align:left;border:1px solid var(--line);background:#fff;border-radius:8px;padding:9px 10px;scroll-snap-align:start}
+.city:hover{border-color:#d7b6b7}
+.city.on{border-color:var(--red);background:var(--red-soft)}
+.city b{display:block;font-size:12px;margin-bottom:3px}
+.city .n{font-size:22px;font-weight:700;letter-spacing:-.5px}
+.city .n span{font-size:10.5px;font-weight:500;color:var(--mute);letter-spacing:0;margin-left:3px}
+.city .m{font-size:10.5px;color:var(--mute);margin-top:3px}
+.city .m strong{color:var(--ink)}
+.city .p{font-size:10.5px;color:var(--blue);font-weight:600;margin-top:4px}
+.cap{padding:0 12px 9px;font-size:10.5px;color:var(--mute)}
+.panel.collapsed .cities,.panel.collapsed .cap,.panel.collapsed .chips{display:none}
+
+/* Table card */
+.tbl{background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.filt{display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.filt label{color:var(--mute);font-size:12px}
+.pills{display:flex;gap:4px}
+.pill{border:1px solid var(--line);background:#fff;border-radius:6px;padding:3px 10px;font-size:12px;font-weight:600}
+.pill.on{background:var(--red);border-color:var(--red);color:#fff}
+.show{padding:9px 12px 4px;font-size:12px;border-bottom:1px solid var(--line)}
+.show span{color:var(--mute)}
+.show b{display:inline-block;margin-right:5px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:980px}
+th{font-size:11px;color:var(--mute);font-weight:600;text-align:left;padding:10px 12px;white-space:nowrap;border-bottom:1px solid var(--line)}
+th button{border:0;background:none;padding:0;font:inherit;color:inherit;display:inline-flex;gap:3px;align-items:center}
+th button:hover{color:var(--ink)}
+th.r,td.r{text-align:right}
+td{padding:9px 12px;border-bottom:1px solid #f0edeb;vertical-align:middle}
+tbody tr:hover{background:#fcfaf9}
+.emp b{display:block;font-size:11.5px;font-weight:600;text-transform:uppercase;letter-spacing:.01em;max-width:290px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.emp b svg{width:11px;height:11px;stroke:var(--mute);fill:none;stroke-width:2;margin-left:4px;vertical-align:-1px}
+.emp small{color:var(--mute);font-size:10.5px}
+.st{display:flex;align-items:center;gap:6px;font-size:11.5px;white-space:nowrap}
+.st i{width:7px;height:7px;border-radius:50%}
+.st small{color:var(--mute)}
+.tag{display:inline-block;border-radius:5px;padding:3px 8px;font-size:11px;font-weight:600;white-space:nowrap}
+.t-Reativar{background:var(--red-soft);color:#b91c1c}
+.t-Comprou{background:#e3f6ea;color:var(--green)}
+.t-Acompanhar{background:#e4edff;color:var(--blue)}
+.t-Priorizar{background:#fef3c7;color:var(--amber)}
+.t-Retomada{background:#ffedd5;color:var(--orange)}
+.why{font-size:10.5px;line-height:1.35}
+.why .a{color:var(--orange);font-weight:500}
+.why .b{color:var(--orange);font-weight:700;font-size:11.5px}
+.why .c{color:var(--mute)}
+.num{font-variant-numeric:tabular-nums;font-size:11.5px}
+.rota{border:1px solid #e0b8b9;background:#fff;color:var(--red);border-radius:6px;height:26px;padding:0 9px;font-size:11px;font-weight:600;display:inline-flex;align-items:center;gap:5px}
+.rota svg{width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:2}
+.rota:hover{background:var(--red-soft)}
+.rota.on{background:var(--red);border-color:var(--red);color:#fff}
+.kebab{position:relative}
+.menu{position:absolute;right:0;top:28px;z-index:20;background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 24px rgba(40,20,20,.15);min-width:170px;padding:4px;text-align:left}
+.menu button{display:block;width:100%;border:0;background:none;text-align:left;padding:7px 10px;border-radius:5px;font-size:12px}
+.menu button:hover{background:var(--bg)}
+.empty{padding:36px;text-align:center;color:var(--mute)}
+.pag{display:flex;align-items:center;justify-content:flex-end;gap:12px;padding:10px 14px;font-size:12px;color:var(--mute)}
+.pag button{border:0;background:none;font-weight:600;color:var(--ink);padding:4px 6px}
+.pag button:disabled{color:#bdb6b3;cursor:default}
+
+/* Cards view */
+.grid{display:none;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px;padding:12px}
+.cards .grid{display:grid}
+.cards .tw{display:none}
+.rc{border:1px solid var(--line);border-radius:9px;padding:10px 12px;display:flex;flex-direction:column;gap:8px}
+.rc .h{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.rc .f{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--mute)}
+
+/* Route bar */
+.routebar{position:fixed;left:50%;bottom:18px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:var(--ink);color:#fff;border-radius:10px;padding:9px 12px 9px 16px;display:flex;gap:14px;align-items:center;box-shadow:0 10px 30px rgba(0,0,0,.25);transition:.18s;z-index:30;max-width:calc(100% - 24px)}
+.routebar.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.routebar button{border:0;border-radius:6px;padding:6px 11px;font-weight:600;font-size:12px}
+.routebar .go{background:var(--red);color:#fff}
+.routebar .cl{background:rgba(255,255,255,.12);color:#fff}
+dialog{border:0;border-radius:12px;padding:0;width:min(440px,calc(100% - 32px));box-shadow:0 20px 60px rgba(0,0,0,.3)}
+dialog::backdrop{background:rgba(30,10,10,.45)}
+.dh{padding:14px 16px;border-bottom:1px solid var(--line);font-weight:700}
+.dl{margin:0;padding:6px 0;list-style:none;max-height:320px;overflow:auto}
+.dl li{display:flex;gap:10px;padding:8px 16px;align-items:center;font-size:12px}
+.dl li em{font-style:normal;width:20px;height:20px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-size:11px;font-weight:700;flex:none}
+.dl small{color:var(--mute);display:block}
+.df{padding:12px 16px;border-top:1px solid var(--line);display:flex;justify-content:flex-end;gap:8px}
+.toast{position:fixed;right:18px;top:58px;background:var(--ink);color:#fff;padding:8px 12px;border-radius:8px;font-size:12px;opacity:0;transition:.2s;pointer-events:none;z-index:40}
+.toast.show{opacity:1}
+
+@media(max-width:900px){
+  .side{position:fixed;inset:0 auto 0 0;z-index:50;transform:translateX(-100%);transition:transform .2s}
+  .side.open{transform:none}
+  .upd{display:none}
+  .scroll{padding:12px 12px 24px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side" id="side" aria-label="Navegação">
+    <div class="brand"><i></i>Farol<span style="color:#ffb4b4;font-weight:600">Comercial</span></div>
+    <nav class="nav" id="nav"></nav>
+  </aside>
+
+  <div class="main">
+    <header class="top">
+      <button class="ico-btn" id="menuBtn" aria-label="Alternar menu"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></svg></button>
+      <div class="search">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="q" type="search" placeholder="Cidade, CNPJ, nome ou código" aria-label="Buscar cliente">
+      </div>
+      <div class="sp"></div>
+      <div class="upd"><svg class="s-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Atualizado em 11/12 às 12h34 <span>(há 3 horas)</span></div>
+      <button class="ico-btn" id="rotaTop" style="width:auto;padding:0 8px;gap:6px;display:flex;align-items:center;font-size:11px" aria-label="Abrir rota"><svg viewBox="0 0 24 24"><circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h6a4 4 0 0 0 0-8h-4a4 4 0 0 1 0-8"/></svg>Rota</button>
+    </header>
+
+    <div class="scroll"><div class="wrap" id="wrap">
+      <div class="bar">
+        <div class="tabs" id="tabs" role="tablist"></div>
+        <div class="sp"></div>
+        <button class="btn" id="exp"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 19h16"/></svg>Exportar</button>
+        <select class="btn" id="cons" aria-label="Consultor"></select>
+        <div class="seg" role="group" aria-label="Visualização">
+          <button id="vList" class="on" aria-label="Lista"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+          <button id="vCard" aria-label="Cartões"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7"/><rect x="13" y="4" width="7" height="7"/><rect x="4" y="13" width="7" height="7"/><rect x="13" y="13" width="7" height="7"/></svg></button>
+        </div>
+      </div>
+
+      <section class="panel" id="onde">
+        <div class="ph">
+          <button class="toggle" id="ondeT" aria-expanded="true"><svg class="chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>Onde ir <small>as 5 primeiras cidades cobrem 91 dos 593</small></button>
+          <div class="chips" id="chips"></div>
+        </div>
+        <div class="cities" id="cities"></div>
+        <div class="cap">Mostrando as 200 cidades com mais clientes pedindo ação. Use o filtro de consultor ou a busca por cidade para estreitar.</div>
+      </section>
+
+      <section class="tbl" id="tbl">
+        <div class="filt">
+          <label>Situação:</label>
+          <div class="pills" id="sit"></div>
+        </div>
+        <div class="show" id="show"></div>
+        <div class="tw">
+          <table>
+            <thead><tr>
+              <th><button data-s="n">Empresa</button></th>
+              <th>Status</th>
+              <th>Oportunidade <span title="Classificação sugerida pelo Farol">ⓘ</span></th>
+              <th><button data-s="why">Por que agora <span class="ar" data-a="why"></span></button></th>
+              <th class="r"><button data-s="last">Última compra <span class="ar" data-a="last"></span></button></th>
+              <th class="r"><button data-s="v">Compras 180d <span class="ar" data-a="v"></span></button></th>
+              <th></th><th></th>
+            </tr></thead>
+            <tbody id="tb"></tbody>
+          </table>
+        </div>
+        <div class="grid" id="grid"></div>
+        <div class="pag" id="pag"></div>
+      </section>
+    </div></div>
+  </div>
+</div>
+
+<div class="routebar" id="rb"><span id="rbT"></span><button class="go" id="rbGo">Montar rota</button><button class="cl" id="rbCl">Limpar</button></div>
+<dialog id="dlg"><div class="dh">Rota de visitas</div><ol class="dl" id="dl"></ol><div class="df"><button class="btn" id="dlCopy">Copiar roteiro</button><button class="btn" id="dlX">Fechar</button></div></dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* ---------- dados de exemplo (fictícios) ---------- */
+const RAW = `MARCOS DANIEL TORRES|39188|Botucatu|SP|Frio|2a 6m|Reativar|R$ 6.716 · 30/11|2 anos e 6 meses|sem compra|06/06/2024|7|0
+LAJAO MAX MATERIAIS PARA CONSTRUCAO LT...|6437|Avaré|SP|Frio|2a 4m|Reativar|R$ 5.338 · 27/11|2 anos e 4 meses|sem compra|29/08/2024|20|1
+L D R PIMENTA CONSTRUCAO|28853|Santa Helena|GO|Frio|1a 6m|Reativar|R$ 6.086 · 10/11|1 ano e 6 meses|sem compra|05/09/2025|11|0
+CONSTRUARTE MATERIAIS DE CONSTRUCAO LT...|47322|Cerro Azul|PR|Frio|1a 6m|Reativar|2 orçamentos em aberto · R$ 24.138 · 27/11|1 ano e 6 meses|sem compra|18/06/2025|4|1
+SIMETTE MATERIAIS DE CONSTRUCAO LTDA|46628|Mafra|SC|Frio|1a 5m|Reativar|R$ 411 · 02/12|1 ano e 3 meses|sem compra|17/04/2025|13|0
+S. C. DOS SANTOS & CIA LTDA|33179|Barra do Garças|MT|Ativo|0 d|Comprou recentemente|2 orçamentos em aberto · R$ 16.020 · 24/11|2 anos e 3 meses|sem compra|02/12/2026|105|1
+GALANE COMERCIAL LTDA|45293|Paranaíba|MS|Frio|1a 5m|Reativar|R$ 4.103 · 01/12|1 ano e 5 meses|sem compra|10/07/2025|11|1
+BOSEMIRO BATALHA LOPES LTDA|41929|Rio Negro|MS|Ativo|14 d|Comprou recentemente|R$ 1.845 · 28/10|14 dias parado|compra a cada 40 dias|27/11/2026|2|0
+JOSE PAZETE & CIA LTDA|33853|São José dos Quatro Marcos|MT|Frio|1a 4m|Reativar|R$ 2.988 · 18/11|1 ano e 4 meses|sem compra|09/08/2025|14|0
+PIRES VIANA MATERIAL DE CONSTRUCAO LTDA|25623|Rio de Janeiro|RJ|Frio|1a 1m|Reativar|2 orçamentos em aberto · R$ 14.460 · 13/11|1 ano e 3 meses|sem compra|29/08/2025|1|0
+TC MATERIAIS PARA CONSTRUCAO LTDA|22189|Campos do Rio Claro|MG|Frio|1a 1m|Reativar|R$ 3.545 · 06/11|487 dias parado|compra a cada 98 dias|11/08/2025|9|0
+MAGAZINE MOVEIS DE QUATA LTDA|32822|Quatá|SP|Frio|1a 3m|Reativar|R$ 2.400 · 05/11|469 dias parado|compra a cada 143 dias|29/08/2025|2|0
+T SOLEDADE SILVA COMERCIO|32685|Urbano Santos|MA|Frio|1a 1m|Reativar|2 orçamentos em aberto · R$ 7.085 · 05/11|454 dias parado|compra a cada 19 dias|03/10/2025|6|0
+JB MATERIAIS PARA CONSTRUCAO LTDA|31199|Campo Grande|MS|Frio|1a 2m|Reativar|R$ 3.317 · 20/11|427 dias parado|compra a cada 126 dias|10/10/2025|6|0
+MERCADAO DO CONSTRUTOR BICIATTI LTDA|46763|Palma|SC|Ativo|4 d|Comprou recentemente|R$ 45.811 · 13/11|4 dias parado|compra a cada 224 dias|07/12/2026|37|1
+FRANCISCO SIDNEY BRITO & CIA LTDA|27241|São Benedito|CE|Frio|1a 7m|Reativar|3 orçamentos em aberto · R$ 16.703 · 08/12|420 dias parado|compra a cada 192 dias|11/10/2025|20|0
+K F CONSTRUCOES E COMERCIO DE MATERIAIS...|24934|Manaus|AM|Frio|1a|Reativar|R$ 39.159 · 03/11|373 dias parado|compra a cada 110 dias|03/11/2025|71|1
+SANTOS CONSTRUCOES E VARIEDADES LTDA|53543|Parnaíba|PI|Frio|1a 1m|Reativar|2 orçamentos em aberto · R$ 4.872 · 14/11|452 dias parado|compra a cada 202 dias|15/09/2025|6|0
+BENITE & BENITE COMERCIAL ROITUVA LTDA|47461|Boituva|SP|Morno|0 m|Reativar|Orçamento em aberto · R$ 15.419 · 11/11|8 meses|sem compra|15/04/2026|12|1
+MAIAMY MATERIAL DE CONSTRUCAO LTDA|4789|Itaberaba|BA|Morno|4 m|Reativar|Orçamento em aberto · R$ 17.289 · 03/12|318 dias parado|compra a cada 158 dias|27/01/2026|27|1
+JOSE OLAVO MATERIAL DE CONSTRUCAO|42399|Canuchim|CE|Ativo|16 d|Acompanhar|2 orçamentos em aberto · R$ 7.529 · 09/12|18 dias parado|compra a cada 120 dias|25/11/2026|4|0
+RAFAEL ALEXANDRO CUNHA MATERIAIS PARA...|58925|Atibaia|SP|Morno|4 m|Reativar|Orçamento em aberto · R$ 1.655 · 11/11|310 dias parado|compra a cada 98 dias|30/01/2026|7|1
+FERREIRA & OLIVEIRA COMERCIO DE MATERIAIS EL...|93528|Brasília|DF|Morno|3 m|Reativar|2 orçamentos em aberto · R$ 8.359 · 25/11|232 dias parado|compra a cada 53 dias|23/04/2026|12|0
+PEDRO FRANCISCO GOMES LTDA|30117|Petrolina|PE|Morno|10 m|Reativar|Orçamento em aberto · R$ 5.022 · 07/12|308 dias parado|compra a cada 194 dias|06/02/2026|11|0
+CONSTRUIR MATERIAIS DE CONSTRUCAO LTDA|17511|Cavim|MS|Morno|7 m|Reativar|Orçamento em aberto · R$ 3.086 · 10/12|219 dias parado|compra a cada 68 dias|08/05/2026|11|1
+V.A. MATERIAIS PARA CONSTRUCAO|33203|Catalão|GO|Morno|9 m|Reativar|2 orçamentos em aberto · R$ 7.496 · 09/12|240 dias parado|compra a cada 98 dias|16/04/2026|15|0
+MACONSIL MATERIAL DE CONSTRUCAO SIMON LT...|46739|Domingos Martins|ES|Morno|4 m|Reativar|Orçamento em aberto · R$ 4.197 · 09/12|283 dias parado|compra a cada 147 dias|02/03/2026|4|0
+RKN MATERIAL DE CONSTRUCAO LTDA|37202|Belo Horizonte|MG|Morno|6 m|Reativar|2 orçamentos em aberto · R$ 9.270 · 11/11|185 dias parado|compra a cada 56 dias|08/06/2026|12|1
+LORENCINI RUSSO & CIA LTDA|32205|Nova Andradina|MS|Ativo|22 d|Acompanhar|Orçamento em aberto · R$ 188 · 05/11|49 dias parado|compra a cada 55 dias|09/11/2026|19|1
+J.L CONSTRULAR LTDA|31372|Iguaí|BA|Morno|6 m|Reativar|Orçamento em aberto · R$ 4.445 · 10/12|192 dias parado|compra a cada 70 dias|02/06/2026|8|0
+BRANDAO MATERIAIS DE CONSTRUCAO LTDA|38177|Cavalcante|GO|Morno|7 m|Reativar|Orçamento em aberto · R$ 1.817 · 30/10|159 dias parado|compra a cada 80 dias|26/05/2026|8|0
+MADEMOC - MATERIAIS DE CONSTRUCAO LTDA|21959|Montes Claros|MG|Morno|10 m|Reativar|Orçamento em aberto · R$ 6.672 · 18/11|303 dias parado|compra a cada 191 dias|12/02/2026|18|0
+FORNECEDORA TULIPAS MATERIAIS PARA CONSTR...|7946|Jundiaí|SP|Ativo|3 d|Comprou recentemente|Orçamento em aberto · R$ 791 · 30/11|3 dias parado|compra a cada 41 dias|08/12/2026|7|0
+MERCANTE DISTRIBUIDORA DE MATERIAIS ELET...|42349|Vitória da Conquista|BA|Ativo|36 d|Priorizar|2 orçamentos em aberto · R$ 5.999 · 10/12|126 dias parado|compra a cada 43 dias|05/11/2026|178|1
+RAFAELA VIEIRA MILANEZ|38178|Cáceres|MT|Morno|6 m|Retomada provável|Orçamento em aberto · R$ 3.085 · 26/11|181 dias parado|compra a cada 110 dias|03/06/2026|9|0
+CEGAL ENGENHARIA E CONSTRUCAO CIVIL LTDA|51342|Ponta de Vasconcelos|SP|Quente|2 m|Retomada provável|Orçamento em aberto · R$ 377 · 10/11|127 dias parado|compra a cada 50 dias|06/08/2026|12|0
+ESTEIO MATERIAIS PARA CONSTRUCOES LTDA|12182|Uberaba|MG|Ativo|23 d|Acompanhar|Orçamento em aberto · R$ 3.391 · 19/11|23 dias parado|compra a cada 210 dias|18/11/2026|12|0
+ISMAEL VITOR DOS SANTOS|14689|Injubá|MG|Morno|6 m|Retomada provável|Orçamento em aberto · R$ 3.882 · 05/12|193 dias parado|compra a cada 129 dias|01/06/2026|3|0
+CASA FIRME MATERIAIS DE CONSTRUCOES HIDRA...|38982|Brasília|DF|Morno|6 m|Retomada provável|4 orçamentos em aberto · R$ 18.545 · 10/12|189 dias parado|compra a cada 123 dias|05/06/2026|4|0
+SULMATEL ELETRICA HIDRAULICA E CONSTRUCOE...|47634|Santa Fé do Sul|SP|Quente|2 m|Retomada provável|Orçamento em aberto · R$ 155 · 29/10|101 dias parado|compra a cada 35 dias|09/09/2026|29|0
+COMERCIAL DE MATERIAIS PARA CONSTRUCAO E I...|19491|Minaçu|GO|Morno|7 m|Reativar|2 orçamentos em aberto · R$ 3.623 · 08/12|212 dias parado|compra a cada 150 dias|13/05/2026|2|0
+CONSTRUFACIL MATERIAIS E CONSTRUCAO LTDA|32054|Alto Taquari|MT|Quente|4 m|Retomada provável|Orçamento em aberto · R$ 599 · 18/11|123 dias parado|compra a cada 61 dias|10/08/2026|15|1
+ITALAR MATERIAIS PARA CONSTRUCAO LTDA|2343|Campo Grande|MS|Quente|4 m|Retomada provável|Orçamento em aberto · R$ 1.438 · 08/12|108 dias parado|compra a cada 46 dias|25/08/2026|8|0
+CAICARA MATERIAIS PARA CONSTRUCAO LTDA|34389|Pariquera-Açu|SP|Quente|3 m|Retomada provável|Orçamento em aberto · R$ 19.600 · 18/11|89 dias parado|compra a cada 43 dias|03/09/2026|27|0
+VANDERLINO PINTO DE SA|23359|Guaratinga|BA|Morno|7 m|Reativar|Orçamento em aberto · R$ 817 · 20/11|207 dias parado|compra a cada 154 dias|18/05/2026|12|0
+DORIQUINHO MATERIAIS DE CONSTRUCAO LTDA|37713|São Roque de Minas|MG|Quente|4 m|Retomada provável|Orçamento em aberto · R$ 3.655 · 17/11|101 dias parado|compra a cada 57 dias|09/09/2026|15|0
+J S MATERIAIS DE CONSTRUCAO LTDA|53045|Jacobina|BA|Quente|6 m|Reativar|Orçamento em aberto · R$ 5.183 · 07/12|179 dias parado|compra a cada 156 dias|15/06/2026|23|1
+SANTOS & CARVALHO MATERIAIS PARA CONST...|22829|Avaré|SP|Quente|4 m|Reativar|3 orçamentos em aberto · R$ 9.002 · 27/11|107 dias parado|compra a cada 64 dias|26/08/2026|23|0
+CENTRAL MARANATA MATERIAIS DE CONSTRUCAO...|45184|Itararé|SP|Ativo|2 m|Priorizar|2 orçamentos em aberto · R$ 5.966 · 27/11|88 dias parado|compra a cada 45 dias|14/09/2026|31|0
+MATA CAMPOS & CIA LTDA|53382|Barreiras|BA|Ativo|1 d|Comprou recentemente|Orçamento em aberto · R$ 525 · 01/12|1 dia parado|compra a cada 29 dias|10/12/2026|53|1`;
+
+const CONSULTORES = ['Todos os consultores','Ana Beatriz','Carlos Menezes','Daniela Ferraz','Rafael Prado'];
+const rows = RAW.split('\n').map((l,i)=>{
+  const [n,cod,city,uf,st,stSub,opp,l1,l2,l3,last,v,g]=l.split('|');
+  const ld=last.split('/');
+  const hasBudget = /Orçamento|orçamento/.test(l1) || true;
+  return {id:i,n,cod,city,uf,st,stSub,opp,l1:(l1.match(/^\d/)?'':'Orçamento em aberto · ')+l1,l2,l3,last,
+    lastD:new Date(+ld[2],+ld[1]-1,+ld[0]).getTime(),v:+v,g:+g,cons:1+(i%4),
+    days:whyDays(l2),
+    tab: opp==='Comprou recentemente'||opp==='Acompanhar' ? 'hoje' : 'acao'};
+});
+function whyDays(s){
+  let d=0,m;
+  if(m=s.match(/(\d+) anos?/))d+=m[1]*365;
+  if(m=s.match(/(\d+) mes/))d+=m[1]*30;
+  if(m=s.match(/(\d+) dias?/))d+=+m[1];
+  return d;
+}
+const PROSPECTS = [
+  ['AUTO CENTER SERRA AZUL','—','Campinas','SP'],['DEPOSITO NOVA ERA','—','Goiânia','GO'],['CASA DO PEDREIRO RIBEIRO','—','Cuiabá','MT'],
+  ['TELHAS & CIA BELO HORIZONTE','—','Belo Horizonte','MG'],['PONTO DA OBRA LTDA','—','São Paulo','SP'],['MULTIOBRAS RIBEIRÃO','—','Ribeirão Preto','SP']
+].map((p,i)=>({id:1000+i,n:p[0],cod:'novo',city:p[2],uf:p[3],st:'Prospect',stSub:'—',opp:'Priorizar',l1:'Sem orçamento',l2:'Sem histórico',l3:'prospect na região',last:'—',lastD:0,v:0,g:0,cons:1+(i%4),days:0,tab:'prospect'}));
+const ALL = rows.concat(PROSPECTS);
+
+const CITIES = [
+  {n:'São Paulo · SP',c:36,t:948,v:'R$ 364.510,08',d:500,p:189,k:'São Paulo'},
+  {n:'São José do Rio Preto · SP',c:17,t:71,v:'R$ 124.421,02',d:161,p:8,k:'São José do Rio Preto'},
+  {n:'Campinas · SP',c:16,t:94,v:'R$ 162.419,53',d:179,p:33,k:'Campinas'},
+  {n:'Belo Horizonte · MG',c:11,t:160,v:'R$ 162.419,53',d:179,p:43,k:'Belo Horizonte'},
+  {n:'Ribeirão Preto · SP',c:11,t:61,v:'R$ 145.123,75',d:156,p:28,k:'Ribeirão Preto'},
+  {n:'Goiânia · GO',c:9,t:67,v:'R$ 166.882,76',d:140,p:36,k:'Goiânia'},
+  {n:'Cuiabá · MT',c:9,t:67,v:'R$ 166.351,27',d:262,p:17,k:'Cuiabá'}
+];
+
+/* ---------- estado ---------- */
+const S = {tab:'hoje',sit:'todos',cons:0,city:null,q:'',sort:{k:null,dir:1},page:1,per:25,view:'list',route:new Set(),chip:'Mais clientes'};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmtV=v=>v?`R$ ${v} mil`:'—';
+const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+
+const STC={Frio:'#60a5fa',Ativo:'#22c55e',Morno:'#eab308',Quente:'#f97316',Prospect:'#a8a29e'};
+const OPPC={'Reativar':'Reativar','Comprou recentemente':'Comprou','Acompanhar':'Acompanhar','Priorizar':'Priorizar','Retomada provável':'Retomada'};
+
+/* ---------- navegação lateral ---------- */
+const ic={
+  a:'<path d="M12 3 4 7v6c0 4 3.5 6.5 8 8 4.5-1.5 8-4 8-8V7z"/>',
+  b:'<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/>',
+  c:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/>',
+  d:'<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/>',
+  e:'<path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/>',
+  f:'<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5M17 11a3 3 0 0 0 0-6M21 20c0-2-1.5-4-4-4.6"/>',
+  g:'<path d="M4 5h16v14H4zM4 10h16"/>',
+  h:'<path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="1.5"/><circle cx="17" cy="18" r="1.5"/>',
+  i:'<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/>',
+  j:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+  k:'<circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h6a4 4 0 0 0 0-8h-4a4 4 0 0 1 0-8"/>',
+  l:'<path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+  m:'<path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/>',
+  n:'<path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4"/>',
+  o:'<path d="M12 5v14M5 12h14"/>',
+  p:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>',
+  q:'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>',
+  r:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.9 1.9 0 0 0 3.4 0"/>',
+  s:'<path d="M12 3v12m0 0-4-4m4 4 4-4M4 19h16"/>'
+};
+const NAV=[
+ ['Gestão Comercial',[['a','Copiloto | IA'],['b','Panorama da Carteira'],['c','Oportunidades',1],['d','Previsão por Cidade'],['e','Resultado da Carteira'],['f','Gestão de Consultores'],['g','Painel da Equipe'],['h','Fechamento de cargas'],['i','Relatórios'],['j','Afastamentos',0,1],['k','Controle de Rotas']]],
+ ['S&OP',[['e','Previsão de Demanda x Estoq...'],['h','Saída de linha'],['c','Capital de giro congelado'],['p','Configuração de cobertura']]],
+ ['CX & Marketing',[['l','Atendimento'],['m','Campanhas'],['e','Analytics WhatsApp'],['f','Perfil de Clientes']]]
+];
+const NAV2=[['s','Instalar o Farol'],['r','Ativar notificações'],['p','Configurações'],['q','Sair']];
+const link=(i,t,on,b)=>`<a href="#${on?'oportunidades':''}" class="${on?'on':''}"${on?' aria-current="page"':''}><svg viewBox="0 0 24 24">${ic[i]}</svg>${t}${b?`<span class="badge">${b}</span>`:''}</a>`;
+$('#nav').innerHTML = NAV.map(([s,items])=>`<div class="sec">${s}</div>`+items.map(([i,t,on,b])=>link(i,t,on,b)).join('')).join('')
+  + '<div class="sp" style="height:14px"></div><div style="border-top:1px solid rgba(255,255,255,.12);margin:6px 0"></div>'
+  + NAV2.map(([i,t])=>link(i,t)).join('')
+  + '<div class="ver">Versão de 04/12 17:07</div>';
+document.querySelectorAll('#nav a:not(.on)').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();toast('Esta é uma réplica: só a tela Oportunidades está ativa.')}));
+
+/* ---------- filtros ---------- */
+function filtered(){
+  const q=norm(S.q.trim());
+  let r=ALL.filter(x=>{
+    if(S.tab==='hoje' && x.tab==='prospect') return false;
+    if(S.tab==='acao' && x.tab!=='acao') return false;
+    if(S.tab==='prospect' && x.tab!=='prospect') return false;
+    if(S.sit==='ativos' && !['Ativo','Quente'].includes(x.st)) return false;
+    if(S.sit==='inativos' && !['Frio','Morno'].includes(x.st)) return false;
+    if(S.cons && x.cons!==S.cons) return false;
+    if(S.city && x.city!==S.city) return false;
+    if(q && !norm([x.n,x.cod,x.city,x.uf].join(' ')).includes(q)) return false;
+    return true;
+  });
+  const {k,dir}=S.sort;
+  if(k){
+    const f={n:x=>x.n,why:x=>x.days,last:x=>x.lastD,v:x=>x.v}[k];
+    r=r.slice().sort((a,b)=>{const A=f(a),B=f(b);return (A<B?-1:A>B?1:0)*dir});
+  }
+  return r;
+}
+const TAB_COUNTS={hoje:'91',acao:'1.166',carteira:'11.815',prospect:'610'};
+function tabsHtml(){
+  const t=[['hoje','Para hoje'],['acao','Ação agora'],['carteira','Toda a carteira'],['prospect','Prospects']];
+  $('#tabs').innerHTML=t.map(([k,l])=>`<button class="tab ${S.tab===k?'on':''}" role="tab" aria-selected="${S.tab===k}" data-t="${k}">${l}${k==='hoje'?'':` <small>${TAB_COUNTS[k]}</small>`}</button>`).join('');
+}
+function citiesHtml(){
+  const order={'Mais clientes':(a,b)=>b.c-a.c,'Maior R$':(a,b)=>parseFloat(b.v.replace(/\D/g,''))-parseFloat(a.v.replace(/\D/g,'')),'% de carteira local':(a,b)=>b.c/b.t-a.c/a.t,'Mais prospects':(a,b)=>b.p-a.p};
+  $('#chips').innerHTML=Object.keys(order).map(k=>`<button class="chip ${S.chip===k?'on':''}" data-c="${k}">${k}</button>`).join('');
+  $('#cities').innerHTML=CITIES.slice().sort(order[S.chip]).map(c=>`<button class="city ${S.city===c.k?'on':''}" data-k="${esc(c.k)}" aria-pressed="${S.city===c.k}">
+    <b>${esc(c.n)}</b><div class="n">${c.c}<span>de ${c.t} na cidade</span></div>
+    <div class="m"><strong>${c.v}</strong> em jogo (180 d)</div><div class="m">mais parado <strong>${c.d} d</strong></div>
+    <div class="p">+${c.p} prospects aqui</div></button>`).join('');
+}
+const grpIco='<svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
+function rowCells(x){
+  const on=S.route.has(x.id);
+  return {
+    emp:`<div class="emp"><b title="${esc(x.n)}">${esc(x.n)}${x.g?grpIco:''}</b><small>cód. ${esc(x.cod)} &nbsp;${esc(x.city)} · ${x.uf}</small></div>`,
+    st:`<div class="st"><i style="background:${STC[x.st]}"></i>${x.st}<small>· ${esc(x.stSub)}</small></div>`,
+    opp:`<span class="tag t-${OPPC[x.opp]}">${x.opp}</span>`,
+    why:`<div class="why"><div class="a">${esc(x.l1)}</div><div class="b">${esc(x.l2)}</div><div class="c">${esc(x.l3)}</div></div>`,
+    btn:`<button class="rota ${on?'on':''}" data-r="${x.id}" aria-pressed="${on}"><svg viewBox="0 0 24 24"><path d="M4 7h10M4 12h16M4 17h10"/></svg>${on?'Na rota':'Rota'}</button>`,
+    kb:`<div class="kebab"><button class="ico-btn" data-m="${x.id}" aria-label="Mais ações" aria-haspopup="menu"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="12" cy="19" r="1.2"/></svg></button></div>`
+  };
+}
+function render(){
+  tabsHtml();citiesHtml();
+  $('#sit').innerHTML=[['todos','Todos'],['ativos','Ativos'],['inativos','Inativos']].map(([k,l])=>`<button class="pill ${S.sit===k?'on':''}" data-s="${k}">${l}</button>`).join('');
+  const r=filtered(), pages=Math.max(1,Math.ceil(r.length/S.per));
+  if(S.page>pages)S.page=pages;
+  const slice=r.slice((S.page-1)*S.per,S.page*S.per);
+  const label={hoje:'Para hoje',acao:'Ação agora',carteira:'Toda a carteira',prospect:'Prospects'}[S.tab];
+  $('#show').innerHTML=`<b>Mostrando</b><span>${esc(label)}${S.city?' · '+esc(S.city):''} · ${r.length} ${r.length===1?'cliente':'clientes'}</span>`;
+  document.querySelectorAll('.ar').forEach(a=>a.textContent=S.sort.k===a.dataset.a?(S.sort.dir>0?'↑':'↓'):'↕');
+  const none='<tr><td colspan="8"><div class="empty">Nenhum cliente com esses filtros. Limpe a busca ou escolha outra cidade.</div></td></tr>';
+  $('#tb').innerHTML=slice.length?slice.map(x=>{const c=rowCells(x);return `<tr data-id="${x.id}"><td>${c.emp}</td><td>${c.st}</td><td>${c.opp}</td><td>${c.why}</td><td class="r num">${x.last}</td><td class="r num">${fmtV(x.v)}</td><td class="r">${c.btn}</td><td>${c.kb}</td></tr>`}).join(''):none;
+  $('#grid').innerHTML=slice.map(x=>{const c=rowCells(x);return `<div class="rc"><div class="h">${c.emp}${c.kb}</div><div class="st">${c.st}${c.opp}</div>${c.why}<div class="f"><span>Última: ${x.last} · ${fmtV(x.v)}</span>${c.btn}</div></div>`}).join('')||'<div class="empty">Nenhum cliente com esses filtros.</div>';
+  $('#pag').innerHTML=`<button id="pp" ${S.page<=1?'disabled':''}>‹ Anterior</button><span>Página ${S.page} de ${pages}</span><button id="pn" ${S.page>=pages?'disabled':''}>Próximo ›</button>`;
+  $('#tbl').classList.toggle('cards',S.view==='card');
+  $('#vList').classList.toggle('on',S.view==='list');$('#vCard').classList.toggle('on',S.view==='card');
+  const n=S.route.size;
+  $('#rbT').textContent=`${n} ${n===1?'cliente':'clientes'} na rota`;
+  $('#rb').classList.toggle('show',n>0);
+}
+
+/* ---------- eventos ---------- */
+$('#cons').innerHTML=CONSULTORES.map((c,i)=>`<option value="${i}">${c}</option>`).join('');
+$('#cons').addEventListener('change',e=>{S.cons=+e.target.value;S.page=1;render()});
+$('#q').addEventListener('input',e=>{S.q=e.target.value;S.page=1;render()});
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;S.tab=b.dataset.t;S.page=1;render()});
+$('#sit').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;S.sit=b.dataset.s;S.page=1;render()});
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;S.chip=b.dataset.c;render()});
+$('#cities').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;S.city=S.city===b.dataset.k?null:b.dataset.k;S.page=1;render()});
+$('#ondeT').addEventListener('click',()=>{const p=$('#onde');p.classList.toggle('collapsed');$('#ondeT').setAttribute('aria-expanded',!p.classList.contains('collapsed'))});
+document.querySelectorAll('th [data-s]').forEach(b=>b.addEventListener('click',()=>{
+  const k=b.dataset.s; S.sort=S.sort.k===k?{k,dir:-S.sort.dir}:{k,dir:k==='n'?1:-1};render()}));
+$('#vList').onclick=()=>{S.view='list';render()};
+$('#vCard').onclick=()=>{S.view='card';render()};
+$('#tbl').addEventListener('click',e=>{
+  if(e.target.closest('#pp')){S.page--;render();return}
+  if(e.target.closest('#pn')){S.page++;render();return}
+  const r=e.target.closest('[data-r]');
+  if(r){const id=+r.dataset.r;S.route.has(id)?S.route.delete(id):S.route.add(id);render();return}
+  const m=e.target.closest('[data-m]');
+  if(m){openMenu(m);return}
+});
+function closeMenu(){document.querySelectorAll('.menu').forEach(x=>x.remove())}
+document.addEventListener('click',e=>{if(!e.target.closest('.kebab'))closeMenu()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
+function openMenu(btn){
+  const had=btn.parentElement.querySelector('.menu');closeMenu();if(had)return;
+  const id=+btn.dataset.m,x=ALL.find(a=>a.id===id);
+  const d=document.createElement('div');d.className='menu';d.setAttribute('role','menu');
+  d.innerHTML='<button data-a="ver">Ver cliente</button><button data-a="contato">Registrar contato</button><button data-a="copiar">Copiar código</button><button data-a="dispensar">Dispensar por hoje</button>';
+  d.addEventListener('click',ev=>{
+    const a=ev.target.dataset.a;if(!a)return;
+    if(a==='ver')toast('Abrindo ficha de '+x.n.toLowerCase().replace(/\.\.\.$/,''));
+    if(a==='contato')toast('Contato registrado para '+x.n.toLowerCase());
+    if(a==='copiar'){try{navigator.clipboard.writeText(x.cod).then(()=>toast('Código '+x.cod+' copiado'),()=>toast('Código: '+x.cod))}catch(_){toast('Código: '+x.cod)}}
+    if(a==='dispensar'){ALL.splice(ALL.indexOf(x),1);S.route.delete(x.id);toast('Cliente dispensado por hoje');render()}
+    closeMenu();
+  });
+  btn.parentElement.appendChild(d);
+}
+$('#rbCl').onclick=()=>{S.route.clear();render()};
+function openRoute(){
+  const list=[...S.route].map(id=>ALL.find(a=>a.id===id)).filter(Boolean);
+  if(!list.length){toast('Marque clientes com o botão Rota para montar a rota.');return}
+  list.sort((a,b)=>a.uf.localeCompare(b.uf)||a.city.localeCompare(b.city));
+  $('#dl').innerHTML=list.map((x,i)=>`<li><em>${i+1}</em><div><b>${esc(x.n)}</b><small>${esc(x.city)} · ${x.uf} · ${esc(x.opp)}</small></div></li>`).join('');
+  $('#dlCopy').onclick=()=>{const t=list.map((x,i)=>`${i+1}. ${x.n} (${x.city}/${x.uf})`).join('\n');try{navigator.clipboard.writeText(t).then(()=>toast('Roteiro copiado'),()=>toast('Não foi possível copiar'))}catch(_){toast('Não foi possível copiar')}};
+  $('#dlg').showModal();
+}
+$('#rbGo').onclick=openRoute;$('#rotaTop').onclick=openRoute;$('#dlX').onclick=()=>$('#dlg').close();
+$('#exp').onclick=()=>{
+  const r=filtered();const h=['Empresa','Código','Cidade','UF','Status','Oportunidade','Última compra','Compras 180d (mil)'];
+  const csv=[h].concat(r.map(x=>[x.n,x.cod,x.city,x.uf,x.st,x.opp,x.last,x.v])).map(l=>l.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(';')).join('\n');
+  try{navigator.clipboard.writeText(csv).then(()=>toast(r.length+' linhas copiadas em CSV'),()=>toast('Não foi possível copiar'))}catch(_){toast('Não foi possível copiar')}
+};
+$('#menuBtn').onclick=()=>$('#side').classList.toggle('open');
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2400)}
+render();
+</script>
+</body>
+</html>
