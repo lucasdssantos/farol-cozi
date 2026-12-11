@@ -8,7 +8,7 @@
 <meta name="claude:search" content="Tela de oportunidades de um painel comercial chamado Farol, com menu lateral vinho, abas Para hoje, Ação agora, Toda a carteira e Prospects, cartões de cidades e uma tabela de clientes com status, oportunidade, motivo, última compra e botão de rota. Dá para buscar, filtrar, ordenar, paginar e montar uma rota de visitas. Parecido com um CRM de carteira de clientes.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css" onerror="document.documentElement.classList.add('no-icons')">
 <style>
 /* Layout: sidebar vinho fixa à esquerda, área principal com cabeçalho, abas, cartões de cidade e tabela. */
@@ -18,7 +18,7 @@
   --bg:#f6f4f3; --row-hover:#fcfaf9; --card:#ffffff; --muted-bg:#fbf4ea; --paper:#fffdfa; --text:#251818;
   --orange:#c2410c; --green:#15803d; --blue:#2563eb; --amber:#b45309;
   --font-ui:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;
-  --font-display:'Space Grotesk','Figtree',system-ui,sans-serif;
+  --font-display:var(--font-ui);
   --on-accent:#fff; --on-dark-soft:rgba(255,255,255,.14);
   --side-ink:#fdf1e7; --side-label:#f3c9c9; --side-accent:#fca5a5; --side-dim:#e8c4c4; --side-hover:rgba(255,255,255,.1); --side-press:rgba(0,0,0,.18); --side-rule:rgba(255,255,255,.12);
   --st-frio:#3b82f6; --st-ativo:#16a34a; --st-morno:#d97706; --st-quente:#ea580c; --st-prospect:#78716c;
@@ -30,7 +30,8 @@
 *{box-sizing:border-box}
 html,body{height:100%;margin:0}
 body{font-family:var(--font-ui);background:var(--paper);color:var(--text);font-size:14px;line-height:1.35}
-button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
 .sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .skip{position:fixed;left:8px;top:-60px;z-index:100;background:var(--card);color:var(--text);padding:8px 12px;border-radius:var(--r-sm);font-weight:600;box-shadow:0 4px 16px rgba(0,0,0,.25)}
 .skip:focus{top:8px}
