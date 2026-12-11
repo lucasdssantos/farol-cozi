@@ -81,7 +81,7 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 .scroll{flex:1;overflow-y:auto;padding:var(--s-4) clamp(12px,1.6vw,24px) var(--s-5)}
 .scroll.has-rb{padding-bottom:92px}
 .scroll.has-rb .pag{bottom:-18px}
-.wrap{width:100%}
+.wrap{width:100%;max-width:1680px;margin-inline:auto}
 
 /* Tabs + toolbar */
 .bar{display:flex;align-items:center;justify-content:space-between;gap:var(--s-2) var(--s-3);flex-wrap:wrap;margin-bottom:var(--s-3)}
@@ -495,7 +495,9 @@ function draw(){
   $('#rb').classList.toggle('show',n>0);
 }
 
-if(matchMedia('(max-width:700px)').matches){S.view='card';$('#onde').classList.add('collapsed');$('#ondeT').setAttribute('aria-expanded','false')}
+if(matchMedia('(max-width:700px)').matches){S.view='card'}
+const ondePref=localStorage.getItem('farol-onde');
+if(matchMedia('(max-width:700px)').matches||ondePref==='closed'||(!ondePref&&innerHeight<820)){$('#onde').classList.add('collapsed');$('#ondeT').setAttribute('aria-expanded','false')}
 
 /* ---------- eventos ---------- */
 $('#cons').innerHTML=CONSULTORES.map((c,i)=>`<option value="${i}">${c}</option>`).join('');
@@ -505,7 +507,7 @@ $('#tabs').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(
 $('#sit').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;S.sit=b.dataset.s;S.page=1;render()});
 $('#chips').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;S.chip=b.dataset.c;render()});
 $('#cities').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;S.city=S.city===b.dataset.k?null:b.dataset.k;S.page=1;render()});
-$('#ondeT').addEventListener('click',()=>{const p=$('#onde');p.classList.toggle('collapsed');$('#ondeT').setAttribute('aria-expanded',!p.classList.contains('collapsed'))});
+$('#ondeT').addEventListener('click',()=>{const p=$('#onde');p.classList.toggle('collapsed');try{localStorage.setItem('farol-onde',p.classList.contains('collapsed')?'closed':'open')}catch(e){}$('#ondeT').setAttribute('aria-expanded',!p.classList.contains('collapsed'))});
 document.querySelectorAll('th [data-s]').forEach(b=>b.addEventListener('click',()=>{
   const k=b.dataset.s; S.sort=S.sort.k===k?{k,dir:-S.sort.dir}:{k,dir:k==='n'?1:-1};render()}));
 $('#sortSel').addEventListener('change',e=>{const v=e.target.value;S.sort=v?{k:v.split(':')[0],dir:+v.split(':')[1]}:{k:null,dir:1};S.page=1;render()});
@@ -580,7 +582,7 @@ const PREF='farol-menu';
 const getPref=()=>{try{return localStorage.getItem(PREF)}catch(_){return null}};
 const setPref=v=>{try{localStorage.setItem(PREF,v)}catch(_){}};
 const pq=matchMedia('(max-width:600px)');
-const initOpen=()=>mq.matches?false:(getPref()?getPref()!=='rail':innerWidth>=1200);
+const initOpen=()=>mq.matches?false:(getPref()?getPref()!=='rail':innerWidth>=1440);
 let sideOpen=initOpen();
 function applySide(){
   side.classList.toggle('rail',!sideOpen&&!pq.matches);
