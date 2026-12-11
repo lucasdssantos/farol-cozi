@@ -50,6 +50,7 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 .nav i{font-size:17px;flex:none}
 .nav .badge{margin-left:auto;background:var(--red);color:var(--on-accent);border-radius:99px;font-size:11px;min-width:18px;height:18px;display:grid;place-items:center;font-weight:700}
 .side .sp{flex:1;min-height:12px}
+.side.off{transform:translateX(-100%);visibility:hidden;transition:transform .2s,visibility 0s .2s}
 .side.rail{width:56px;overflow-x:hidden}
 .side.rail .brand{justify-content:center;padding:0 0 14px}
 .side.rail .brand>span,.side.rail .lb,.side.rail .ver{display:none}
@@ -63,7 +64,7 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 .rule{border-top:1px solid var(--side-rule);margin:6px 0}
 
 /* Main */
-.main{flex:1;min-width:0;display:flex;flex-direction:column;font-family:var(--font-ui);font-size:13px;background:var(--bg);color:var(--ink)}
+.main{flex:1;min-width:0;position:relative;display:flex;flex-direction:column;font-family:var(--font-ui);font-size:13px;background:var(--bg);color:var(--ink)}
 .top{height:46px;flex:none;background:var(--card);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;padding:0 16px}
 .ico-btn{width:28px;height:28px;border:0;background:none;border-radius:6px;display:grid;place-items:center;color:var(--mute)}
 .ico-btn:hover{background:var(--bg)}
@@ -76,10 +77,13 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 .top .sp{flex:1}
 .upd{font-size:12px;color:var(--mute);display:flex;align-items:center;gap:6px;white-space:nowrap}
 .scroll{flex:1;overflow-y:auto;padding:16px clamp(12px,1.6vw,28px) 28px}
+.scroll.has-rb{padding-bottom:92px}
 .wrap{width:100%}
 
 /* Tabs + toolbar */
-.bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:8px 12px;flex-wrap:wrap;margin-bottom:12px}
+.acts{display:flex;align-items:center;gap:8px;flex-wrap:nowrap;margin-left:auto}
+.acts select{min-width:0;text-overflow:ellipsis}
 .tabs{display:flex;gap:6px;flex-wrap:wrap}
 .tab{border:1px solid var(--line);background:var(--card);border-radius:7px;padding:6px 11px;font-size:12px;font-weight:600;color:var(--ink-2);display:flex;gap:6px;align-items:center}
 .tab small{font-size:12px;font-weight:500;color:var(--mute)}
@@ -87,7 +91,6 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 .tab.on small{color:var(--on-accent)}
 .tab:not(.on):hover{background:var(--muted-bg)}
 .tab:active{transform:translateY(1px)}
-.bar .sp{flex:1}
 .btn{border:1px solid var(--line);background:var(--card);border-radius:7px;height:30px;padding:0 11px;display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600}
 .btn:hover{background:var(--muted-bg)}
 .btn:active{background:var(--line)}
@@ -118,6 +121,8 @@ h1,h2{font-size:15px;line-height:1.3}
 .city:hover{border-color:var(--red-line)}
 .city:active{background:var(--red-soft)}
 .cities{overscroll-behavior-x:contain}
+.cities,.tw{scrollbar-width:thin;scrollbar-color:var(--line-strong) transparent}
+.nw{white-space:nowrap}
 .city.on{border-color:var(--red);background:var(--red-soft)}
 .city .cn{display:block;font-size:12px;font-weight:700;margin-bottom:3px}
 .city .n{font-size:22px;font-weight:700;letter-spacing:-.5px}
@@ -130,26 +135,34 @@ h1,h2{font-size:15px;line-height:1.3}
 
 /* Table card */
 .tbl{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
-.filt{display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.filt{display:flex;align-items:center;gap:8px 12px;padding:10px 12px;border-bottom:1px solid var(--line);flex-wrap:wrap}
 .filt label{color:var(--mute);font-size:12px}
-.sortwrap{display:none;align-items:center;gap:6px;margin-left:auto}
-.cards .sortwrap{display:flex}
+.sortwrap{display:none;align-items:center;gap:6px}
+.cards .sortwrap,.narrow .sortwrap{display:flex}
 .pills{display:flex;gap:4px}
 .pill{border:1px solid var(--line);background:var(--card);border-radius:6px;padding:4px 10px;font-size:12px;font-weight:600}
 .pill:not(.on):hover{background:var(--muted-bg)}
 .pill.on{background:var(--red);border-color:var(--red);color:var(--on-accent)}
-.show{padding:9px 12px 4px;font-size:12px;border-bottom:1px solid var(--line)}
+.show{margin-left:auto;font-size:12px}
 .show span{color:var(--mute)}
 .show strong{display:inline-block;margin-right:5px}
 .tw{overflow-x:auto}
-table{width:100%;border-collapse:collapse;min-width:900px}
+table{width:100%;border-collapse:collapse;min-width:1100px}
+th.c-emp{min-width:240px;width:30%}
+th.c-st{min-width:120px;width:120px}
+th.c-opp{min-width:170px;width:170px}
+th.c-why{min-width:220px;width:26%}
+th.c-last{min-width:120px;width:120px}
+th.c-v{min-width:110px;width:110px}
+th.c-rota{min-width:84px;width:84px}
+th.c-more{min-width:52px;width:52px}
 th{font-size:12px;color:var(--mute);font-weight:600;text-align:left;padding:10px 12px;white-space:nowrap;border-bottom:1px solid var(--line)}
 th button{border:0;background:none;padding:4px 2px;min-height:24px;font:inherit;color:inherit;display:inline-flex;gap:3px;align-items:center}
 th button:hover{color:var(--ink)}
 th.r,td.r{text-align:right}
 td{padding:9px 12px;border-bottom:1px solid var(--line-soft);vertical-align:middle}
 tbody tr:hover{background:var(--row-hover)}
-.emp .en{display:block;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.01em;max-width:460px;overflow-wrap:anywhere}
+.emp .en{display:block;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.01em;overflow-wrap:anywhere}
 .emp .en i{font-size:12px;color:var(--mute);margin-left:4px;vertical-align:-1px}
 .emp small{color:var(--mute);font-size:12px}
 .emp .cod{margin-right:6px}
@@ -162,7 +175,7 @@ tbody tr:hover{background:var(--row-hover)}
 .t-Acompanhar{background:var(--t-acompanhar-bg);color:var(--t-acompanhar-fg)}
 .t-Priorizar{background:var(--t-priorizar-bg);color:var(--t-priorizar-fg)}
 .t-Retomada{background:var(--t-retomada-bg);color:var(--t-retomada-fg)}
-.why{font-size:12px;line-height:1.35;min-width:170px}
+.why{font-size:12px;line-height:1.35}
 .why .a{color:var(--orange);font-weight:500}
 .why .b{color:var(--ink);font-weight:700;font-size:12px}
 .note{color:var(--mute);font-size:12px}
@@ -186,14 +199,15 @@ tbody tr:hover{background:var(--row-hover)}
 
 /* Cards view */
 .grid{display:none;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px;padding:12px}
-.cards .grid{display:grid}
-.cards .tw{display:none}
+.cards .grid,.narrow .grid{display:grid}
+.cards .tw,.narrow .tw{display:none}
+.wrap.narrow .seg{display:none}
 .rc{border:1px solid var(--line);border-radius:9px;padding:10px 12px;display:flex;flex-direction:column;gap:8px}
 .rc .h{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
 .rc .f{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--mute)}
 
 /* Route bar */
-.routebar{position:fixed;left:50%;bottom:18px;transform:translate(-50%,20px);opacity:0;visibility:hidden;pointer-events:none;background:var(--ink);color:var(--on-accent);border-radius:10px;padding:9px 12px 9px 16px;display:flex;gap:14px;align-items:center;box-shadow:0 10px 30px rgba(0,0,0,.25);transition:opacity .18s,transform .18s,visibility 0s .18s;z-index:30;max-width:calc(100% - 24px)}
+.routebar{position:absolute;left:50%;bottom:18px;transform:translate(-50%,20px);opacity:0;visibility:hidden;pointer-events:none;background:var(--ink);color:var(--on-accent);border-radius:10px;padding:9px 12px 9px 16px;display:flex;gap:14px;align-items:center;box-shadow:0 10px 30px rgba(0,0,0,.25);transition:opacity .18s,transform .18s,visibility 0s .18s;z-index:30;max-width:calc(100% - 24px)}
 .routebar.show{opacity:1;visibility:visible;transform:translate(-50%,0);pointer-events:auto;transition:opacity .18s,transform .18s,visibility 0s}
 .routebar :focus-visible{outline-color:var(--on-accent)}
 .routebar button{border:0;border-radius:6px;padding:6px 11px;font-weight:600;font-size:12px}
@@ -230,13 +244,27 @@ html.no-icons .side.rail .nav a::before,html.no-icons .side.rail .nav button::be
   .upd .long,.upd .ago{display:none}
   .scroll{padding:12px 12px 24px}
 }
+@media(max-width:600px){
+  .app{padding-left:0}
+  .top{height:auto;min-height:48px;flex-wrap:wrap;padding:6px 12px;gap:6px 8px}
+  .top .sp{display:block}
+  .search{order:5;flex:1 1 100%}
+  .tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -12px;padding:0 12px;width:calc(100% + 24px)}
+  .tab{flex:none}
+  .acts{width:100%}
+  .acts .btn{flex:none}
+  .acts select{flex:1}
+  .sortlbl,#sitL{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .sortwrap{margin-left:auto}
+  .sortwrap select{max-width:130px}
+}
 @media(pointer:coarse){
   .ico-btn,.seg button{width:44px;height:44px}
   .btn,.rota,.chip,.pill,.tab,.pag button,.menu button,.routebar button,.nav a,.nav button,.phd button.toggle,th button{min-height:44px}
   .btn,.rota{height:auto}
   .search input{height:44px}
   .rota-top{min-width:44px;justify-content:center}
-  .top{height:56px}
+  .top{min-height:56px}
   .toast button{min-height:36px}
 }
 @media(prefers-reduced-motion:reduce){
@@ -269,12 +297,13 @@ html.no-icons .side.rail .nav a::before,html.no-icons .side.rail .nav button::be
     <main class="scroll" id="main" tabindex="-1"><h1 class="sr-only">Oportunidades</h1><div class="wrap" id="wrap">
       <div class="bar">
         <div class="tabs" id="tabs" role="group" aria-label="Visão da carteira"></div>
-        <div class="sp"></div>
+        <div class="acts">
         <button class="btn" id="exp" title="Copia a lista filtrada em formato CSV"><i class="ph ph-copy" aria-hidden="true"></i>Copiar CSV</button>
         <select class="btn" id="cons" name="consultor" aria-label="Consultor"></select>
         <div class="seg" role="group" aria-label="Visualização">
           <button id="vList" class="on" data-fb="Lista" aria-label="Lista" aria-pressed="true" title="Lista"><i class="ph ph-list-bullets" aria-hidden="true"></i></button>
           <button id="vCard" data-fb="Cartões" aria-label="Cartões" aria-pressed="false" title="Cartões"><i class="ph ph-squares-four" aria-hidden="true"></i></button>
+        </div>
         </div>
       </div>
 
@@ -291,21 +320,21 @@ html.no-icons .side.rail .nav a::before,html.no-icons .side.rail .nav button::be
         <div class="filt">
           <span id="sitL" class="lbl">Situação:</span>
           <div class="pills" id="sit" role="group" aria-labelledby="sitL"></div>
-          <label class="sortwrap" for="sortSel">Ordenar por <select id="sortSel" name="ordem" class="btn"><option value="">Padrão</option><option value="n:1">Empresa (A–Z)</option><option value="why:-1">Mais parado</option><option value="last:-1">Última compra</option><option value="v:-1">Maior compra 180d</option></select></label>
+          <label class="sortwrap" for="sortSel"><span class="sortlbl">Ordenar por</span> <select id="sortSel" name="ordem" class="btn"><option value="">Padrão</option><option value="n:1">Empresa (A–Z)</option><option value="why:-1">Mais parado</option><option value="last:-1">Última compra</option><option value="v:-1">Maior compra 180d</option></select></label>
+          <div class="show" id="show" aria-live="polite" aria-atomic="true"></div>
         </div>
         <h2 class="sr-only">Clientes</h2>
-        <div class="show" id="show" aria-live="polite" aria-atomic="true"></div>
         <div class="tw">
           <table>
             <caption class="sr-only">Clientes com oportunidade, ordenáveis por empresa, motivo, última compra e compras dos últimos 180 dias</caption>
             <thead><tr>
-              <th scope="col" aria-sort="none"><button data-s="n">Empresa</button></th>
-              <th scope="col">Status</th>
-              <th scope="col">Oportunidade <button type="button" class="info" aria-label="Sobre a classificação de oportunidade: sugerida pelo Farol" title="Classificação sugerida pelo Farol"><i class="ph ph-info" aria-hidden="true"></i></button></th>
-              <th scope="col" aria-sort="none"><button data-s="why">Por que agora <span class="ar" data-a="why"></span></button></th>
-              <th scope="col" class="r" aria-sort="none"><button data-s="last">Última compra <span class="ar" data-a="last"></span></button></th>
-              <th scope="col" class="r" aria-sort="none"><button data-s="v">Compras 180d <span class="ar" data-a="v"></span></button></th>
-              <th scope="col"><span class="sr-only">Rota</span></th><th scope="col"><span class="sr-only">Mais ações</span></th>
+              <th scope="col" aria-sort="none" class="c-emp"><button data-s="n">Empresa</button></th>
+              <th scope="col" class="c-st">Status</th>
+              <th scope="col" class="c-opp">Oportunidade <button type="button" class="info" aria-label="Sobre a classificação de oportunidade: sugerida pelo Farol" title="Classificação sugerida pelo Farol"><i class="ph ph-info" aria-hidden="true"></i></button></th>
+              <th scope="col" aria-sort="none" class="c-why"><button data-s="why">Por que agora <span class="ar" data-a="why"></span></button></th>
+              <th scope="col" class="r c-last" aria-sort="none"><button data-s="last">Última compra <span class="ar" data-a="last"></span></button></th>
+              <th scope="col" class="r c-v" aria-sort="none"><button data-s="v">Compras 180d <span class="ar" data-a="v"></span></button></th>
+              <th scope="col" class="c-rota"><span class="sr-only">Rota</span></th><th scope="col" class="c-more"><span class="sr-only">Mais ações</span></th>
             </tr></thead>
             <tbody id="tb"></tbody>
           </table>
@@ -314,11 +343,11 @@ html.no-icons .side.rail .nav a::before,html.no-icons .side.rail .nav button::be
         <nav class="pag" id="pag" aria-label="Paginação"></nav>
       </section>
     </div></main>
+<div class="routebar" id="rb"><span id="rbT"></span><button class="go" id="rbGo">Montar rota</button><button class="cl" id="rbCl">Limpar</button></div>
   </div>
 </div>
 <div class="scrim" id="scrim" hidden></div>
 
-<div class="routebar" id="rb"><span id="rbT"></span><button class="go" id="rbGo">Montar rota</button><button class="cl" id="rbCl">Limpar</button></div>
 <dialog id="dlg" aria-labelledby="dlT"><h2 class="dh" id="dlT">Rota de visitas</h2><ol class="dl" id="dl"></ol><div class="df"><button class="btn" id="dlCopy">Copiar roteiro</button><button class="btn" id="dlX">Fechar</button></div></dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -410,7 +439,7 @@ function citiesHtml(){
   $('#chips').innerHTML=Object.keys(order).map(k=>`<button type="button" class="chip ${S.chip===k?'on':''}" aria-pressed="${S.chip===k}" data-c="${k}">${k}</button>`).join('');
   $('#cities').innerHTML=CITIES.slice().sort(order[S.chip]).map(c=>`<button type="button" class="city ${S.city===c.k?'on':''}" data-k="${esc(c.k)}" aria-pressed="${S.city===c.k}">
     <span class="cn">${esc(c.n)}</span><div class="n">${c.c}<span>de ${c.t} na cidade</span></div>
-    <div class="m"><strong>${c.v}</strong> em jogo (180 d)</div><div class="m">mais parado: <strong>${c.d} d</strong></div>
+    <div class="m"><strong>${c.v}</strong> em jogo <span class="nw">(180 d)</span></div><div class="m">mais parado: <strong>${c.d} d</strong></div>
     <div class="p">+${c.p} prospects aqui</div></button>`).join('');
 }
 const grpIco='<i class="ph ph-tree-structure" aria-hidden="true"></i>';
@@ -454,6 +483,7 @@ function draw(){
   $('#vList').setAttribute('aria-pressed',S.view==='list');$('#vCard').setAttribute('aria-pressed',S.view==='card');
   document.querySelectorAll('thead th').forEach(th=>{const b=th.querySelector('[data-s]');if(b)th.setAttribute('aria-sort',S.sort.k===b.dataset.s?(S.sort.dir>0?'ascending':'descending'):'none')});
   const n=S.route.size;
+  $('#main').classList.toggle('has-rb',n>0);
   $('#rbT').textContent=`${n} ${n===1?'cliente':'clientes'} na rota`;
   $('#rb').classList.toggle('show',n>0);
 }
@@ -542,16 +572,20 @@ const side=$('#side'),scrim=$('#scrim'),mb=$('#menuBtn');
 const PREF='farol-menu';
 const getPref=()=>{try{return localStorage.getItem(PREF)}catch(_){return null}};
 const setPref=v=>{try{localStorage.setItem(PREF,v)}catch(_){}};
-let sideOpen=mq.matches?false:getPref()!=='rail';
+const pq=matchMedia('(max-width:600px)');
+const initOpen=()=>mq.matches?false:(getPref()?getPref()!=='rail':innerWidth>=1200);
+let sideOpen=initOpen();
 function applySide(){
-  side.classList.toggle('rail',!sideOpen);
+  side.classList.toggle('rail',!sideOpen&&!pq.matches);
+  side.classList.toggle('off',!sideOpen&&pq.matches);
   scrim.hidden=!(mq.matches&&sideOpen);
   mb.setAttribute('aria-expanded',sideOpen);
   mb.setAttribute('aria-label',sideOpen?'Recolher menu':'Expandir menu');
   mb.title=sideOpen?'Recolher menu':'Expandir menu';
 }
 function setSide(o,focus){sideOpen=o;if(!mq.matches)setPref(o?'open':'rail');applySide();if(focus)mb.focus()}
-mq.addEventListener('change',()=>{sideOpen=mq.matches?false:getPref()!=='rail';applySide()});
+mq.addEventListener('change',()=>{sideOpen=initOpen();applySide()});
+pq.addEventListener('change',applySide);
 mb.onclick=()=>setSide(!sideOpen);
 scrim.onclick=()=>setSide(false,true);
 applySide();
@@ -560,6 +594,7 @@ let tt;function toast(m,undo){
   if(undo){const b=document.createElement('button');b.type='button';b.textContent='Desfazer';b.onclick=()=>{undo();t.classList.remove('show')};t.append(b)}
   t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),undo?6000:2400);
 }
+new ResizeObserver(es=>{const w=es[0].contentRect.width;const nr=w<1120;$('#tbl').classList.toggle('narrow',nr);$('#wrap').classList.toggle('narrow',nr)}).observe($('#tbl'));
 render();
 document.fonts.load('16px Phosphor').then(f=>{if(!f.length)document.documentElement.classList.add('no-icons')},()=>document.documentElement.classList.add('no-icons'));
 </script>
