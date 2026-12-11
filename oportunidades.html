@@ -134,16 +134,18 @@ h1,h2{font-size:17px;line-height:1.3}
 .nw{white-space:nowrap}
 .city.on{border-color:var(--red);background:var(--red-soft)}
 .city.on::after{content:'✓';position:absolute;top:8px;right:10px;font-size:13px;font-weight:700;color:var(--red)}
-.city .cn{display:flex;align-items:baseline;gap:5px;font-size:13px;margin-bottom:2px}
+.city .cn{display:flex;align-items:baseline;gap:6px;font-size:14px;margin-bottom:4px}
 .city.on .cn{padding-right:16px}
-.city .cn b{font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.city .cn b{font-weight:700;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .city .cn i{font-style:normal;font-size:12px;color:var(--mute);flex:none}
-.city .n{font-size:24px;font-weight:700;letter-spacing:-.5px;line-height:1.2;white-space:nowrap}
-.city .n span{font-size:12px;font-weight:500;color:var(--ink-2);letter-spacing:0;margin-left:4px}
-.city .n em{font-style:normal;color:var(--mute)}
-.city .m{font-size:12px;color:var(--ink-2);margin-top:6px}
-.city .m strong{color:var(--ink);font-weight:700}
+.city .n{font-size:30px;font-weight:700;letter-spacing:-.8px;line-height:1.1;white-space:nowrap;color:var(--ink)}
+.city .n span{font-size:12px;font-weight:600;color:var(--ink-2);letter-spacing:0;margin-left:5px}
+.city .n em{font-style:normal;font-weight:400;color:var(--mute)}
+.city .m{font-size:12px;color:var(--mute);margin-top:8px}
+.city .m strong{color:var(--ink);font-weight:700;font-size:14px;margin-right:2px}
 .city .m2{font-size:12px;color:var(--mute);margin-top:2px}
+.city .p{font-size:12px;color:var(--blue);margin-top:8px;padding-top:8px;border-top:1px dashed var(--line-strong)}
+.city .p strong{font-weight:700}
 .city .m2 strong{font-weight:600;color:var(--ink-2)}
 .cap{padding:0 var(--s-4) var(--s-3);font-size:12px;color:var(--mute)}
 .panel.collapsed .cities,.panel.collapsed .cap,.panel.collapsed .sortc{display:none}
@@ -518,7 +520,7 @@ function citiesHtml(){
     <span class="cn" title="${esc(c.n)}"><b>${esc(nm)}</b>${uf?`<i>${esc(uf)}</i>`:''}</span>
     <div class="n">${c.c}<span>clientes <em>de ${c.t}</em></span></div>
     <div class="m" title="Valor em orçamentos abertos nos últimos 180 dias"><strong>${val}</strong> em orçamentos</div>
-    <div class="m2">parado há <strong>${c.d} d</strong></div><div class="m2">+${c.p} prospects na região</div></button>`}).join('');
+    <div class="m2">parado há <strong>${c.d} d</strong></div><div class="p"><strong>+${c.p}</strong> prospects na região</div></button>`}).join('');
 }
 const grpIco='<i class="ph ph-tree-structure" aria-hidden="true"></i>';
 function rowCells(x){
