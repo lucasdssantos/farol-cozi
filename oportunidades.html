@@ -316,7 +316,7 @@ td{padding:var(--s-3) var(--s-4);border-bottom:1px solid var(--line-soft);vertic
 tbody tr:hover{background:var(--row-hover)}
 .emp .en{border:0;background:none;padding:0;font-family:inherit;text-align:left;cursor:pointer;display:block;font-size:13px;font-weight:500;color:var(--ink);text-transform:uppercase;letter-spacing:.01em;overflow-wrap:anywhere}
 .emp .en:hover{color:var(--red);text-decoration:underline;text-underline-offset:3px}
-.emp{position:relative;min-width:0;max-width:196px}
+.emp{position:relative;min-width:0;max-width:240px}
 .rc .emp{max-width:none}
 .emp .en{display:block;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.emp.hasg .en{padding-right:32px}
 .emp .grp{position:absolute;top:-3px;right:0;display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border:1px solid var(--line);background:var(--card);border-radius:6px;color:var(--mute);cursor:pointer;padding:0}
@@ -684,9 +684,9 @@ const stLabel=x=>x.st==='Ativo'?'Ativo':x.st==='Prospect'?'Prospect':'Inativo '+
 const stHtml=x=>x.st==='Ativo'||x.st==='Prospect'?x.st:`Inativo <em>${x.st}</em>`;
 const cityTxt=c=>{const [a,b]=c.n.split(' · ');return b?`${a} (${b})`:a};
 const stTempo=t=>{const g=r=>{const m=String(t).match(r);return m?+m[1]:0},a=g(/(\d+)\s*a/),m=g(/(\d+)\s*m/),d=g(/(\d+)\s*d/);
-  const pl=(n,u,us)=>n+' '+(n===1?u:us),o=[];if(a)o.push(pl(a,'ano','anos'));if(m)o.push(pl(m,'mês','meses'));if(!a&&!m&&d)o.push(pl(d,'dia','dias'));
-  return o.length?o.join(' e '):t};
-const stLine=x=>x.st==='Prospect'||!x.stSub||x.stSub==='—'?'sem histórico de compra':(x.st==='Ativo'?'comprou há ':'sem compra há ')+stTempo(x.stSub);
+  const o=[];if(a)o.push(a+'a');if(m)o.push(m+'m');if(!a&&!m&&d)o.push(d+'d');return o.length?'Há '+o.join(' '):t};
+const stLong=x=>x.st==='Prospect'||!x.stSub||x.stSub==='—'?'sem histórico de compra':(x.st==='Ativo'?'comprou ':'sem compra ')+stTempo(x.stSub).toLowerCase();
+const stLine=x=>x.st==='Prospect'||!x.stSub||x.stSub==='—'?'Sem histórico':stTempo(x.stSub);
 function whyA(x){
   const p=String(x.l1).split(' · ');
   return p.length>1?`<span class="tg">${esc(p[0])}</span><span class="vl">${esc(p[1])}</span>${p[2]?`<span class="dt">${esc(p[2])}</span>`:''}`:esc(x.l1);
@@ -988,7 +988,7 @@ function renderPop(pts){
   const x=p.x,v=mapView();
   const sx=(p.px-v.x0)/v.k,sy=(p.py-v.y0)/v.k;
   const on=S.route.has(x.id);
-  pop.innerHTML=`<button type="button" class="x" id="mpx" aria-label="Fechar">×</button><h3>${esc(x.n)}</h3><div class="sub sep"><span>${esc(x.city)} <span class="uf">${x.uf}</span></span>${x.cod!=='novo'&&x.cod!=='—'?'<span>cód. '+esc(x.cod)+'</span>':''}</div><div class="row"><span class="sp sp-${x.st}"><span class="dot" aria-hidden="true"></span>${stHtml(x)}</span><span style="color:var(--mute)">${esc(stLine(x))}</span></div><div class="row"><span class="tag t-${x.opp.split(' ')[0]}">${esc(x.opp)}</span></div><div class="why" style="margin-bottom:10px"><div class="a">${whyA(x)}</div></div><button type="button" class="rota" id="mpr" aria-pressed="${on}">${on?'Remover da rota':'Adicionar à rota'}</button>`;
+  pop.innerHTML=`<button type="button" class="x" id="mpx" aria-label="Fechar">×</button><h3>${esc(x.n)}</h3><div class="sub sep"><span>${esc(x.city)} <span class="uf">${x.uf}</span></span>${x.cod!=='novo'&&x.cod!=='—'?'<span>cód. '+esc(x.cod)+'</span>':''}</div><div class="row"><span class="sp sp-${x.st}"><span class="dot" aria-hidden="true"></span>${stHtml(x)}</span><span style="color:var(--mute)">${esc(stLong(x))}</span></div><div class="row"><span class="tag t-${x.opp.split(' ')[0]}">${esc(x.opp)}</span></div><div class="why" style="margin-bottom:10px"><div class="a">${whyA(x)}</div></div><button type="button" class="rota" id="mpr" aria-pressed="${on}">${on?'Remover da rota':'Adicionar à rota'}</button>`;
   pop.hidden=false;
   const W=240,H=pop.offsetHeight,bw=v.cw,bh=v.ch;
   let l=sx+16,t=sy-H/2;if(l+W>bw-8)l=sx-W-16;if(l<8)l=8;t=Math.max(8,Math.min(t,bh-H-8));
@@ -1080,7 +1080,7 @@ function cdRender(keep){
   const ordHtml=ords.length?`<ul class="cd-ord">${shown.map(o=>`<li><b>${CD.ord==='pedido'?'PD-'+o.pd:'NF-e '+String(o.nf).padStart(8,'0')}</b><span>${o.d.toLocaleDateString('pt-BR')}</span><span style="color:var(--mute)">${CD.ord==='pedido'?'Faturado':'Autorizada'}</span><b>${brl2(o.v)}</b></li>`).join('')}</ul>${ords.length>shown.length?`<p style="font-size:12px;color:var(--mute);margin:8px 0 0">Mostrando ${shown.length} de ${ords.length} pedidos.</p>`:''}`:`<div class="cd-empty">Sem pedidos para exibir</div>`;
     $('#cdBody').innerHTML=`<div class="cd-top"><div style="min-width:0"><h2 id="cdT">${esc(x.n)}</h2>
   <div class="sub sep"><span>Consultor <b>${esc(CONSULTORES[x.cons]||'—')}</b></span><span>${x.cod!=='novo'?'cód. <b>'+esc(x.cod)+'</b>':'prospect, sem código'}</span></div>
-  <div class="cd-meta"><span class="sp sp-${x.st}"><span class="dot" aria-hidden="true"></span>${stHtml(x)}</span><span class="cd-pill">${esc(stLine(x))}</span><span class="cd-pill">${esc(x.city)} <span class="uf">${x.uf}</span></span><span class="cd-pill">Crédito desta loja: ${esc(d.cred)}</span>${d.adv?'<span class="cd-pill warn">Só pagamento antecipado</span>':''}</div>
+  <div class="cd-meta"><span class="sp sp-${x.st}"><span class="dot" aria-hidden="true"></span>${stHtml(x)}</span><span class="cd-pill">${esc(stLong(x))}</span><span class="cd-pill">${esc(x.city)} <span class="uf">${x.uf}</span></span><span class="cd-pill">Crédito desta loja: ${esc(d.cred)}</span>${d.adv?'<span class="cd-pill warn">Só pagamento antecipado</span>':''}</div>
   <div class="cd-act"><a class="btn" href="${gl}" target="_blank" rel="noopener">Ver no Google</a><button type="button" class="btn" id="cdCopy">Copiar resumo</button><button type="button" class="btn" id="cdRota" aria-pressed="${S.route.has(x.id)}">${S.route.has(x.id)?'Remover da rota':'Adicionar à rota'}</button></div></div>
   <button type="button" class="x" id="cdX" aria-label="Fechar">×</button></div>
   <div class="cd-scroll">${per}
@@ -1100,7 +1100,7 @@ function cdRender(keep){
     if(e.target===dlg){dlg.close();return}
     const t=e.target.closest('button');if(!t)return;
     if(t.id==='cdX'){dlg.close();return}
-    if(t.id==='cdCopy'){const x=CD.x,tot=CD.d.m.slice(24-CD.n).reduce((a,b)=>a+b,0);const txt=`${x.n}\n${x.city}/${x.uf}${x.cod!=='novo'?', cód. '+x.cod:''}\nSituação: ${stLabel(x)} (${stLine(x)})\nFaturado nos últimos ${CD.n} meses: ${brl(tot)}\nÚltimo faturamento: ${x.last}`;try{navigator.clipboard.writeText(txt).then(()=>toast('Resumo copiado'),()=>toast('Não foi possível copiar'))}catch(_){toast('Não foi possível copiar')}return}
+    if(t.id==='cdCopy'){const x=CD.x,tot=CD.d.m.slice(24-CD.n).reduce((a,b)=>a+b,0);const txt=`${x.n}\n${x.city}/${x.uf}${x.cod!=='novo'?', cód. '+x.cod:''}\nSituação: ${stLabel(x)} (${stLong(x)})\nFaturado nos últimos ${CD.n} meses: ${brl(tot)}\nÚltimo faturamento: ${x.last}`;try{navigator.clipboard.writeText(txt).then(()=>toast('Resumo copiado'),()=>toast('Não foi possível copiar'))}catch(_){toast('Não foi possível copiar')}return}
     if(t.id==='cdRota'){const id=CD.x.id;S.route.has(id)?S.route.delete(id):S.route.add(id);render();cdRender();refocus('#cdRota');return}
     let sel=null;
     if(t.dataset.view){CD.view=t.dataset.view;sel=`[data-view="${t.dataset.view}"]`}
