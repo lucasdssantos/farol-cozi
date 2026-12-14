@@ -367,6 +367,9 @@ td .tag,.rc .tag{cursor:default;user-select:text}
 .why .dt{color:var(--mute);font-variant-numeric:tabular-nums;padding-left:8px;border-left:1px solid var(--line-strong);line-height:1.2}
 .why .b{color:var(--mute)}
 .why .b strong{color:var(--ink);font-weight:600}
+.why .b strong.sv-ok{color:var(--ink-2)}
+.why .b strong.sv-md{color:#a15c07}
+.why .b strong.sv-hi{color:#b91c1c}
 .why .b .c{margin-left:6px}
 .why .c{color:var(--mute)}
 .sep{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:8px;row-gap:2px}
@@ -690,8 +693,15 @@ function whyA(x){
 }
 function whyHtml(x){
   const a=whyA(x);
-  const b=x.l3==='sem compra'?`Sem compra há <strong>${esc(x.l2)}</strong>`:`<strong>${esc(x.l2)}</strong><span class="c">${esc(x.l3)}</span>`;
-  return `<div class="why"><div class="a">${a}</div><div class="b">${b}</div></div>`;
+  let b,tip='';
+  if(x.l3==='sem compra'){const sv=x.days>=730?'hi':x.days>=365?'md':'ok';b=`Sem compra há <strong class="sv-${sv}">${esc(x.l2)}</strong>`;tip=''}
+  else{
+    const cad=+(String(x.l3).match(/(\d+)/)||[])[1],r=cad?x.days/cad:0;
+    const sev=r>=3?'hi':r>=1.2?'md':'ok';
+    if(cad)tip=r<1.2?`Dentro do ritmo: compra a cada ${cad} dias`:`${r.toFixed(1).replace('.',',')}x o intervalo habitual de compra (${cad} dias)`;
+    b=`<strong class="sv-${sev}">${esc(x.l2)}</strong><span class="c">${esc(x.l3)}</span>`;
+  }
+  return `<div class="why"${tip?` title="${esc(tip)}"`:''}><div class="a">${a}</div><div class="b">${b}</div></div>`;
 }
 const grpBtn=x=>`<button type="button" class="grp" data-grp="${x.id}" aria-haspopup="dialog" aria-expanded="false" aria-label="Ver todos os CNPJs deste grupo empresarial: ${esc(x.n)}" title="Ver todos os CNPJs deste grupo empresarial"><i class="ph ph-buildings" aria-hidden="true"></i></button>`;
 function rowCells(x){
