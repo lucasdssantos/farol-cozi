@@ -339,6 +339,22 @@ td .tag,.rc .tag{cursor:default;user-select:text}
 .kebab{position:relative}
 .menu{position:fixed;z-index:20;background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);box-shadow:0 8px 24px rgba(40,20,20,.15);min-width:170px;padding:4px;text-align:left;overscroll-behavior:contain}
 .menu button{display:block;width:100%;border:0;background:none;text-align:left;padding:7px 10px;border-radius:var(--r-sm);font-size:12px}
+.acts #cons{display:inline-flex;align-items:center;gap:8px;max-width:220px}
+.acts #cons span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.acts #cons .ph-caret-down{font-size:12px;color:var(--mute);margin-left:2px}
+.acts #cons.on{border-color:var(--red-line);background:var(--red-soft);color:var(--wine)}
+.cpop{position:fixed;z-index:25;background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);box-shadow:0 12px 32px rgba(60,30,20,.18);padding:6px}
+.cpop .cs{display:flex;align-items:center;gap:8px;height:36px;padding:0 10px;border-radius:var(--r-sm);background:var(--bg);border:1px solid var(--line);margin-bottom:6px}
+.cpop .cs:focus-within{border-color:var(--line-strong);box-shadow:0 0 0 3px rgba(220,38,38,.12)}
+.cpop .cs i{color:var(--mute);font-size:15px}
+.cpop input{flex:1;min-width:0;border:0;background:none;outline:none;font:inherit;font-size:13px;color:var(--ink)}
+.cpop ul{list-style:none;margin:0;padding:0;max-height:260px;overflow:auto}
+.cpop li{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:var(--r-sm);font-size:13px;cursor:pointer;color:var(--ink)}
+.cpop li.act{background:var(--muted-bg)}
+.cpop li .ck{width:16px;color:var(--red);font-size:15px;visibility:hidden;display:inline-flex}
+.cpop li[aria-selected=true] .ck{visibility:visible}
+.cpop li[aria-selected=true] .t{font-weight:600}
+.cpop li.none{cursor:default;color:var(--mute);justify-content:center;padding:14px 10px}
 .menu button{display:flex;align-items:center;gap:10px;padding:9px 12px;font-size:13px;color:var(--ink)}
 .menu button i{color:var(--mute);font-size:16px}
 .menu button:focus{outline:none}.menu button:focus-visible{background:var(--muted-bg);box-shadow:inset 0 0 0 1px var(--line-strong)}
@@ -457,7 +473,7 @@ html,body,.app,.scroll,#main{height:auto!important;overflow:visible!important;ba
         <div class="tabs" id="tabs" role="group" aria-label="Visão da carteira"></div>
         <div class="acts">
         <button class="btn kebab" id="exp" type="button" aria-haspopup="menu" aria-expanded="false" title="Exporta a lista filtrada"><i class="ph ph-export" aria-hidden="true"></i>Exportar<i class="ph ph-caret-down" aria-hidden="true"></i></button>
-        <select class="btn" id="cons" name="consultor" aria-label="Consultor"></select>
+        <button class="btn" id="cons" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="Consultor"><i class="ph ph-users" aria-hidden="true"></i><span id="consL">Todos os consultores</span><i class="ph ph-caret-down" aria-hidden="true"></i></button>
         <div class="seg" role="group" aria-label="Visualização">
           <button id="vList" class="on" data-fb="Lista" aria-label="Lista" aria-pressed="true" title="Lista"><i class="ph ph-list-bullets" aria-hidden="true"></i></button>
           <button id="vMap" data-fb="Mapa" aria-label="Mapa" aria-pressed="false" title="Mapa de clientes"><i class="ph ph-map-trifold" aria-hidden="true"></i></button>
@@ -688,8 +704,44 @@ const ondePref=localStorage.getItem('farol-onde');
 if(matchMedia('(max-width:700px)').matches||ondePref==='closed'||(!ondePref&&innerHeight<820)){$('#onde').classList.add('collapsed');$('#ondeT').setAttribute('aria-expanded','false')}
 
 /* ---------- eventos ---------- */
-$('#cons').innerHTML=CONSULTORES.map((c,i)=>`<option value="${i}">${c}</option>`).join('');
-$('#cons').addEventListener('change',e=>{S.cons=+e.target.value;S.page=1;render()});
+function setCons(i){S.cons=i;$('#consL').textContent=CONSULTORES[i];$('#cons').classList.toggle('on',i>0)}
+function closeCons(ref){const p=document.querySelector('.cpop');if(p)p.remove();$('#cons').setAttribute('aria-expanded','false');if(ref)$('#cons').focus()}
+function openCons(kb){
+  if(document.querySelector('.cpop')){closeCons();return}
+  closeMenu();const b=$('#cons');
+  const d=document.createElement('div');d.className='cpop';
+  d.innerHTML='<div class="cs"><i class="ph ph-magnifying-glass" aria-hidden="true"></i><input type="search" id="cq" placeholder="Buscar consultor" aria-label="Buscar consultor" autocomplete="off" role="combobox" aria-controls="cl" aria-expanded="true"></div><ul id="cl" role="listbox" aria-label="Consultores"></ul>';
+  let act=0,vis=[];
+  const list=d.querySelector('#cl'),inp=d.querySelector('#cq');
+  const norm=t=>t.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+  function paint(){
+    const q=norm(inp.value.trim());
+    vis=CONSULTORES.map((n,i)=>({n,i})).filter(o=>!q||norm(o.n).includes(q));
+    if(act>=vis.length)act=Math.max(0,vis.length-1);
+    list.innerHTML=vis.length?vis.map((o,k)=>`<li role="option" id="co${o.i}" data-i="${o.i}" aria-selected="${o.i===S.cons}" class="${k===act?'act':''}"><span class="ck"><i class="ph ph-check" aria-hidden="true"></i></span><span class="t">${esc(o.n)}</span></li>`).join(''):'<li class="none" role="presentation">Nenhum consultor encontrado</li>';
+    inp.setAttribute('aria-activedescendant',vis[act]?'co'+vis[act].i:'');
+    const a=list.querySelector('.act');if(a)a.scrollIntoView({block:'nearest'});
+  }
+  function pick(i){setCons(i);S.page=1;closeCons(true);render()}
+  inp.addEventListener('input',()=>{act=0;paint()});
+  d.addEventListener('keydown',e=>{
+    if(e.key==='ArrowDown'){e.preventDefault();act=Math.min(vis.length-1,act+1);paint()}
+    else if(e.key==='ArrowUp'){e.preventDefault();act=Math.max(0,act-1);paint()}
+    else if(e.key==='Enter'){e.preventDefault();if(vis[act])pick(vis[act].i)}
+    else if(e.key==='Escape'){e.preventDefault();e.stopPropagation();closeCons(true)}
+    else if(e.key==='Tab')closeCons();
+  });
+  list.addEventListener('click',e=>{const li=e.target.closest('[data-i]');if(li)pick(+li.dataset.i)});
+  list.addEventListener('mousemove',e=>{const li=e.target.closest('[data-i]');if(!li)return;const k=vis.findIndex(o=>o.i===+li.dataset.i);if(k!==act){act=k;list.querySelectorAll('li').forEach((x,j)=>x.classList.toggle('act',j===k))}});
+  b.parentElement.appendChild(d);b.setAttribute('aria-expanded','true');
+  const r=b.getBoundingClientRect();d.style.minWidth=Math.max(240,r.width)+'px';
+  d.style.left=Math.max(8,Math.min(r.left,innerWidth-d.offsetWidth-8))+'px';d.style.top=(r.bottom+6)+'px';
+  act=Math.max(0,CONSULTORES.findIndex((_,i)=>i===S.cons));paint();inp.focus();
+}
+$('#cons').addEventListener('click',e=>{e.stopPropagation();openCons()});
+document.addEventListener('click',e=>{if(!e.target.closest('.cpop')&&!e.target.closest('#cons'))closeCons()});
+document.addEventListener('scroll',e=>{if(!e.target.closest||!e.target.closest('.cpop'))closeCons()},true);
+addEventListener('resize',()=>closeCons());
 let qt;$('#q').addEventListener('input',e=>{clearTimeout(qt);const v=e.target.value;qt=setTimeout(()=>{S.q=v;S.page=1;render()},120)});
 $('#tabs').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;S.tab=b.dataset.t;S.page=1;render()});
 $('#sit').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;S.sit=b.dataset.s;S.page=1;render()});
@@ -698,7 +750,7 @@ $('#cities').addEventListener('click',e=>{const b=e.target.closest('[data-k]');i
 function clearF(k){
   if(k==='city'||k==='all')S.city=null;
   if(k==='q'||k==='all'){S.q='';$('#q').value=''}
-  if(k==='cons'||k==='all'){S.cons=0;$('#cons').value='0'}
+  if(k==='cons'||k==='all'){setCons(0)}
   if(k==='sit'||k==='all')S.sit='todos';
   S.page=1;render();
   const nx=document.querySelector('.act:not([hidden]) [data-rm]');
