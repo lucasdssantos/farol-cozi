@@ -359,6 +359,7 @@ tbody tr:hover{background:var(--row-hover)}
 .t-Comprou{background:var(--t-comprou-bg);color:var(--t-comprou-fg)}
 .t-Acompanhar{background:var(--t-acompanhar-bg);color:var(--t-acompanhar-fg)}
 .t-Priorizar{background:var(--t-priorizar-bg);color:var(--t-priorizar-fg)}
+.t-Debito{background:#7f1d1d;color:#fff}
 .t-Retomada{background:var(--t-retomada-bg);color:var(--t-retomada-fg)}
 /* colunas informativas: sem pílula, sem cara de botão */
 .stc .sp{background:none;height:auto;padding:0;gap:7px;color:var(--ink-2);font-weight:500;font-size:13px}
@@ -620,6 +621,7 @@ html,body,.app,.scroll,#main{height:auto!important;overflow:visible!important;ba
 <li><span class="tag t-Acompanhar">Acompanhar</span><span>Cliente ativo que ainda não chegou ao ponto de recompra, ou que passou do ritmo com chance menor de comprar.</span></li>
 <li><span class="tag t-Retomada">Retomada provável</span><span>Cliente inativo com boa chance de voltar a comprar. Vale insistir.</span></li>
 <li><span class="tag t-Reativar">Reativar</span><span>Cliente inativo que esfriou. Exige um esforço de reconquista.</span></li>
+<li><span class="tag t-Debito">Débito vencido</span><span>O grupo tem mais de R$ 100 em títulos vencidos há mais de 30 dias. Fica fora das listas de ação até quitar, mas continua na busca e em "Toda a carteira".</span></li>
 <li><span class="tag t-Comprou">Comprou recentemente</span><span>Já comprou depois da data prevista. Previsão cumprida, sem urgência.</span></li>
 </ul>
 <div class="note"><h3>Sobre o ritmo de compra</h3><p>O ritmo é o intervalo habitual entre as compras do cliente. Passar do ritmo é um fato histórico, não uma data prevista: a previsão pode errar por volta de dois meses e, em boa parte dos casos, o cliente já comprou depois dela.</p><p>A contagem vale a partir da última compra <strong>nesta loja</strong>. A coluna "Última compra" mostra a do <strong>grupo</strong>, por isso as duas podem não bater quando outra filial comprou.</p></div>
@@ -634,12 +636,14 @@ const DATA = [["MARCOS DANIEL TORRES", "39588", "Botucatu", "SP", "Frio", "2a 6m
 
 const CONSULTORES = ['Todos os consultores','ADELINO REPRESENTACOES LTDA','A C SANTOS BILAQUE','ALFA NORDESTE REPR. LTDA','AUDACIA REPRESENTACOES LTDA','62.394.885 DIOGO EDSON MOREIRA','BRUNO TAVARES MOREIRA ME','CAMILA DUARTE REPRESENTACOES','DELTA COMERCIAL REPRES. LTDA','EDUARDO LACERDA E CIA LTDA','FERNANDA ALBUQUERQUE REPR.','GP REPRESENTACOES COMERCIAIS','H V VASCONCELOS LTDA','IGOR MATSUDA EIRELI','J R CASTRO REPRESENTACOES','NORTE SUL REPRESENTACOES LTDA'];
 const CONS_COD = ['','1026','1803','2417','3590','1512','8590','4471','5203','26839','6118','7342','2908','3376','4825','5937'];
-const rows = DATA.map(([n,cod,city,uf,st,stSub,opp,l1,l2,l3,last,v,g],i)=>{
+const DEBITO=new Set([3,9,17,26,41]); // exemplos de clientes com débito vencido
+const rows = DATA.map(([n,cod,city,uf,st,stSub,opp0,l1,l2,l3,last,v,g],i)=>{
+  const opp=DEBITO.has(i)?'Débito vencido':opp0;
   const [lastDate,lastNote='']=last.split('|');const ld=lastDate.split('/');
   return {id:i,n,cod,city,uf,st,stSub,opp,l1,l2,l3,last:lastDate,lastNote,
     lastD:new Date(+ld[2],+ld[1]-1,+ld[0]).getTime(),v,g,cons:1+(i%15),
     days:whyDays(l2),
-    tab: opp==='Comprou recentemente'||opp==='Acompanhar' ? 'hoje' : 'acao'};
+    tab: opp==='Débito vencido' ? 'carteira' : opp==='Comprou recentemente'||opp==='Acompanhar' ? 'hoje' : 'acao'};
 });
 function whyDays(s){
   let d=0,m;
@@ -667,8 +671,8 @@ const fmtV=v=>v?(v>=1000?`R$ ${nfInt.format(Math.round(v/1000))} mil`:`R$ ${nfIn
 const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
 
 const STC={Frio:'var(--st-frio)',Ativo:'var(--st-ativo)',Morno:'var(--st-morno)',Quente:'var(--st-quente)',Prospect:'var(--st-prospect)'};
-const OPPI={'Reativar':'arrow-counter-clockwise','Comprou recentemente':'check-circle','Acompanhar':'eye','Priorizar':'flag','Retomada provável':'arrows-clockwise'};
-const OPPC={'Reativar':'Reativar','Comprou recentemente':'Comprou','Acompanhar':'Acompanhar','Priorizar':'Priorizar','Retomada provável':'Retomada'};
+const OPPI={'Reativar':'arrow-counter-clockwise','Comprou recentemente':'check-circle','Acompanhar':'eye','Priorizar':'flag','Retomada provável':'arrows-clockwise','Débito vencido':'warning-circle'};
+const OPPC={'Reativar':'Reativar','Comprou recentemente':'Comprou','Acompanhar':'Acompanhar','Priorizar':'Priorizar','Retomada provável':'Retomada','Débito vencido':'Debito'};
 
 /* ---------- navegação lateral ---------- */
 const ic={a:'sparkle',b:'squares-four',c:'target',d:'map-trifold',e:'chart-bar',f:'users-three',g:'presentation-chart',h:'truck',i:'file-text',j:'calendar-x',k:'path',l:'chat-circle-text',m:'megaphone',p:'sliders-horizontal',q:'sign-out',r:'bell',s:'download-simple',t:'package',u:'snowflake',v:'chart-line-up',w:'whatsapp-logo',x:'identification-card',y:'gear'};
@@ -689,6 +693,7 @@ document.querySelectorAll('.side [data-nav]').forEach(a=>a.addEventListener('cli
 function filtered(){
   const q=norm(S.q.trim());
   let r=ALL.filter(x=>{
+    if(x.tab==='carteira' && S.tab!=='carteira' && !q) return false; // débito vencido: fora das listas de ação, aparece na busca e em Toda a carteira
     if(S.tab==='hoje' && x.tab==='prospect') return false;
     if(S.tab==='acao' && x.tab!=='acao') return false;
     if(S.tab==='prospect' && x.tab!=='prospect') return false;
