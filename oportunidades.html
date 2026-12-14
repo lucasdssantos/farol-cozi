@@ -649,7 +649,7 @@ function citiesHtml(){
   $('#cities').innerHTML=CITIES.slice().sort(order[S.chip]).map(c=>{const [nm,uf]=c.n.split(' · ');const val=parseFloat(c.v.replace(/\D/g,''))/100;return `<button type="button" class="city ${S.city===c.k?'on':''}" data-k="${esc(c.k)}" aria-pressed="${S.city===c.k}">
     <span class="cn" title="${esc(cityTxt(c))}"><b>${esc(nm)}</b>${uf?`<i>${esc(uf)}</i>`:''}</span>
     <div class="mx"><div><span class="lb2">Clientes</span><div class="v" title="${c.c.toLocaleString('pt-BR')} clientes pedindo ação de ${c.t.toLocaleString('pt-BR')} na cidade">${cmp(c.c)} <small>/ ${cmp(c.t)}</small></div></div>
-    <div><span class="lb2">Em orçamentos</span><div class="v" title="${esc(c.v)} em orçamentos abertos nos últimos 180 dias">R$ ${cmp(val)}</div></div></div>
+    <div><span class="lb2">Em jogo</span><div class="v" title="${esc(c.v)} em orçamentos abertos nos últimos 180 dias">R$ ${cmp(val)}</div></div></div>
     <div class="stt ${c.d<90?'ok':''}">Parado há ${c.d} dias</div>
     <div class="p"><strong>+${c.p.toLocaleString('pt-BR')}</strong> prospects na região</div></button>`}).join('');
 }
