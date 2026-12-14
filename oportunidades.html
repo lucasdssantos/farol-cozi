@@ -211,11 +211,15 @@ dialog.cd::backdrop{background:rgba(42,24,16,.5)}
 .cd-st::before{content:'';width:8px;height:8px;border-radius:50%;background:#a79c93;flex:none}
 .cd-st.s-Ativo::before{background:#4f9a6a}
 .cd-st em{font-style:normal;font-weight:400;color:var(--mute)}
-.cd-cls{cursor:pointer;font:inherit;font-size:12px}
-.cd-cls b{font-weight:700;color:var(--ink)}
-.cd-cls i{font-size:14px;color:var(--mute)}
-.cd-cls:hover{background:var(--muted-bg)}
-.cd-cls[aria-expanded=true]{background:var(--muted-bg);border-color:var(--line-strong)}
+:root{--cl-S:#c78d00;--cl-A:#3f8f2a;--cl-B:#1f94a6;--cl-C:#a98240}
+.cd-cls{cursor:pointer;font:inherit;font-size:12px;border-color:transparent;color:#fff;background:var(--c)}
+.cd-cls[data-c=S],.cpol .cl[data-c=S]{--c:var(--cl-S)}.cd-cls[data-c=A],.cpol .cl[data-c=A]{--c:var(--cl-A)}.cd-cls[data-c=B],.cpol .cl[data-c=B]{--c:var(--cl-B)}.cd-cls[data-c=C],.cpol .cl[data-c=C]{--c:var(--cl-C)}
+.cd-cls b{font-weight:700;color:#fff}
+.cd-cls i{font-size:14px;color:#fff;opacity:.85}
+.cd-cls:hover{filter:brightness(.93)}
+.cd-cls[aria-expanded=true]{filter:brightness(.88)}
+.cd-cls:focus-visible{outline:2px solid var(--c);outline-offset:2px}
+.cpol .cl{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:6px;background:var(--c);color:#fff;font-weight:700;font-size:12px}
 .cpol{position:fixed;z-index:30;width:min(500px,calc(100vw - 24px));background:var(--card);border:1px solid var(--line-strong);border-radius:var(--r-sm);box-shadow:0 10px 30px rgba(42,31,27,.18);padding:14px 16px;font-size:12px;color:var(--ink-2)}
 .cpol h4{margin:0 0 2px;font-size:13px;color:var(--ink)}
 .cpol p{margin:0 0 10px;color:var(--mute)}
@@ -224,8 +228,8 @@ dialog.cd::backdrop{background:rgba(42,24,16,.5)}
 .cpol th,.cpol td{padding:6px 8px;text-align:left;border-bottom:1px solid var(--line-soft);font-weight:400;white-space:nowrap}
 .cpol th{color:var(--mute);font-size:11px;background:none;position:static;box-shadow:none}
 .cpol td:nth-child(3),.cpol td:nth-child(4),.cpol th:nth-child(3),.cpol th:nth-child(4){text-align:right}
-.cpol tr.me td{background:var(--red-soft);color:var(--wine);font-weight:600}
-.cpol tr.me td small{font-weight:700;margin-left:6px;font-size:10.5px}
+.cpol tr.me td{background:var(--muted-bg);color:var(--ink);font-weight:600}
+.cpol tr.me td small{font-weight:600;margin-left:8px;font-size:11px;color:var(--mute)}
 .cd-yt td.v,.cd-yt th.v{text-align:right}
 .cd-yt .up{color:var(--green);font-weight:600}.cd-yt .dn{color:var(--t-reativar-fg);font-weight:600}.cd-yt .nu{color:var(--mute)}
 .cd-yt tfoot td{font-weight:700;border-top:1px solid var(--line-strong);border-bottom:0;background:var(--muted-bg)}
@@ -1309,7 +1313,7 @@ function cdRender(keep){
   const ordHtml=ords.length?`<div class="cd-oc">${shown.map(o=>{const op=CD.oopen.has(o.pd),rr=rngf(o.pd),k=1+Math.floor(rr()*3),ds=DSC[Math.floor(rr()*4)],ped=CD.ord==='pedido';return `<div class="cd-or"><button type="button" class="cd-oh" data-or="${o.pd}" aria-expanded="${op}"><span class="l1"><span class="dt">${o.d.toLocaleDateString('pt-BR')}</span><span class="nm">${ped?'#'+(1100000+o.pd):'NF-e '+String(o.nf).padStart(8,'0')}</span><b>${brl(o.v)}</b><span class="it">${k} ${k===1?'item':'itens'}</span><span class="bd">${ped?'Faturado':'Autorizada'}</span></span><span class="l2">Desc. A ${ds}%</span><i class="ph ph-caret-${op?'up':'down'}" aria-hidden="true"></i></button>${op?`<div class="cd-dp">${itemsTbl(mkItems(o.pd,Math.round(o.v),k))}</div>`:''}</div>`}).join('')}</div>${ords.length>shown.length?`<p style="font-size:12px;color:var(--mute);margin:8px 0 0">Mostrando ${shown.length} de ${ords.length} pedidos.</p>`:''}`:`<div class="cd-rows"><div class="cd-row"><span class="cd-none" style="text-align:left">Sem pedidos no período</span></div></div>`;
     $('#cdBody').innerHTML=`<div class="cd-top"><div style="min-width:0"><h2 id="cdT">${esc(x.n)}</h2>
   <div class="sub sep"><span>Consultor <b>${esc(CONSULTORES[x.cons]||'—')}</b></span><span>${x.cod!=='novo'?'cód. <b>'+esc(x.cod)+'</b>':'prospect, sem código'}</span></div>
-  <div class="cd-meta"><span class="cd-st s-${x.st}">${stHtml(x)}</span>${x.st!=='Prospect'?`<button type="button" class="cd-pill cd-cls" id="cdCls" aria-haspopup="dialog" aria-expanded="false" title="Classificação comercial, pelo faturamento dos últimos 12 meses"><b>Classe ${cls}</b><i class="ph ph-info" aria-hidden="true"></i></button>`:''}<span class="cd-pill">${esc(stLong(x))}</span><span class="cd-pill">${esc(x.city)} <span class="uf">${x.uf}</span></span><span class="cd-pill">Crédito desta loja: ${esc(d.cred)}</span>${d.adv?'<span class="cd-pill warn">Só pagamento antecipado</span>':''}</div>
+  <div class="cd-meta"><span class="cd-st s-${x.st}">${stHtml(x)}</span>${x.st!=='Prospect'?`<button type="button" class="cd-pill cd-cls" id="cdCls" data-c="${cls}" aria-haspopup="dialog" aria-expanded="false" title="Classificação comercial, pelo faturamento dos últimos 12 meses"><b>Classe ${cls}</b><i class="ph ph-info" aria-hidden="true"></i></button>`:''}<span class="cd-pill">${esc(stLong(x))}</span><span class="cd-pill">${esc(x.city)} <span class="uf">${x.uf}</span></span><span class="cd-pill">Crédito desta loja: ${esc(d.cred)}</span>${d.adv?'<span class="cd-pill warn">Só pagamento antecipado</span>':''}</div>
   <div class="cd-act"><a class="btn" href="${gl}" target="_blank" rel="noopener"><i class="ph ph-map-pin" aria-hidden="true"></i>Ver no Google</a><button type="button" class="btn" id="cdPdf"><i class="ph ph-file-pdf" aria-hidden="true"></i>Gerar PDF</button><button type="button" class="btn" id="cdCopy"><i class="ph ph-copy" aria-hidden="true"></i>Copiar resumo</button><button type="button" class="btn" id="cdRota" aria-pressed="${S.route.has(x.id)}"><i class="ph ph-${S.route.has(x.id)?'check-circle':'path'}" aria-hidden="true"></i>${S.route.has(x.id)?'Remover da rota':'Adicionar à rota'}</button></div></div>
   <button type="button" class="x" id="cdX" aria-label="Fechar">×</button></div>
   <div class="cd-scroll">${per}
@@ -1332,7 +1336,7 @@ function clsPop(btn){
   const d=CD.d,rev=d.m.slice(12).reduce((a,b)=>a+b,0),me=rev>180000?'S':rev>=120000?'A':rev>=60000?'B':'C';
   const row=CLS.find(r=>r[0]===me);
   const pop=document.createElement('div');pop.className='cpol';pop.setAttribute('role','dialog');pop.setAttribute('aria-label','Política comercial, classificação');
-  pop.innerHTML=`<h4>Política comercial: classificação</h4><p>Faturou <b>${brl(rev)}</b> nos últimos 12 meses.</p><table><thead><tr><th>Classe</th><th>Faturamento em 12 meses</th><th>Escala</th><th>Extra</th></tr></thead><tbody>${CLS.map(r=>`<tr${r[0]===me?' class="me"':''}><td>${r[0]}${r[0]===me?'<small>este cliente</small>':''}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join('')}</tbody></table><p class="nt">${me==='C'?'Classe C: cliente padrão, sem benefício pré-aprovado.':`Classe ${me}: cliente com benefício pré-aprovado, escala de ${row[2]} e extra de ${row[3]}.`} Soma o faturamento de todas as lojas do grupo econômico. Calculado em ${REF.toLocaleDateString('pt-BR')}.</p>`;
+  pop.innerHTML=`<h4>Política comercial: classificação</h4><p>Faturou <b>${brl(rev)}</b> nos últimos 12 meses.</p><table><thead><tr><th>Classe</th><th>Faturamento em 12 meses</th><th>Escala</th><th>Extra</th></tr></thead><tbody>${CLS.map(r=>`<tr${r[0]===me?' class="me"':''}><td><span class="cl" data-c="${r[0]}">${r[0]}</span>${r[0]===me?'<small>este cliente</small>':''}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join('')}</tbody></table><p class="nt">${me==='C'?'Classe C: cliente padrão, sem benefício pré-aprovado.':`Classe ${me}: cliente com benefício pré-aprovado, escala de ${row[2]} e extra de ${row[3]}.`} Soma o faturamento de todas as lojas do grupo econômico. Calculado em ${REF.toLocaleDateString('pt-BR')}.</p>`;
   $('#cdlg').appendChild(pop);btn.setAttribute('aria-expanded','true');
   const r=btn.getBoundingClientRect();
   pop.style.left=Math.max(12,Math.min(r.left,innerWidth-pop.offsetWidth-12))+'px';
