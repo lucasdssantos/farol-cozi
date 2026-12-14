@@ -88,7 +88,13 @@ button{cursor:pointer;touch-action:manipulation}
 .ico-btn i,.s-ico{font-size:17px}
 .search{flex:0 1 400px;position:relative}
 .search input{width:100%;height:var(--ctl);border:1px solid var(--line);border-radius:var(--r-ctl);padding:0 14px 0 38px;font:inherit;background:var(--card)}
-.search i{position:absolute;left:14px;top:9px;font-size:16px;color:var(--mute)}
+.search>i{position:absolute;left:14px;top:9px;font-size:16px;color:var(--mute)}
+.search input::-webkit-search-cancel-button,.cs input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none;display:none}
+.search input{padding-right:36px}
+.sclr{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:24px;height:24px;display:grid;place-items:center;border:0;border-radius:6px;background:none;color:var(--mute);cursor:pointer;padding:0}
+.sclr[hidden]{display:none}
+.sclr:hover{background:var(--muted-bg);color:var(--ink)}
+.sclr i{font-size:14px}
 .top .sp{flex:1}
 @media (min-width:901px){
   .main{container-type:inline-size;--sbw:0px;--cl:max(clamp(12px,1.6vw,24px),(100cqw - var(--sbw) - 1360px)/2)}
@@ -511,6 +517,7 @@ html,body,.app,.scroll,#main{height:auto!important;overflow:visible!important;ba
       <div class="search">
         <i class="ph ph-magnifying-glass" aria-hidden="true"></i>
         <input id="q" name="q" type="search" placeholder="Cidade, CNPJ, nome ou código…" aria-label="Buscar cliente" autocomplete="off" spellcheck="false">
+        <button type="button" class="sclr" id="qClr" aria-label="Limpar busca" title="Limpar busca" hidden><i class="ph ph-x" aria-hidden="true"></i></button>
       </div>
       <div class="sp"></div>
       <div class="upd"><i class="ph ph-clock s-ico" aria-hidden="true"></i><span class="long">Atualizado em </span>11/12 às 12h34<span class="ago"> (há 3 horas)</span></div>
@@ -803,14 +810,16 @@ $('#cons').addEventListener('click',e=>{e.stopPropagation();openCons()});
 document.addEventListener('click',e=>{if(!e.target.closest('.cpop')&&!e.target.closest('#cons'))closeCons()});
 document.addEventListener('scroll',e=>{if(!e.target.closest||!e.target.closest('.cpop'))closeCons()},true);
 addEventListener('resize',()=>closeCons());
-let qt;$('#q').addEventListener('input',e=>{clearTimeout(qt);const v=e.target.value;qt=setTimeout(()=>{S.q=v;S.page=1;render()},120)});
+let qt;const qSync=()=>{$('#qClr').hidden=!$('#q').value};
+$('#qClr').addEventListener('click',()=>{const i=$('#q');i.value='';qSync();clearTimeout(qt);S.q='';S.page=1;render();i.focus()});
+$('#q').addEventListener('input',e=>{qSync();clearTimeout(qt);const v=e.target.value;qt=setTimeout(()=>{S.q=v;S.page=1;render()},120)});
 $('#tabs').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;S.tab=b.dataset.t;S.page=1;render()});
 $('#sit').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;S.sit=b.dataset.s;S.page=1;render()});
 $('#chips').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;S.chip=b.dataset.c;render()});
 $('#cities').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;S.city=S.city===b.dataset.k?null:b.dataset.k;S.page=1;render()});
 function clearF(k){
   if(k==='city'||k==='all')S.city=null;
-  if(k==='q'||k==='all'){S.q='';$('#q').value=''}
+  if(k==='q'||k==='all'){S.q='';$('#q').value='';qSync()}
   if(k==='cons'||k==='all'){setCons(0)}
   if(k==='sit'||k==='all')S.sit='todos';
   S.page=1;render();
