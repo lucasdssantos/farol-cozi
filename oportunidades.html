@@ -311,12 +311,10 @@ tbody tr:hover{background:var(--row-hover)}
 .stc .sp-Morno .dot{background:#c9a15a}.stc .sp-Quente .dot{background:#c98150}
 .stc .sp em{color:var(--mute);opacity:1;margin-left:2px}
 .stc small{padding-left:15px}
-td .tag{background:none;color:var(--ink-2);padding:0;font-weight:500;font-size:13px;gap:6px}
-td .tag i{color:var(--mute);font-size:15px}
-.rc .tag{background:none;padding:0}
+td .tag,.rc .tag{cursor:default;user-select:text}
 .why{font-size:12px;line-height:1.4;display:grid;gap:4px}
-.why .a{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
-.why .tg{display:inline-flex;align-items:center;height:20px;padding:0 8px;border-radius:99px;background:var(--t-retomada-bg);color:var(--t-retomada-fg);font-weight:600;white-space:nowrap}
+.why .a{display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px}
+.why .tg{color:var(--ink-2);font-weight:500;white-space:nowrap}
 .why .vl{font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
 .why .dt{color:var(--mute);font-variant-numeric:tabular-nums;padding-left:8px;border-left:1px solid var(--line-strong);line-height:1.2}
 .why .b{color:var(--mute)}
@@ -622,8 +620,8 @@ function rowCells(x){
   const on=S.route.has(x.id);
   return {
     emp:`<div class="emp"><button type="button" class="en" data-open="${x.id}" title="Ver detalhes de ${esc(x.n)}">${esc(x.n)}${x.g?grpIco:''}</button><small><span class="cod">cód. ${esc(x.cod)}</span><span>${esc(x.city)} <span class="uf">${x.uf}</span></span></small></div>`,
-    st:`<div class="stc"><span class="sp sp-${x.st}"><span class="dot" aria-hidden="true"></span>${stHtml(x)}</span><small>${esc(stLine(x))}</small></div>`,
-    opp:`<span class="tag t-${OPPC[x.opp]}"><i class="ph ph-${OPPI[x.opp]}" aria-hidden="true"></i>${x.opp}</span>`,
+    st:`<div class="stc"><span class="sp sp-${x.st}"><span class="dot" aria-hidden="true"></span>${x.st}</span><small>${esc(stLine(x))}</small></div>`,
+    opp:`<span class="tag t-${OPPC[x.opp]}">${x.opp}</span>`,
     why:whyHtml(x),
     btn:`<button type="button" class="rota ${on?'on':''}" data-r="${x.id}" aria-pressed="${on}" aria-label="Rota: ${esc(x.n)}"><i class="ph ph-${on?'check-circle':'path'}" aria-hidden="true"></i>Rota</button>`,
     kb:`<div class="kebab"><button type="button" class="ico-btn" data-fb="Mais" data-m="${x.id}" aria-label="Mais ações: ${esc(x.n)}" aria-haspopup="menu" aria-expanded="false"><i class="ph ph-dots-three-vertical" aria-hidden="true"></i></button></div>`
