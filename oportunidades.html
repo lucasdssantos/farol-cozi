@@ -360,13 +360,16 @@ tbody tr:hover{background:var(--row-hover)}
 .stc small{padding-left:15px}
 td .tag,.rc .tag{cursor:default;user-select:text}
 .why{font-size:12px;line-height:1.3;display:grid;gap:2px;min-width:0}
-.why .l1{display:flex;align-items:baseline;gap:0 8px;white-space:nowrap;color:#a8530a;font-weight:600;font-size:12px;overflow:hidden;text-overflow:ellipsis}
-.why .l1 .vl{font-weight:700;font-variant-numeric:tabular-nums}
-.why .l1 .dt{font-weight:500;color:#a8530a;font-variant-numeric:tabular-nums;padding-left:8px;border-left:1px solid #e9c9a4;line-height:1.1;flex:none}
-.why .l2{font-size:14px;font-weight:700;color:var(--ink-2);white-space:nowrap}
-.why .l2.sv-md{color:#c2610c}
-.why .l2.sv-hi{color:#c01f1f}
-.why .l3{color:var(--mute);font-size:12px;white-space:nowrap}
+.why .l1{display:flex;align-items:baseline;gap:0 6px;white-space:nowrap;color:var(--ink-2);font-size:12px;overflow:hidden;text-overflow:ellipsis}
+.why .l1 .vl{font-weight:700;color:var(--ink);font-size:13px;font-variant-numeric:tabular-nums}
+.why .l1 .tg{color:var(--mute);font-weight:400}
+.why .l1 .dt{color:var(--mute);font-variant-numeric:tabular-nums;padding-left:8px;margin-left:2px;border-left:1px solid var(--line-strong);line-height:1.1;flex:none}
+.why .l2{display:grid;grid-template-columns:132px 44px;align-items:center;column-gap:8px;font-size:14px;font-weight:700;color:var(--ink-2);white-space:nowrap}
+.why .bar{display:block;width:44px;height:4px;border-radius:99px;background:var(--line-soft);overflow:hidden;flex:none}
+.why .bar b{display:block;height:100%;border-radius:99px;background:#a79c93}
+.why .l2.sv-md{color:#b45309}.why .l2.sv-md .bar b{background:#e08a1e}
+.why .l2.sv-hi{color:#c01f1f}.why .l2.sv-hi .bar b{background:#dc2626}
+.why .l3{color:var(--mute);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sep{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:8px;row-gap:2px}
 .uf{color:var(--mute);font-weight:400}
 .sp em{font-style:normal;font-weight:500;opacity:.8}
@@ -688,15 +691,18 @@ function whyA(x){
 }
 function whyHtml(x){
   const p=String(x.l1).split(' · ');
-  const l1=p.length>1?`<span class="tg">${esc(p[0])}</span><span class="vl">${esc(p[1])}</span>${p[2]?`<span class="dt">${esc(p[2])}</span>`:''}`:`<span class="tg">${esc(x.l1)}</span>`;
-  const dn=x.days||0;let sev,l2,l3,tip='';
-  if(x.l3==='sem compra'){sev=dn>=730?'hi':dn>=365?'md':'ok';l2=esc(x.l2);l3='sem compra'}
+  const lab=p[0].replace(/^Orçamento em aberto$/,'em orçamento aberto').replace(/^(\d+) orçamentos em aberto$/,'em $1 orçamentos');
+  const l1=p.length>1?`<span class="vl">${esc(p[1])}</span><span class="tg">${esc(lab)}</span>${p[2]?`<span class="dt">${esc(p[2])}</span>`:''}`:`<span class="tg">${esc(x.l1)}</span>`;
+  const dn=x.days||0;let sev,fill,l3,tip='';
+  if(x.l3==='sem compra'){sev=dn>=730?'hi':dn>=365?'md':'ok';fill=Math.min(1,dn/1095);l3='sem nenhuma compra no período'}
   else{
     const cad=+(String(x.l3).match(/(\d+)/)||[])[1],r=cad?dn/cad:0;
-    sev=r>=3?'hi':r>=1.2?'md':'ok';l2=esc(x.l2);l3=esc(x.l3);
+    sev=r>=3?'hi':r>=1.2?'md':'ok';fill=Math.min(1,r/4);
+    const rt=r<1.2?'dentro do ritmo':r.toFixed(1).replace('.',',')+'x o ritmo normal';
+    l3=`${rt}, ${esc(x.l3)}`;
     if(cad)tip=r<1.2?`Dentro do ritmo: compra a cada ${cad} dias`:`${r.toFixed(1).replace('.',',')}x o intervalo habitual de compra (${cad} dias)`;
   }
-  return `<div class="why"${tip?` title="${esc(tip)}"`:''}><div class="l1">${l1}</div><div class="l2 sv-${sev}">${l2}</div><div class="l3">${l3}</div></div>`;
+  return `<div class="why"${tip?` title="${esc(tip)}"`:''}><div class="l1">${l1}</div><div class="l2 sv-${sev}"><span>${esc(x.l2)}</span><i class="bar" aria-hidden="true"><b style="width:${Math.max(6,Math.round(fill*100))}%"></b></i></div><div class="l3">${l3}</div></div>`;
 }
 const grpBtn=x=>`<button type="button" class="grp" data-grp="${x.id}" aria-haspopup="dialog" aria-expanded="false" aria-label="Ver todos os CNPJs deste grupo empresarial: ${esc(x.n)}" title="Ver todos os CNPJs deste grupo empresarial"><i class="ph ph-buildings" aria-hidden="true"></i></button>`;
 function rowCells(x){
