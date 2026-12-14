@@ -359,19 +359,16 @@ tbody tr:hover{background:var(--row-hover)}
 .stc .sp em{color:var(--mute);opacity:1;margin-left:2px}
 .stc small{padding-left:15px}
 td .tag,.rc .tag{cursor:default;user-select:text}
-.why{font-size:12px;line-height:1.4;display:grid;gap:4px;}
-.why .a{display:flex;flex-wrap:nowrap;align-items:center;gap:2px 10px;min-width:0}
-.why .vl,.why .dt{flex:none}
-.why .tg{color:var(--ink-2);font-weight:500;white-space:nowrap}
-.why .vl{font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
-.why .dt{color:var(--mute);font-variant-numeric:tabular-nums;padding-left:8px;border-left:1px solid var(--line-strong);line-height:1.2}
-.why .b{color:var(--mute);font-size:13px;line-height:1.3;display:flex;align-items:baseline;gap:2px 8px;flex-wrap:nowrap;white-space:nowrap}
-.why .b strong{color:var(--ink);font-weight:700}
-.why .b strong.sv-ok{color:var(--ink-2)}
-.why .b strong.sv-md{color:#a15c07}
-.why .b strong.sv-hi{color:#b91c1c}
-.why .b .c{margin-left:0;font-size:12px}
-.why .c{color:var(--mute)}
+.why{font-size:12px;line-height:1.35;display:grid;gap:5px;min-width:0}
+.why .r{display:grid;grid-template-columns:78px minmax(0,1fr);column-gap:10px;align-items:baseline}
+.why .k{font-size:13px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.why .d{color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:baseline;gap:0 8px}
+.why .dt{font-variant-numeric:tabular-nums;padding-left:8px;border-left:1px solid var(--line-strong);line-height:1.1;flex:none}
+.why .cc{color:var(--mute);margin-left:0}
+.why .cc::before{content:'';display:inline-block;width:0}
+.why .k.sv-ok{color:var(--ink-2)}
+.why .k.sv-md{color:#a15c07}
+.why .k.sv-hi{color:#b91c1c}
 .sep{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:8px;row-gap:2px}
 .uf{color:var(--mute);font-weight:400}
 .sp em{font-style:normal;font-weight:500;opacity:.8}
@@ -692,16 +689,19 @@ function whyA(x){
   return p.length>1?`<span class="tg">${esc(p[0])}</span><span class="vl">${esc(p[1])}</span>${p[2]?`<span class="dt">${esc(p[2])}</span>`:''}`:esc(x.l1);
 }
 function whyHtml(x){
-  const a=whyA(x);
-  let b,tip='';
-  if(x.l3==='sem compra'){const sv=x.days>=730?'hi':x.days>=365?'md':'ok';b=`<strong class="sv-${sv}">${esc(x.l2)}</strong><span class="c">sem compra</span>`;tip=''}
+  const p=String(x.l1).split(' · ');
+  const r1=p.length>1?`<div class="r"><span class="k">${esc(p[1])}</span><span class="d">${esc(p[0])}${p[2]?`<span class="dt">${esc(p[2])}</span>`:''}</span></div>`:`<div class="r"><span class="d" style="grid-column:1/-1">${esc(x.l1)}</span></div>`;
+  let sev,num,desc,tip='';
+  const dn=x.days||0;
+  if(x.l3==='sem compra'){sev=dn>=730?'hi':dn>=365?'md':'ok';num=dn.toLocaleString('pt-BR')+' dias';desc='sem compra'}
   else{
-    const cad=+(String(x.l3).match(/(\d+)/)||[])[1],r=cad?x.days/cad:0;
-    const sev=r>=3?'hi':r>=1.2?'md':'ok';
+    const cad=+(String(x.l3).match(/(\d+)/)||[])[1],r=cad?dn/cad:0;
+    sev=r>=3?'hi':r>=1.2?'md':'ok';
+    num=dn.toLocaleString('pt-BR')+(dn===1?' dia':' dias');
+    desc=`parado<span class="cc">${esc(x.l3)}</span>`;
     if(cad)tip=r<1.2?`Dentro do ritmo: compra a cada ${cad} dias`:`${r.toFixed(1).replace('.',',')}x o intervalo habitual de compra (${cad} dias)`;
-    b=`<strong class="sv-${sev}">${esc(x.l2)}</strong><span class="c">${esc(x.l3)}</span>`;
   }
-  return `<div class="why"${tip?` title="${esc(tip)}"`:''}><div class="b">${b}</div><div class="a">${a}</div></div>`;
+  return `<div class="why"${tip?` title="${esc(tip)}"`:''}>${r1}<div class="r"><span class="k sv-${sev}">${num}</span><span class="d">${desc}</span></div></div>`;
 }
 const grpBtn=x=>`<button type="button" class="grp" data-grp="${x.id}" aria-haspopup="dialog" aria-expanded="false" aria-label="Ver todos os CNPJs deste grupo empresarial: ${esc(x.n)}" title="Ver todos os CNPJs deste grupo empresarial"><i class="ph ph-buildings" aria-hidden="true"></i></button>`;
 function rowCells(x){
