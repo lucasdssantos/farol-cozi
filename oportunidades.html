@@ -37,7 +37,7 @@ button{cursor:pointer;touch-action:manipulation}
 .skip{position:fixed;left:8px;top:-60px;z-index:100;background:var(--card);color:var(--text);padding:8px 12px;border-radius:var(--r-sm);font-weight:600;box-shadow:0 4px 16px rgba(0,0,0,.25)}
 .skip:focus{top:8px}
 :focus-visible{outline:2px solid var(--red);outline-offset:2px}
-.app{display:flex;height:100%}
+.app{display:flex;height:100%;overflow:hidden}
 
 /* Sidebar */
 .side{width:232px;transition:width .18s;flex:none;background:var(--wine);color:var(--side-ink);display:flex;flex-direction:column;overflow:hidden;padding:0 0 12px}
@@ -56,7 +56,7 @@ button{cursor:pointer;touch-action:manipulation}
 .side .sp{flex:1;min-height:12px}
 .side.off{transform:translateX(-100%);visibility:hidden;transition:transform .2s,visibility 0s .2s}
 .side.rail{width:48px}
-.navmain{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.22) transparent;padding-bottom:8px}
+.navmain{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;padding-bottom:8px}
 .navmain::-webkit-scrollbar{width:10px}
 .navmain::-webkit-scrollbar-track{background:transparent}
 .navmain::-webkit-scrollbar-thumb{background:rgba(255,255,255,.22);border-radius:99px;border:solid transparent;border-width:0 5px 0 3px;background-clip:content-box;min-height:40px}
@@ -147,7 +147,16 @@ h1,h2{font-size:17px;line-height:1.3}
 .city:hover{border-color:var(--red-line);box-shadow:0 6px 16px -8px rgba(96,56,32,.22);transform:translateY(-1px)}
 .city:active{background:var(--red-soft)}
 .cities{overscroll-behavior-x:contain}
-.tw{scrollbar-width:thin;scrollbar-color:var(--line-strong) transparent}
+.gpop ul::-webkit-scrollbar,.cpop ul::-webkit-scrollbar{width:10px}
+.gpop ul::-webkit-scrollbar-thumb,.cpop ul::-webkit-scrollbar-thumb{background:var(--line-strong);border-radius:99px;border:solid transparent;border-width:0 3px;background-clip:content-box;min-height:32px}
+.gpop ul::-webkit-scrollbar-button,.cpop ul::-webkit-scrollbar-button,.navmain::-webkit-scrollbar-button{display:none}
+@supports not selector(::-webkit-scrollbar){.scroll,.tw,.gpop ul,.cpop ul{scrollbar-width:thin;scrollbar-color:var(--line-strong) transparent}.navmain{scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.22) transparent}}
+.tw::-webkit-scrollbar{height:12px}
+.tw::-webkit-scrollbar-track,.scroll::-webkit-scrollbar-track{background:transparent}
+.tw::-webkit-scrollbar-thumb,.scroll::-webkit-scrollbar-thumb{background:var(--line-strong);border-radius:99px;border:4px solid transparent;background-clip:content-box;min-height:48px;min-width:48px}
+.tw::-webkit-scrollbar-thumb:hover,.scroll::-webkit-scrollbar-thumb:hover{background:#c4b2a2;background-clip:content-box}
+.scroll::-webkit-scrollbar{width:14px}
+.scroll::-webkit-scrollbar-button,.tw::-webkit-scrollbar-button{display:none}
 .nw{white-space:nowrap}
 .city.on{border-color:var(--red);background:var(--red-soft)}
 .city.on::after{content:'✓';position:absolute;top:12px;right:14px;font-size:13px;font-weight:700;color:var(--red)}
@@ -309,7 +318,7 @@ tbody tr:hover{background:var(--row-hover)}
 .gpop{position:fixed;z-index:25;width:340px;max-width:calc(100vw - 16px);background:var(--card);border:1px solid var(--line);border-radius:var(--r-sm);box-shadow:0 12px 32px rgba(60,30,20,.18);padding:6px}
 .gpop h3{margin:0;padding:8px 10px 2px;font-size:13px;font-weight:600}
 .gpop .gs{padding:0 10px 8px;font-size:12px;color:var(--mute)}
-.gpop ul{list-style:none;margin:0;padding:0 2px 0 0;max-height:264px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--line-strong) transparent}
+.gpop ul{list-style:none;margin:0;padding:0 2px 0 0;max-height:264px;overflow-y:auto;overscroll-behavior:contain}
 .gpop li{padding:8px 10px;border-radius:6px;display:grid;gap:1px}
 .gpop li+li{border-top:1px solid var(--line-soft)}
 .gpop li b{font-weight:500;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -374,7 +383,7 @@ td .tag,.rc .tag{cursor:default;user-select:text}
 .cpop .cs:focus-within{border-color:var(--line-strong);box-shadow:none}
 .cpop .cs i{color:var(--mute);font-size:15px}
 .cpop input{flex:1;min-width:0;border:0;background:none;outline:none;font:inherit;font-size:13px;color:var(--ink)}
-.cpop ul{list-style:none;margin:0;padding:0 2px 0 0;max-height:288px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--line-strong) transparent}
+.cpop ul{list-style:none;margin:0;padding:0 2px 0 0;max-height:288px;overflow-y:auto;overscroll-behavior:contain}
 .cpop li{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:6px;font-size:13px;cursor:pointer;color:var(--ink)}
 .cpop li.act{background:var(--muted-bg)}
 .cpop li .ck{width:16px;color:var(--red);font-size:15px;visibility:hidden;display:inline-flex}
