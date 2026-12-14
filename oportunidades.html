@@ -86,6 +86,9 @@ button{cursor:pointer;touch-action:manipulation}
 #menuBtn[aria-expanded=true]{background:var(--muted-bg);color:var(--ink)}
 #menuBtn[aria-expanded=true]:hover{background:var(--line-soft)}
 #menuBtn[aria-expanded=true]:active{background:var(--line)}
+.rota-top.on{background:var(--red-soft);color:var(--wine);box-shadow:inset 0 0 0 1px var(--red-line);font-weight:600}
+.rota-top.on:hover{background:#fde4e4}
+.rota-top .rn{min-width:18px;height:18px;padding:0 5px;border-radius:99px;background:var(--red);color:var(--on-accent);font-size:11px;font-weight:700;line-height:18px;text-align:center;font-variant-numeric:tabular-nums}
 .rota-top{width:auto;padding:0 8px;gap:6px;display:flex;align-items:center;font-size:12px}
 .ico-btn i,.s-ico{font-size:17px}
 .search{flex:0 1 400px;position:relative}
@@ -107,9 +110,6 @@ button{cursor:pointer;touch-action:manipulation}
 .upd{font-size:12px;color:var(--mute);display:flex;align-items:center;gap:6px;white-space:nowrap}
 .scroll{flex:1;overflow-y:auto;padding:var(--s-4) clamp(12px,1.6vw,24px) var(--s-5)}
 .scroll{scroll-padding-top:72px;scroll-padding-bottom:72px}
-.scroll.has-rb{scroll-padding-bottom:128px}
-.scroll.has-rb{padding-bottom:92px}
-.scroll.has-rb .pag{bottom:-18px}
 .wrap{width:100%;max-width:1360px;margin-inline:auto}
 
 /* Tabs + toolbar */
@@ -434,14 +434,6 @@ td .tag,.rc .tag{cursor:default;user-select:text}
 .rc .f{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--mute)}
 
 /* Route bar */
-.routebar{position:absolute;left:50%;bottom:18px;transform:translate(-50%,20px);opacity:0;visibility:hidden;pointer-events:none;background:var(--ink);color:var(--on-accent);border-radius:var(--r-md);padding:var(--s-2) var(--s-3) var(--s-2) var(--s-4);display:flex;gap:var(--s-3);align-items:center;box-shadow:0 10px 30px rgba(0,0,0,.25);transition:opacity .18s,transform .18s,visibility 0s .18s;z-index:30;max-width:calc(100% - 24px)}
-.routebar.show{opacity:1;visibility:visible;transform:translate(-50%,0);pointer-events:auto;transition:opacity .18s,transform .18s,visibility 0s}
-.routebar :focus-visible{outline-color:var(--on-accent)}
-.routebar button{border:0;border-radius:var(--r-sm);padding:6px 11px;font-weight:600;font-size:12px}
-.routebar button:hover{filter:brightness(1.1)}
-.routebar button:active{filter:brightness(.9)}
-.routebar .go{background:var(--red);color:var(--on-accent)}
-.routebar .cl{background:var(--on-dark-soft);color:var(--on-accent)}
 dialog{border:0;border-radius:var(--r-md);padding:0;width:min(440px,calc(100% - 32px));box-shadow:0 20px 60px rgba(0,0,0,.3)}
 dialog::backdrop{background:rgba(30,10,10,.45)}
 dialog.idlg{width:min(560px,calc(100% - 32px));max-height:min(88vh,760px);color:var(--ink);background:var(--card);display:none;flex-direction:column;overflow:hidden}
@@ -510,20 +502,16 @@ html.no-icons .side.rail .nav a::before,html.no-icons .side.rail .nav button::be
 @media(pointer:coarse) and (max-width:900px){
   :root{--top-h:56px}
   .ico-btn,.seg button{width:44px;height:44px}
-  .btn,.rota,.chip,.pill,.tab,.pag button,.menu button,.routebar button,.nav a,.nav button,.phd button.toggle,th button{min-height:44px}
-  .btn,.rota,.tab,.chip,.pill{height:auto}
+  .btn,.rota,.chip,.pill,.tab,.pag button,.menu button,  .btn,.rota,.tab,.chip,.pill{height:auto}
   .search input{height:44px}
   .rota-top{min-width:44px;justify-content:center}
   .top{min-height:56px}
   .toast button{min-height:36px}
 }
 @media(prefers-reduced-motion:reduce){
-  .side,.chev,.routebar,.routebar.show{transition:none}
-  .routebar{transform:translate(-50%,0)}
-  .toast,.toast.show{transition:none}
+  .side,.chev,    .toast,.toast.show{transition:none}
 }
-@media print{.side,.rail,.top,#onde,.toolbar,.pag,.routebar,.toast,#exp,#mapv,.tabs{display:none!important}
-html,body,.app,.scroll,#main{height:auto!important;overflow:visible!important;background:#fff!important}
+@media print{.side,.rail,.top,#onde,.toolbar,.pag,html,body,.app,.scroll,#main{height:auto!important;overflow:visible!important;background:#fff!important}
 .wrap{max-width:none!important;padding:0!important}.tw{overflow:visible!important}table{min-width:0!important;font-size:10px}thead{position:static!important}tr{break-inside:avoid}.c-rota,.c-more,td:nth-last-child(-n+2) .ico-btn{display:none!important}}
 </style>
 </head>
@@ -546,7 +534,7 @@ html,body,.app,.scroll,#main{height:auto!important;overflow:visible!important;ba
       </div>
       <div class="sp"></div>
       <div class="upd"><i class="ph ph-clock s-ico" aria-hidden="true"></i><span class="long">Atualizado em </span>11/12 às 12h34<span class="ago"> (há 3 horas)</span></div>
-      <button class="ico-btn rota-top" id="rotaTop" aria-label="Abrir rota de visitas"><i class="ph ph-path" aria-hidden="true"></i>Rota</button>
+      <button class="ico-btn rota-top" id="rotaTop" aria-label="Abrir rota de visitas"><i class="ph ph-path" aria-hidden="true"></i>Rota<span class="rn" id="rotaN" hidden></span></button>
     </header>
 
     <main class="scroll" id="main" tabindex="-1"><h1 class="sr-only">Oportunidades</h1><div class="wrap" id="wrap">
@@ -609,12 +597,11 @@ html,body,.app,.scroll,#main{height:auto!important;overflow:visible!important;ba
         </div>
       </section>
     </div></main>
-<div class="routebar" id="rb"><span id="rbT"></span><button class="go" id="rbGo">Montar rota</button><button class="cl" id="rbCl">Limpar</button></div>
   </div>
 </div>
 <div class="scrim" id="scrim" hidden></div>
 
-<dialog id="dlg" aria-labelledby="dlT"><h2 class="dh" id="dlT">Rota de visitas</h2><ol class="dl" id="dl"></ol><div class="df"><button class="btn" id="dlCopy">Copiar roteiro</button><button class="btn" id="dlX">Fechar</button></div></dialog>
+<dialog id="dlg" aria-labelledby="dlT"><h2 class="dh" id="dlT">Rota de visitas</h2><ol class="dl" id="dl"></ol><div class="df"><button class="btn" id="dlClr">Limpar rota</button><button class="btn" id="dlCopy">Copiar roteiro</button><button class="btn" id="dlX">Fechar</button></div></dialog>
 <dialog id="idlg" class="idlg" aria-labelledby="idT"><div class="dh"><h2 id="idT">Sobre as oportunidades</h2><button type="button" class="ico-btn" id="idC" aria-label="Fechar" data-fb="Fechar" title="Fechar"><i class="ph ph-x" aria-hidden="true"></i></button></div><div class="ib">
 <p>A oportunidade é a <strong>ação comercial</strong> sugerida para o cliente, de acordo com a chance de ele comprar de novo. É diferente da <strong>Situação</strong> (Ativo ou Inativo), que só olha há quanto tempo ele não compra.</p>
 <ul class="ol">
@@ -803,9 +790,10 @@ function draw(){
   if(mp)drawMap();
   document.querySelectorAll('thead th').forEach(th=>{const b=th.querySelector('[data-s]');if(b)th.setAttribute('aria-sort',S.sort.k===b.dataset.s?(S.sort.dir>0?'ascending':'descending'):'none')});
   const n=S.route.size;
-  $('#main').classList.toggle('has-rb',n>0);
-  $('#rbT').textContent=`${n} ${n===1?'cliente':'clientes'} na rota`;
-  $('#rb').classList.toggle('show',n>0);
+  const rt=$('#rotaTop');rt.classList.toggle('on',n>0);
+  $('#rotaN').textContent=n||'';$('#rotaN').hidden=!n;
+  rt.setAttribute('aria-label',n?`Abrir rota de visitas, ${n} ${n===1?'cliente':'clientes'}`:'Abrir rota de visitas');
+  rt.dataset.tip=n?`${n} ${n===1?'cliente':'clientes'} na rota`:'Rota de visitas';
 }
 
 if(matchMedia('(max-width:700px)').matches){S.view='card'}
@@ -946,7 +934,7 @@ function openMenu(btn){
   d.style.top=(r.bottom+4+h>innerHeight-8?Math.max(8,r.top-4-h):r.bottom+4)+'px';
   d.querySelector('button').focus();
 }
-$('#rbCl').onclick=()=>{S.route.clear();render()};
+$('#dlClr').onclick=()=>{S.route.clear();render();$('#dlg').close();toast('Rota limpa')};
 function openRoute(){
   const list=[...S.route].map(id=>ALL.find(a=>a.id===id)).filter(Boolean);
   if(!list.length){toast('Marque clientes com o botão Rota para montar a rota.');return}
@@ -955,7 +943,7 @@ function openRoute(){
   $('#dlCopy').onclick=()=>{const t=list.map((x,i)=>`${i+1}. ${x.n} (${x.city}/${x.uf})`).join('\n');try{navigator.clipboard.writeText(t).then(()=>toast('Roteiro copiado'),()=>toast('Não foi possível copiar'))}catch(_){toast('Não foi possível copiar')}};
   $('#dlg').showModal();
 }
-$('#rbGo').onclick=openRoute;$('#rotaTop').onclick=openRoute;$('#dlX').onclick=()=>$('#dlg').close();
+$('#rotaTop').onclick=openRoute;$('#dlX').onclick=()=>$('#dlg').close();
 function expRows(){const r=filtered();const h=['Empresa','Código','Cidade','UF','Status','Oportunidade','Última compra','Compras 180d (R$)'];return {r,t:[h].concat(r.map(x=>[x.n,x.cod,x.city,x.uf,stLabel(x),x.opp,x.last,x.v]))}}
 function openExp(btn,kb){
   const had=btn.getAttribute('aria-expanded')==='true';closeMenu();btn.setAttribute('aria-expanded','false');if(had)return;
