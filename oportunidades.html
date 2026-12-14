@@ -275,7 +275,7 @@ table{width:100%;border-collapse:collapse;min-width:1100px}
 th.c-emp{min-width:240px;width:30%}
 th.c-st{min-width:120px;width:120px}
 th.c-opp{min-width:170px;width:170px}
-th.c-why{min-width:260px;width:28%}
+th.c-why{min-width:264px;width:28%}
 th.c-last{min-width:120px;width:120px}
 th.c-v{min-width:110px;width:110px}
 th.c-rota{min-width:84px;width:84px}
@@ -333,9 +333,10 @@ tbody tr:hover{background:var(--row-hover)}
 .stc .sp em{color:var(--mute);opacity:1;margin-left:2px}
 .stc small{padding-left:15px}
 td .tag,.rc .tag{cursor:default;user-select:text}
-.why{font-size:12px;line-height:1.4;display:grid;gap:4px}
-.why .a{display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px}
-.why .tg{color:var(--ink-2);font-weight:500;white-space:nowrap}
+.why{font-size:12px;line-height:1.4;display:grid;gap:4px;width:0;min-width:100%}
+.why .a{display:flex;flex-wrap:nowrap;align-items:center;gap:2px 10px;min-width:0}
+.why .vl,.why .dt{flex:none}
+.why .tg{color:var(--ink-2);font-weight:500;white-space:nowrap;min-width:0;overflow:hidden;text-overflow:ellipsis}
 .why .vl{font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
 .why .dt{color:var(--mute);font-variant-numeric:tabular-nums;padding-left:8px;border-left:1px solid var(--line-strong);line-height:1.2}
 .why .b{color:var(--mute)}
