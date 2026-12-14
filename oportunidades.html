@@ -446,7 +446,8 @@ dialog{border:0;border-radius:var(--r-md);padding:0;width:min(440px,calc(100% - 
 dialog::backdrop{background:rgba(30,10,10,.45)}
 dialog.idlg{width:min(560px,calc(100% - 32px));max-height:min(88vh,760px);color:var(--ink);background:var(--card);display:none;flex-direction:column;overflow:hidden}
 dialog.idlg[open]{display:flex}
-.idlg .dh{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:16px}
+.idlg .dh h2{margin:0;font-size:16px}
+.idlg .dh{padding-right:var(--s-3);display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:16px}
 .idlg .ib{padding:var(--s-4);overflow:auto;display:grid;gap:var(--s-4);font-size:13px;line-height:1.5;color:var(--ink-2)}
 .idlg .ib p{margin:0}.idlg .ib strong{color:var(--ink)}
 .idlg .ol{display:grid;gap:12px;margin:0;padding:0;list-style:none}
@@ -614,7 +615,7 @@ html,body,.app,.scroll,#main{height:auto!important;overflow:visible!important;ba
 <div class="scrim" id="scrim" hidden></div>
 
 <dialog id="dlg" aria-labelledby="dlT"><h2 class="dh" id="dlT">Rota de visitas</h2><ol class="dl" id="dl"></ol><div class="df"><button class="btn" id="dlCopy">Copiar roteiro</button><button class="btn" id="dlX">Fechar</button></div></dialog>
-<dialog id="idlg" class="idlg" aria-labelledby="idT"><h2 class="dh" id="idT">Sobre as oportunidades</h2><div class="ib">
+<dialog id="idlg" class="idlg" aria-labelledby="idT"><div class="dh"><h2 id="idT">Sobre as oportunidades</h2><button type="button" class="ico-btn" id="idC" aria-label="Fechar" data-fb="Fechar" title="Fechar"><i class="ph ph-x" aria-hidden="true"></i></button></div><div class="ib">
 <p>A oportunidade é a <strong>ação comercial</strong> sugerida para o cliente, de acordo com a chance de ele comprar de novo. É diferente da <strong>Situação</strong> (Ativo ou Inativo), que só olha há quanto tempo ele não compra.</p>
 <ul class="ol">
 <li><span class="tag t-Priorizar">Priorizar</span><span>Cliente ativo no ponto de recompra, ou que passou do ritmo e tem boa chance de voltar. Momento ideal de contato.</span></li>
@@ -1228,7 +1229,7 @@ document.fonts.load('16px Phosphor').then(f=>{if(!f.length)document.documentElem
 })();
 
 $('#idlg').addEventListener('click',e=>{if(e.target===e.currentTarget)e.currentTarget.close()});
-$('#idX').onclick=()=>$('#idlg').close();
+$('#idX').onclick=$('#idC').onclick=()=>$('#idlg').close();
 document.querySelector('th .info').addEventListener('click',e=>{e.stopPropagation();$('#idlg').showModal()});
 </script>
 </body>
