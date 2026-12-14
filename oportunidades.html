@@ -275,7 +275,7 @@ dialog.cd::backdrop{background:rgba(42,24,16,.5)}
 .cd-it .r{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.cd-it th.r{padding-right:0}.cd-it td.r:last-child{padding-right:0;color:var(--ink);font-weight:600}
 .cd-it .cod{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;color:var(--mute);font-size:11px}
 .cd-bars{display:grid;gap:10px}
-.cd-chart .mk{font-size:11px;font-weight:700}
+.cd-chart .mk{font-size:10.5px;font-weight:700}
 .cd-chart .mk.up{fill:var(--green)}.cd-chart .mk.dn{fill:var(--red)}
 .cd-chart .avg{stroke:var(--mute);stroke-width:1;stroke-dasharray:4 4;opacity:.7}
 .cd-chart .avgt{font-size:11px}
@@ -1216,11 +1216,18 @@ function cdRender(keep){
   const dimHtml=tot?`<div class="cd-dim">${dimRows.map((r,ri)=>{const v=CD.mode==='valor'?r.val:r.q,key=CD.tab+'|'+r.nm,op=CD.dopen.has(key);const lab=CD.view==='variacao'?`<span class="d ${r.dl>=0?'up':'dn'}">${r.dl>=0?'+':''}${r.dl}%</span>`:(CD.mode==='valor'?brl(r.val):nfInt.format(r.q)+' un.');return `<div class="cd-dr"><button type="button" class="cd-dh" style="--c:var(--dv-${ri%5+1})" data-dr="${esc(key)}" aria-expanded="${op}"><i class="ph ph-caret-${op?'down':'right'}" aria-hidden="true"></i><span class="nm" title="${esc(r.nm)}">${esc(r.nm)}</span><span class="t"><span class="f" style="width:${Math.max(3,v/mx*100)}%"></span></span><b>${lab}${CD.view==='variacao'?'':`<small>${Math.round(r.val/tot*100)}% do total</small>`}</b></button>${op?`<div class="cd-dp">${itemsTbl(mkItems(x.id*131+ri*17+CD.tab.length,Math.round(r.val),2+(ri%3)))}</div>`:''}</div>`}).join('')}</div>`:`<div class="cd-empty">Sem dados para exibir</div>`;
   // grafico
   const vals=idx.map(i=>d.m[i]),vm=Math.max(...vals,0),stp=[1000,2000,2500,5000,10000,20000,25000,50000,100000,250000].find(q=>q*4>=vm)||500000,top=stp*4;
-  const W=720,H=200,L=40,B=24,T=10,RR=tot?96:8,cw=(W-L-RR)/n;
+  const W=720,H=200,L=40,B=24,T=10,RR=tot?116:8,cw=(W-L-RR)/n;
   const avg=tot/n,ay=H-B-(H-T-B)*avg/top;
+  // marcadores: as 4 maiores variações em relação ao mês anterior
+  const dvs=idx.map((i,k)=>({k,dv:d.m[i]-(d.m[i-1]||0),v:d.m[i],pv:d.m[i-1]||0})).filter(o=>o.dv!==0&&(o.v>0||o.pv>0)).sort((a,b)=>Math.abs(b.dv)-Math.abs(a.dv)).slice(0,4);
+  const placed=[],mkY={},mkT={},mkX={};
+  dvs.sort((a,b)=>a.k-b.k).forEach(o=>{const txt=(o.dv>0?'▲ +':'▼ −')+fk(Math.abs(o.dv)),wd=txt.length*6.4+4,cx=Math.max(L+wd/2+4,Math.min(W-RR-wd/2,L+o.k*cw+cw*.5)),h=top?(H-T-B)*o.v/top:0;
+    let y=H-B-h-6;
+    for(let t=0;t<4&&placed.some(q=>Math.abs(q.y-y)<13&&q.x0<cx+wd/2&&q.x1>cx-wd/2);t++)y-=14;
+    placed.push({y,x0:cx-wd/2,x1:cx+wd/2});mkY[o.k]=y;mkX[o.k]=cx;mkT[o.k]=[o.dv>0,txt]});
   const chart=`<svg class="cd-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${tot?`Faturamento mensal de ${esc(x.n)}: total ${brl(tot)} nos últimos ${n} meses`:`Sem faturamento nos últimos ${n} meses`}">`+[0,1,2,3,4].map(g=>{const y=T+(H-T-B)*(1-g/4);const tv=stp*g;return `<line class="grid" x1="${L}" x2="${W-RR}" y1="${y}" y2="${y}"/><text x="${L-6}" y="${y+4}" text-anchor="end">${tv>=1000?(tv/1000).toLocaleString('pt-BR')+'k':tv}</text>`}).join('')+idx.map((i,k)=>{const v=d.m[i],pv=d.m[i-1]||0,h=top?(H-T-B)*v/top:0,bx=L+k*cw+cw*.2,bw=cw*.6,cx=bx+bw/2;const lab=MES[i%12];
-    const mk=v>0&&pv===0?`<text class="mk up" x="${cx}" y="${H-B-h-6}" text-anchor="middle">▲ +${fk(v)}</text>`:(v===0&&pv>0?`<text class="mk dn" x="${cx}" y="${H-B-6}" text-anchor="middle">▼ −${fk(pv)}</text>`:'');
-    return `${v?`<rect class="bar" x="${bx}" y="${H-B-h}" width="${bw}" height="${h}" rx="3"><title>${MES[i%12]}/${2025+Math.floor(i/12)}: ${brl(v)}</title></rect>`:''}${mk}<text x="${cx}" y="${H-6}" text-anchor="middle">${lab}</text>`}).join('')+(tot?`<line class="avg" x1="${L}" x2="${W-RR+10}" y1="${ay}" y2="${ay}"/><text class="avgt" x="${W-RR+16}" y="${ay+4}">Média ${brl(avg)}</text>`:'')+`</svg>`;
+    const mk=mkT[k]?`<text class="mk ${mkT[k][0]?'up':'dn'}" x="${mkX[k]}" y="${mkY[k]}" text-anchor="middle">${mkT[k][1]}</text>`:'';
+    return `${v?`<rect class="bar" x="${bx}" y="${H-B-h}" width="${bw}" height="${h}" rx="3"><title>${MES[i%12]}/${2025+Math.floor(i/12)}: ${brl(v)}</title></rect>`:''}${mk}<text x="${cx}" y="${H-6}" text-anchor="middle">${lab}</text>`}).join('')+(tot?`<line class="avg" x1="${L}" x2="${W-RR+10}" y1="${ay}" y2="${ay}"/><text class="avgt" x="${W-4}" y="${ay+4}" text-anchor="end">Média ${brl(avg)}</text>`:'')+`</svg>`;
   // yoy
   const cm=REF.getMonth(); // meses completos
   const a26=[...Array(cm)].reduce((a,_,i)=>a+d.m[12+i],0),a25=[...Array(cm)].reduce((a,_,i)=>a+d.m[i],0);
