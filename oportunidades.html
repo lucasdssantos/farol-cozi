@@ -695,7 +695,7 @@ function draw(){
   if(S.page>pages)S.page=pages;
   const slice=r.slice((S.page-1)*S.per,S.page*S.per);
   const label={hoje:'Para hoje',acao:'Ação agora',carteira:'Toda a carteira',prospect:'Prospects'}[S.tab];
-  $('#show').innerHTML=`<strong>Mostrando</strong><span>${esc(label)}</span><span>${r.length} ${r.length===1?'cliente':'clientes'}</span>`;
+  $('#show').innerHTML=`<strong>Mostrando</strong><span>${esc(label)}</span>`;
   const fl=[];
   if(S.city){const c=CITIES.find(c=>c.k===S.city);fl.push(['city','Cidade',c?cityTxt(c):S.city])}
   if(S.q.trim())fl.push(['q','Busca','“'+S.q.trim()+'”']);
