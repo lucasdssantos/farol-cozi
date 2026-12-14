@@ -451,6 +451,10 @@ dialog::backdrop{background:rgba(30,10,10,.45)}
 .df{padding:12px 16px;border-top:1px solid var(--line);display:flex;justify-content:flex-end;gap:8px}
 /* Tooltip personalizado: curto e direto, uma linha; textos longos quebram em até 240px */
 .tip{position:fixed;z-index:60;left:0;top:0;max-width:240px;width:max-content;padding:5px 8px;border-radius:6px;background:var(--ink);color:var(--on-accent);font-size:12px;font-weight:500;line-height:1.35;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .12s;box-shadow:0 4px 14px rgba(42,31,27,.22);white-space:nowrap}
+.tip::after{content:'';position:absolute;width:8px;height:8px;background:var(--ink);transform:rotate(45deg);border-radius:1px}
+.tip.t::after{bottom:-4px;left:calc(var(--a,50%) - 4px)}
+.tip.b::after{top:-4px;left:calc(var(--a,50%) - 4px)}
+.tip.r::after{left:-4px;top:calc(var(--a,50%) - 4px)}
 .tip.long{white-space:normal;max-width:240px}
 .tip.on{opacity:1;visibility:visible}
 @media(prefers-reduced-motion:reduce){.tip{transition:none}}
@@ -1170,11 +1174,13 @@ document.fonts.load('16px Phosphor').then(f=>{if(!f.length)document.documentElem
   const hide=()=>{clearTimeout(timer);timer=0;tip.classList.remove('on');cur=null};
   const place=el=>{
     const r=el.getBoundingClientRect(),w=tip.offsetWidth,h=tip.offsetHeight,m=8,side=!!el.closest('.side');
-    let x,y;
-    if(side){x=r.right+8;y=r.top+(r.height-h)/2}
-    else{x=r.left+(r.width-w)/2;y=r.top-h-8;if(y<m)y=r.bottom+8}
+    let x,y,pos;
+    if(side){pos='r';x=r.right+10;y=r.top+(r.height-h)/2}
+    else{pos='t';x=r.left+(r.width-w)/2;y=r.top-h-10;if(y<m){pos='b';y=r.bottom+10}}
     x=Math.max(m,Math.min(x,innerWidth-w-m));y=Math.max(m,Math.min(y,innerHeight-h-m));
-    tip.style.left=x+'px';tip.style.top=y+'px';
+    tip.style.left=x+'px';tip.style.top=y+'px';tip.classList.remove('t','b','r');tip.classList.add(pos);
+    const a=pos==='r'?r.top+r.height/2-y:r.left+r.width/2-x;
+    tip.style.setProperty('--a',Math.max(10,Math.min(a,(pos==='r'?h:w)-10))+'px');
   };
   const show=(el,delay)=>{
     const t=grab(el);if(!t)return;
