@@ -322,10 +322,9 @@ html.no-icons .cd-dh>.ph,html.no-icons .cd-oh>.ph{display:block;visibility:hidde
 .cd-bar .d{font-weight:600}.cd-bar .d.up{color:var(--green)}.cd-bar .d.dn{color:var(--t-reativar-fg)}
 .cd-chart{width:100%;height:auto;display:block}
 .cd-chart text{font:11px var(--font-ui);fill:var(--mute)}
-.cd-chart .bar{rx:6px}
 .cd-chart .bar{fill:var(--dv-1);transition:opacity .15s}
 .cd-chart .bar:hover{opacity:.75}
-.cd-chart .grid{stroke:var(--line-strong);stroke-opacity:.75;stroke-width:1;stroke-dasharray:2 5;stroke-linecap:round}
+.cd-chart .gl{stroke:var(--line-strong);stroke-opacity:.75;stroke-width:1;stroke-dasharray:2 5;stroke-linecap:round}
 .cd-chart .axis{stroke:var(--line-strong);stroke-width:1.5}
 .cd-empty{padding:var(--s-5);text-align:center;color:var(--mute);border:1px dashed var(--line-strong);border-radius:var(--r-sm);font-size:12px}
 .cd-yoy{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:var(--s-4)}
@@ -1175,6 +1174,7 @@ const brl2=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 const CD={x:null,n:12,tab:'Material',mode:'valor',view:'atual',ord:'pedido'};
 const DIMS={'Material':['Cimento e argamassa','Cerâmica e porcelanato','Hidráulica','Elétrica','Tintas e acabamento'],'Segmento':['Acabamento','Obra bruta','Instalações','Ferramentas'],'Tipo':['Revenda','Consumo próprio'],'Linha':['Linha básica','Linha premium','Linha profissional'],'Top Produtos':['Cimento CP-II 50 kg','Porcelanato 60×60','Tubo PVC 100 mm','Argamassa AC-II 20 kg','Tinta acrílica 18 L']};
 const PRODS=['KIT MAD CAMOMILA 60 JQB/AREIA LAV AREIA MONT','KIT MAD ONIX 40 PR','PORCELANATO RETIFICADO 60X60 CINZA','ARGAMASSA AC-III 20KG CINZA','TINTA ACRILICA FOSCA 18L BRANCO NEVE','TUBO PVC ESGOTO 100MM 6M','CIMENTO CP-II 50KG','REGISTRO GAVETA BRUTO 3/4','FIO FLEXIVEL 2,5MM 100M','DISJUNTOR BIPOLAR 32A','TORNEIRA PARA JARDIM 1/2','MASSA CORRIDA PVA 25KG','LUVA SOLDAVEL 25MM','PISO CERAMICO 45X45 BEGE','ESPELHO BISOTADO 60X80'];
+const barPath=(x,y,w,h,r)=>{r=Math.min(r,w/2,h);return `M${x} ${y+h}V${y+r}Q${x} ${y} ${x+r} ${y}H${x+w-r}Q${x+w} ${y} ${x+w} ${y+r}V${y+h}Z`};
 function mkItems(seed,total,k){const r=rngf(seed),pk=[];while(pk.length<k){const q=PRODS[Math.floor(r()*PRODS.length)];if(!pk.includes(q))pk.push(q)}
   const w=pk.map(()=>.3+r()),sw=w.reduce((a,b)=>a+b,0);let left=total;
   return pk.map((nm,i)=>{const v=i===k-1?left:Math.round(total*w[i]/sw);left-=v;const price=12+Math.floor(r()*220);return {cod:String(100000+Math.floor(r()*9999)),nm,q:Math.max(1,Math.round(v/price)),v}})}
@@ -1228,9 +1228,9 @@ function cdRender(keep){
     let y=H-B-h-6;
     for(let t=0;t<4&&placed.some(q=>Math.abs(q.y-y)<13&&q.x0<cx+wd/2&&q.x1>cx-wd/2);t++)y-=14;
     placed.push({y,x0:cx-wd/2,x1:cx+wd/2});mkY[o.k]=y;mkX[o.k]=cx;mkT[o.k]=[o.dv>0,txt]});
-  const chart=`<svg class="cd-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${tot?`Faturamento mensal de ${esc(x.n)}: total ${brl(tot)} nos últimos ${n} meses`:`Sem faturamento nos últimos ${n} meses`}">`+[0,1,2,3,4].map(g=>{const y=T+(H-T-B)*(1-g/4);const tv=stp*g;return `<line class="${g===0?'axis':'grid'}" x1="${L}" x2="${W-RR}" y1="${y}" y2="${y}"/><text x="${L-6}" y="${y+4}" text-anchor="end">${(tv/1000).toLocaleString('pt-BR')}k</text>`}).join('')+idx.map((i,k)=>{const v=d.m[i],pv=d.m[i-1]||0,h=top?(H-T-B)*v/top:0,bx=L+k*cw+cw*.16,bw=cw*.68,cx=bx+bw/2;const lab=MES[i%12];
+  const chart=`<svg class="cd-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${tot?`Faturamento mensal de ${esc(x.n)}: total ${brl(tot)} nos últimos ${n} meses`:`Sem faturamento nos últimos ${n} meses`}">`+[0,1,2,3,4].map(g=>{const y=T+(H-T-B)*(1-g/4);const tv=stp*g;return `<line class="${g===0?'axis':'gl'}" x1="${L}" x2="${W-RR}" y1="${y}" y2="${y}"/><text x="${L-6}" y="${y+4}" text-anchor="end">${(tv/1000).toLocaleString('pt-BR')}k</text>`}).join('')+idx.map((i,k)=>{const v=d.m[i],pv=d.m[i-1]||0,h=top?(H-T-B)*v/top:0,bx=L+k*cw+cw*.16,bw=cw*.68,cx=bx+bw/2;const lab=MES[i%12];
     const mk=mkT[k]?`<text class="mk ${mkT[k][0]?'up':'dn'}" x="${mkX[k]}" y="${mkY[k]}" text-anchor="middle"><tspan class="g">${mkT[k][1].slice(0,1)}</tspan>${mkT[k][1].slice(1)}</text>`:'';
-    return `${v?`<rect class="bar" x="${bx}" y="${H-B-h}" width="${bw}" height="${h}" rx="6"><title>${MES[i%12]}/${2025+Math.floor(i/12)}: ${brl(v)}</title></rect>`:''}${mk}<text x="${cx}" y="${H-6}" text-anchor="middle">${lab}</text>`}).join('')+(tot?`<line class="avg" x1="${L}" x2="${W-RR}" y1="${ay}" y2="${ay}"/><text class="avgt" x="${W-RR}" y="${ay+13}" text-anchor="end">Média ${brl(avg)}</text>`:'')+`</svg>`;
+    return `${v?`<path class="bar" d="${barPath(bx,H-B-h,bw,h,6)}"><title>${MES[i%12]}/${2025+Math.floor(i/12)}: ${brl(v)}</title></path>`:''}${mk}<text x="${cx}" y="${H-6}" text-anchor="middle">${lab}</text>`}).join('')+(tot?`<line class="avg" x1="${L}" x2="${W-RR}" y1="${ay}" y2="${ay}"/><text class="avgt" x="${W-RR}" y="${ay+13}" text-anchor="end">Média ${brl(avg)}</text>`:'')+`</svg>`;
   // yoy
   const cm=REF.getMonth(); // meses completos
   const a26=[...Array(cm)].reduce((a,_,i)=>a+d.m[12+i],0),a25=[...Array(cm)].reduce((a,_,i)=>a+d.m[i],0);
