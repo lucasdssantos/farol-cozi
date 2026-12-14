@@ -20,6 +20,7 @@
   --orange:#c2410c; --green:#15803d; --blue:#2563eb; --amber:#b45309;
   --font-ui:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;
   --font-display:var(--font-ui);
+  --dv-1:#3b82f6; --dv-2:#6366f1; --dv-3:#8b5cf6; --dv-4:#a855f7; --dv-5:#ec4899; --dv-prev:#a3acbd; /* paleta de gráficos: o vermelho da marca fica para ações e alertas */
   --on-accent:#fff; --on-dark-soft:rgba(255,255,255,.14);
   --side-ink:#fdf1e7; --side-label:#f3c9c9; --side-accent:#fca5a5; --side-dim:#e8c4c4; --side-hover:rgba(255,255,255,.1); --side-press:rgba(0,0,0,.18); --side-rule:rgba(255,255,255,.12);
   --sb-frio:#e4edff; --sf-frio:#1e40af; --sb-ativo:#e3f6ea; --sf-ativo:#166534; --sb-morno:#fef3c7; --sf-morno:#92400e; --sb-quente:#ffedd5; --sf-quente:#9a3412; --sb-prospect:#f1ece7; --sf-prospect:#57534e;
@@ -257,13 +258,15 @@ dialog.cd::backdrop{background:rgba(42,24,16,.5)}
 .cd-tabs button.on{background:var(--muted-bg);color:var(--ink);border-color:var(--line)}
 .cd-dim{border:1px solid var(--line);border-radius:var(--r-sm);background:var(--card);overflow:hidden}
 .cd-dr+.cd-dr{border-top:1px solid var(--line-soft)}
-.cd-dh{display:grid;grid-template-columns:16px minmax(110px,190px) 1fr 100px;gap:var(--s-3);align-items:center;width:100%;border:0;background:none;padding:11px 14px;font-size:12px;text-align:left;color:var(--ink)}
+.cd-dh{display:grid;grid-template-columns:16px minmax(110px,190px) 1fr 112px;gap:var(--s-3);align-items:center;width:100%;border:0;background:none;padding:13px 16px;font-size:12px;text-align:left;color:var(--ink)}
 .cd-dh:hover{background:var(--bg)}
 .cd-dh i{color:var(--mute);font-size:13px}
 .cd-dh .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.cd-dh .t{height:10px;border-radius:99px;background:var(--line-soft);overflow:hidden}
-.cd-dh .f{display:block;height:100%;border-radius:99px;background:var(--red)}
-.cd-dh b{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.cd-dh .t{height:12px;border-radius:99px;background:var(--line-soft);overflow:hidden}
+.cd-dh .f{display:block;height:100%;border-radius:99px;background:var(--c,var(--dv-1))}
+.cd-dh b{text-align:right;font-variant-numeric:tabular-nums;font-weight:600;font-size:13px}
+.cd-dh b small{display:block;font-weight:400;font-size:11px;color:var(--mute);margin-top:1px}
+.cd-dh .nm{font-size:13px;font-weight:500}
 .cd-dh .d.up{color:var(--green)}.cd-dh .d.dn{color:var(--t-reativar-fg)}
 .cd-dp{padding:2px 14px 12px 44px}
 .cd-it{width:100%;min-width:0;border-collapse:collapse;font-size:12px}
@@ -284,16 +287,17 @@ dialog.cd::backdrop{background:rgba(42,24,16,.5)}
 .cd-line text{font:11px var(--font-ui);fill:var(--mute)}
 .cd-line .grid{stroke:var(--line);stroke-width:1}
 .cd-line path{fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.cd-line .l25{stroke:#9aa5b8}.cd-line .l26{stroke:var(--red)}
+.cd-line .l25{stroke:var(--dv-prev);stroke-width:2}.cd-line .l26{stroke:var(--dv-1);stroke-width:2.5}
+.cd-line .dot26{fill:var(--dv-1);stroke:var(--card);stroke-width:2}.cd-line .dot25{fill:var(--dv-prev);stroke:var(--card);stroke-width:2}
 .cd-leg{display:flex;align-items:center;gap:var(--s-3);font-size:12px;color:var(--mute);padding-bottom:var(--s-2);border-bottom:1px solid var(--line-soft)}
 .cd-leg i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}
-.cd-leg .y25{background:#9aa5b8}.cd-leg .y26{background:var(--red)}
+.cd-leg .y25{background:var(--dv-prev)}.cd-leg .y26{background:var(--dv-1)}
 .cd-ml{list-style:none;margin:0;padding:0}
 .cd-ml li{display:grid;grid-template-columns:36px 1fr 64px;gap:var(--s-3);align-items:center;padding:8px 0;border-bottom:1px solid var(--line-soft);font-size:12px}
 .cd-ml .mn{color:var(--mute)}
 .cd-ml .bb{display:grid;gap:3px;min-width:0}
-.cd-ml .bb span{display:block;height:6px;border-radius:99px}
-.cd-ml .b25{background:#9aa5b8}.cd-ml .b26{background:var(--red)}
+.cd-ml .bb span{display:block;height:8px;border-radius:99px}
+.cd-ml .b25{background:var(--dv-prev)}.cd-ml .b26{background:var(--dv-1)}
 .cd-ml small{font-size:11px;color:var(--mute);font-variant-numeric:tabular-nums}
 .cd-ml .vr{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}.cd-ml .up{color:var(--green)}.cd-ml .dn{color:var(--t-reativar-fg)}.cd-ml .nu{color:var(--mute);font-weight:400}
 .cd-oc{border:1px solid var(--line);border-radius:var(--r-sm);background:var(--card);overflow:hidden}
@@ -317,8 +321,9 @@ html.no-icons .cd-dh>.ph,html.no-icons .cd-oh>.ph{display:block;visibility:hidde
 .cd-bar .d{font-weight:600}.cd-bar .d.up{color:var(--green)}.cd-bar .d.dn{color:var(--t-reativar-fg)}
 .cd-chart{width:100%;height:auto;display:block}
 .cd-chart text{font:11px var(--font-ui);fill:var(--mute)}
-.cd-chart .bar{fill:var(--red)}
-.cd-chart .grid{stroke:var(--line);stroke-width:1}
+.cd-chart .bar{fill:var(--dv-1);transition:opacity .15s}
+.cd-chart .bar:hover{opacity:.75}
+.cd-chart .grid{stroke:var(--line);stroke-width:1;stroke-dasharray:3 5}
 .cd-empty{padding:var(--s-5);text-align:center;color:var(--mute);border:1px dashed var(--line-strong);border-radius:var(--r-sm);font-size:12px}
 .cd-yoy{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:var(--s-4)}
 .cd-yoy .cmp{display:grid;gap:var(--s-2);align-content:start}
@@ -1208,7 +1213,7 @@ function cdRender(keep){
   const price=dn.map(()=>18+Math.floor(rr()*260));const dl=dn.map(()=>Math.round((rr()-.35)*80));
   const dimRows=dn.map((nm,i)=>{const val=tot*w[i]/sw,q=Math.round(val/price[i]);return {nm,val,q,dl:dl[i]}}).sort((a,b)=>b.val-a.val);
   const mx=Math.max(...dimRows.map(r=>CD.mode==='valor'?r.val:r.q),1);
-  const dimHtml=tot?`<div class="cd-dim">${dimRows.map((r,ri)=>{const v=CD.mode==='valor'?r.val:r.q,key=CD.tab+'|'+r.nm,op=CD.dopen.has(key);const lab=CD.view==='variacao'?`<span class="d ${r.dl>=0?'up':'dn'}">${r.dl>=0?'+':''}${r.dl}%</span>`:(CD.mode==='valor'?brl(r.val):nfInt.format(r.q)+' un.');return `<div class="cd-dr"><button type="button" class="cd-dh" data-dr="${esc(key)}" aria-expanded="${op}"><i class="ph ph-caret-${op?'down':'right'}" aria-hidden="true"></i><span class="nm" title="${esc(r.nm)}">${esc(r.nm)}</span><span class="t"><span class="f" style="width:${Math.max(3,v/mx*100)}%"></span></span><b>${lab}</b></button>${op?`<div class="cd-dp">${itemsTbl(mkItems(x.id*131+ri*17+CD.tab.length,Math.round(r.val),2+(ri%3)))}</div>`:''}</div>`}).join('')}</div>`:`<div class="cd-empty">Sem dados para exibir</div>`;
+  const dimHtml=tot?`<div class="cd-dim">${dimRows.map((r,ri)=>{const v=CD.mode==='valor'?r.val:r.q,key=CD.tab+'|'+r.nm,op=CD.dopen.has(key);const lab=CD.view==='variacao'?`<span class="d ${r.dl>=0?'up':'dn'}">${r.dl>=0?'+':''}${r.dl}%</span>`:(CD.mode==='valor'?brl(r.val):nfInt.format(r.q)+' un.');return `<div class="cd-dr"><button type="button" class="cd-dh" style="--c:var(--dv-${ri%5+1})" data-dr="${esc(key)}" aria-expanded="${op}"><i class="ph ph-caret-${op?'down':'right'}" aria-hidden="true"></i><span class="nm" title="${esc(r.nm)}">${esc(r.nm)}</span><span class="t"><span class="f" style="width:${Math.max(3,v/mx*100)}%"></span></span><b>${lab}${CD.view==='variacao'?'':`<small>${Math.round(r.val/tot*100)}% do total</small>`}</b></button>${op?`<div class="cd-dp">${itemsTbl(mkItems(x.id*131+ri*17+CD.tab.length,Math.round(r.val),2+(ri%3)))}</div>`:''}</div>`}).join('')}</div>`:`<div class="cd-empty">Sem dados para exibir</div>`;
   // grafico
   const vals=idx.map(i=>d.m[i]),vm=Math.max(...vals,0),stp=[1000,2000,2500,5000,10000,20000,25000,50000,100000,250000].find(q=>q*4>=vm)||500000,top=stp*4;
   const W=720,H=200,L=40,B=24,T=10,RR=tot?96:8,cw=(W-L-RR)/n;
@@ -1232,7 +1237,7 @@ function cdRender(keep){
   const LW=340,LH=140,PX=8,cmax=Math.max(c25[cm-1]||0,c26[cm-1]||0,1);
   const lx=i=>PX+i*(LW-2*PX)/Math.max(cm-1,1),ly=v=>LH-22-(LH-34)*v/cmax;
   const pl=arr=>arr.map((v,i)=>`${i?'L':'M'}${lx(i).toFixed(1)} ${ly(v).toFixed(1)}`).join(' ');
-  const line=`<svg class="cd-line" viewBox="0 0 ${LW} ${LH}" role="img" aria-label="Acumulado de ${REF.getFullYear()-1} e ${REF.getFullYear()}, de janeiro a ${MES[cm-1].toLowerCase()}"><line class="grid" x1="${PX}" x2="${LW-PX}" y1="${LH-22}" y2="${LH-22}"/><path class="l25" d="${pl(c25)}"/><path class="l26" d="${pl(c26)}"/><text x="${PX}" y="${LH-6}">Jan</text><text x="${LW-PX}" y="${LH-6}" text-anchor="end">${MES[cm-1]}</text></svg>`;
+  const line=`<svg class="cd-line" viewBox="0 0 ${LW} ${LH}" role="img" aria-label="Acumulado de ${REF.getFullYear()-1} e ${REF.getFullYear()}, de janeiro a ${MES[cm-1].toLowerCase()}"><line class="grid" x1="${PX}" x2="${LW-PX}" y1="${LH-22}" y2="${LH-22}"/><defs><linearGradient id="cdg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b82f6" stop-opacity=".22"/><stop offset="1" stop-color="#3b82f6" stop-opacity="0"/></linearGradient></defs><path d="${pl(c26)} L${lx(cm-1).toFixed(1)} ${LH-22} L${lx(0).toFixed(1)} ${LH-22} Z" fill="url(#cdg)" stroke="none"/><path class="l25" d="${pl(c25)}"/><path class="l26" d="${pl(c26)}"/><circle class="dot25" cx="${lx(cm-1)}" cy="${ly(c25[cm-1])}" r="4"/><circle class="dot26" cx="${lx(cm-1)}" cy="${ly(c26[cm-1])}" r="4.5"/><text x="${PX}" y="${LH-6}">Jan</text><text x="${LW-PX}" y="${LH-6}" text-anchor="end">${MES[cm-1]}</text></svg>`;
   const mxm=Math.max(...d.m,1);
   const bw=v=>v>0?Math.max(2,v/mxm*100):0;
   const yoy=!anyYoy?`<div class="cd-rows">${rYoy}</div>`:
