@@ -255,7 +255,61 @@ dialog.cd::backdrop{background:rgba(42,24,16,.5)}
 .cd-tabs button{height:28px;padding:0 12px;border-radius:var(--r-ctl);border:1px solid transparent;background:none;font-size:12px;font-weight:600;color:var(--mute)}
 .cd-tabs button:hover{background:var(--muted-bg)}
 .cd-tabs button.on{background:var(--muted-bg);color:var(--ink);border-color:var(--line)}
+.cd-dim{border:1px solid var(--line);border-radius:var(--r-sm);background:var(--card);overflow:hidden}
+.cd-dr+.cd-dr{border-top:1px solid var(--line-soft)}
+.cd-dh{display:grid;grid-template-columns:16px minmax(110px,190px) 1fr 100px;gap:var(--s-3);align-items:center;width:100%;border:0;background:none;padding:11px 14px;font-size:12px;text-align:left;color:var(--ink)}
+.cd-dh:hover{background:var(--bg)}
+.cd-dh i{color:var(--mute);font-size:13px}
+.cd-dh .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cd-dh .t{height:10px;border-radius:99px;background:var(--line-soft);overflow:hidden}
+.cd-dh .f{display:block;height:100%;border-radius:99px;background:var(--red)}
+.cd-dh b{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.cd-dh .d.up{color:var(--green)}.cd-dh .d.dn{color:var(--t-reativar-fg)}
+.cd-dp{padding:2px 14px 12px 44px}
+.cd-it{width:100%;min-width:0;border-collapse:collapse;font-size:12px}
+.cd-it th{text-align:left;font-size:10.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--mute);font-weight:600;padding:6px 10px 6px 0;border-bottom:1px solid var(--line-soft);background:none;position:static;box-shadow:none}
+.cd-it td{padding:6px 10px 6px 0;color:var(--ink-2)}
+.cd-it .r{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.cd-it th.r{padding-right:0}.cd-it td.r:last-child{padding-right:0;color:var(--ink);font-weight:600}
+.cd-it .cod{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;color:var(--mute);font-size:11px}
 .cd-bars{display:grid;gap:10px}
+.cd-chart .mk{font-size:11px;font-weight:700}
+.cd-chart .mk.up{fill:var(--green)}.cd-chart .mk.dn{fill:var(--red)}
+.cd-chart .avg{stroke:var(--mute);stroke-width:1;stroke-dasharray:4 4;opacity:.7}
+.cd-chart .avgt{font-size:11px}
+.cd-sub{font-size:12px;color:var(--mute);margin-bottom:var(--s-2)}
+.cd-cc{display:grid;grid-template-columns:1fr 1fr;gap:var(--s-2)}
+.cd-kpi.mut .v{color:var(--mute)}
+.cd-sum{margin:var(--s-3) 0;font-size:13px;font-weight:500}.cd-sum .up{color:var(--green)}.cd-sum .dn{color:var(--t-reativar-fg)}
+.cd-line{width:100%;height:auto;display:block}
+.cd-line text{font:11px var(--font-ui);fill:var(--mute)}
+.cd-line .grid{stroke:var(--line);stroke-width:1}
+.cd-line path{fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.cd-line .l25{stroke:#9aa5b8}.cd-line .l26{stroke:var(--red)}
+.cd-leg{display:flex;align-items:center;gap:var(--s-3);font-size:12px;color:var(--mute);padding-bottom:var(--s-2);border-bottom:1px solid var(--line-soft)}
+.cd-leg i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}
+.cd-leg .y25{background:#9aa5b8}.cd-leg .y26{background:var(--red)}
+.cd-ml{list-style:none;margin:0;padding:0}
+.cd-ml li{display:grid;grid-template-columns:36px 1fr 64px;gap:var(--s-3);align-items:center;padding:8px 0;border-bottom:1px solid var(--line-soft);font-size:12px}
+.cd-ml .mn{color:var(--mute)}
+.cd-ml .bb{display:grid;gap:3px;min-width:0}
+.cd-ml .bb span{display:block;height:6px;border-radius:99px}
+.cd-ml .b25{background:#9aa5b8}.cd-ml .b26{background:var(--red)}
+.cd-ml small{font-size:11px;color:var(--mute);font-variant-numeric:tabular-nums}
+.cd-ml .vr{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}.cd-ml .up{color:var(--green)}.cd-ml .dn{color:var(--t-reativar-fg)}.cd-ml .nu{color:var(--mute);font-weight:400}
+.cd-oc{border:1px solid var(--line);border-radius:var(--r-sm);background:var(--card);overflow:hidden}
+.cd-or+.cd-or{border-top:1px solid var(--line-soft)}
+.cd-oh{display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto;column-gap:var(--s-3);align-items:center;width:100%;border:0;background:none;text-align:left;padding:10px 14px;font-size:12px;color:var(--ink)}
+.cd-oh:hover{background:var(--bg)}
+.cd-oh .l1{display:grid;grid-template-columns:100px 104px 96px 56px auto;align-items:center;gap:var(--s-3);justify-content:start}
+.cd-oh .l1 .bd{justify-self:start}
+html.no-icons .cd-dh>.ph,html.no-icons .cd-oh>.ph{display:block;visibility:hidden}
+.cd-oh .l2{grid-column:1;font-size:11px;color:var(--mute);padding-left:112px}
+.cd-oh>i{grid-column:2;grid-row:1/3;color:var(--mute);font-size:14px}
+.cd-oh .dt{width:100px;color:var(--mute);font-variant-numeric:tabular-nums}
+.cd-oh .nm{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:11px;color:var(--ink-2)}
+.cd-oh b{font-size:14px;font-variant-numeric:tabular-nums}
+.cd-oh .it{color:var(--mute)}
+.cd-oh .bd{padding:1px 8px;border-radius:99px;border:1px solid #b7e4c6;background:#eaf8ef;color:#14532d;font-size:11px;font-weight:600}
 .cd-bar{display:grid;grid-template-columns:minmax(120px,200px) 1fr 90px;gap:var(--s-3);align-items:center;font-size:12px}
 .cd-bar .t{height:10px;border-radius:99px;background:var(--line-soft);overflow:hidden}
 .cd-bar .t i{display:block;height:100%;border-radius:99px;background:var(--red)}
@@ -1111,6 +1165,13 @@ const brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFr
 const brl2=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 const CD={x:null,n:12,tab:'Material',mode:'valor',view:'atual',ord:'pedido'};
 const DIMS={'Material':['Cimento e argamassa','Cerâmica e porcelanato','Hidráulica','Elétrica','Tintas e acabamento'],'Segmento':['Acabamento','Obra bruta','Instalações','Ferramentas'],'Tipo':['Revenda','Consumo próprio'],'Linha':['Linha básica','Linha premium','Linha profissional'],'Top Produtos':['Cimento CP-II 50 kg','Porcelanato 60×60','Tubo PVC 100 mm','Argamassa AC-II 20 kg','Tinta acrílica 18 L']};
+const PRODS=['KIT MAD CAMOMILA 60 JQB/AREIA LAV AREIA MONT','KIT MAD ONIX 40 PR','PORCELANATO RETIFICADO 60X60 CINZA','ARGAMASSA AC-III 20KG CINZA','TINTA ACRILICA FOSCA 18L BRANCO NEVE','TUBO PVC ESGOTO 100MM 6M','CIMENTO CP-II 50KG','REGISTRO GAVETA BRUTO 3/4','FIO FLEXIVEL 2,5MM 100M','DISJUNTOR BIPOLAR 32A','TORNEIRA PARA JARDIM 1/2','MASSA CORRIDA PVA 25KG','LUVA SOLDAVEL 25MM','PISO CERAMICO 45X45 BEGE','ESPELHO BISOTADO 60X80'];
+function mkItems(seed,total,k){const r=rngf(seed),pk=[];while(pk.length<k){const q=PRODS[Math.floor(r()*PRODS.length)];if(!pk.includes(q))pk.push(q)}
+  const w=pk.map(()=>.3+r()),sw=w.reduce((a,b)=>a+b,0);let left=total;
+  return pk.map((nm,i)=>{const v=i===k-1?left:Math.round(total*w[i]/sw);left-=v;const price=12+Math.floor(r()*220);return {cod:String(100000+Math.floor(r()*9999)),nm,q:Math.max(1,Math.round(v/price)),v}})}
+const itemsTbl=its=>`<table class="cd-it"><thead><tr><th scope="col">Cód.</th><th scope="col">Produto</th><th scope="col" class="r">Qtd</th><th scope="col" class="r">Vlr. líq. total</th></tr></thead><tbody>${its.map(i=>`<tr><td class="cod">${i.cod}</td><td>${esc(i.nm)}</td><td class="r">${i.q} un</td><td class="r">${brl(i.v)}</td></tr>`).join('')}</tbody></table>`;
+const fkm=v=>v>=1000?'R$ '+(v/1000).toLocaleString('pt-BR',{maximumFractionDigits:1})+' mil':'R$ '+Math.round(v);
+const fk=v=>v>=1000?'R$ '+(v/1000).toLocaleString('pt-BR',{maximumFractionDigits:1})+'k':'R$ '+Math.round(v);
 function cdData(x){
   const r=rngf(x.id*7919+13);
   const m=new Array(24).fill(0),orders=[];
@@ -1128,7 +1189,7 @@ function cdData(x){
 }
 function cdOpen(id){
   const x=ALL.find(a=>a.id===+id);if(!x)return;
-  CD.x=x;CD.d=cdData(x);CD.n=12;CD.tab='Material';CD.mode='valor';CD.view='atual';CD.ord='pedido';
+  CD.x=x;CD.d=cdData(x);CD.dopen=new Set();CD.oopen=new Set();CD.n=12;CD.tab='Material';CD.mode='valor';CD.view='atual';CD.ord='pedido';
   cdRender();$('#cdlg').showModal();
 }
 function cdRender(keep){
@@ -1146,11 +1207,14 @@ function cdRender(keep){
   const price=dn.map(()=>18+Math.floor(rr()*260));const dl=dn.map(()=>Math.round((rr()-.35)*80));
   const dimRows=dn.map((nm,i)=>{const val=tot*w[i]/sw,q=Math.round(val/price[i]);return {nm,val,q,dl:dl[i]}}).sort((a,b)=>b.val-a.val);
   const mx=Math.max(...dimRows.map(r=>CD.mode==='valor'?r.val:r.q),1);
-  const dimHtml=tot?`<div class="cd-bars">${dimRows.map(r=>{const v=CD.mode==='valor'?r.val:r.q;const lab=CD.view==='variacao'?`<span class="d ${r.dl>=0?'up':'dn'}">${r.dl>=0?'+':''}${r.dl}%</span>`:`<b>${CD.mode==='valor'?brl(r.val):nfInt.format(r.q)+' un.'}</b>`;return `<div class="cd-bar"><span>${esc(r.nm)}</span><span class="t"><i style="width:${Math.max(3,v/mx*100)}%"></i></span>${lab.startsWith('<b>')?lab:`<b>${lab}</b>`}</div>`}).join('')}</div>`:`<div class="cd-empty">Sem dados para exibir</div>`;
+  const dimHtml=tot?`<div class="cd-dim">${dimRows.map((r,ri)=>{const v=CD.mode==='valor'?r.val:r.q,key=CD.tab+'|'+r.nm,op=CD.dopen.has(key);const lab=CD.view==='variacao'?`<span class="d ${r.dl>=0?'up':'dn'}">${r.dl>=0?'+':''}${r.dl}%</span>`:(CD.mode==='valor'?brl(r.val):nfInt.format(r.q)+' un.');return `<div class="cd-dr"><button type="button" class="cd-dh" data-dr="${esc(key)}" aria-expanded="${op}"><i class="ph ph-caret-${op?'down':'right'}" aria-hidden="true"></i><span class="nm" title="${esc(r.nm)}">${esc(r.nm)}</span><span class="t"><span class="f" style="width:${Math.max(3,v/mx*100)}%"></span></span><b>${lab}</b></button>${op?`<div class="cd-dp">${itemsTbl(mkItems(x.id*131+ri*17+CD.tab.length,Math.round(r.val),2+(ri%3)))}</div>`:''}</div>`}).join('')}</div>`:`<div class="cd-empty">Sem dados para exibir</div>`;
   // grafico
   const vals=idx.map(i=>d.m[i]),vm=Math.max(...vals,0),stp=[1000,2000,2500,5000,10000,20000,25000,50000,100000,250000].find(q=>q*4>=vm)||500000,top=stp*4;
-  const W=720,H=200,L=40,B=24,T=10,cw=(W-L-8)/n;
-  const chart=`<svg class="cd-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${tot?`Faturamento mensal de ${esc(x.n)}: total ${brl(tot)} nos últimos ${n} meses`:`Sem faturamento nos últimos ${n} meses`}">`+[0,1,2,3,4].map(g=>{const y=T+(H-T-B)*(1-g/4);return `<line class="grid" x1="${L}" x2="${W-8}" y1="${y}" y2="${y}"/><text x="${L-6}" y="${y+4}" text-anchor="end">${stp*g/1000}k</text>`}).join('')+idx.map((i,k)=>{const v=d.m[i],h=top?(H-T-B)*v/top:0,bx=L+k*cw+cw*.2,bw=cw*.6;const lab=MES[i%12]+(n<=6||k%2===0?'':'');return `${v?`<rect class="bar" x="${bx}" y="${H-B-h}" width="${bw}" height="${h}" rx="3"><title>${MES[i%12]}/${2025+Math.floor(i/12)}: ${brl(v)}</title></rect>`:''}<text x="${bx+bw/2}" y="${H-6}" text-anchor="middle">${lab}</text>`}).join('')+`</svg>`;
+  const W=720,H=200,L=40,B=24,T=10,RR=tot?96:8,cw=(W-L-RR)/n;
+  const avg=tot/n,ay=H-B-(H-T-B)*avg/top;
+  const chart=`<svg class="cd-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${tot?`Faturamento mensal de ${esc(x.n)}: total ${brl(tot)} nos últimos ${n} meses`:`Sem faturamento nos últimos ${n} meses`}">`+[0,1,2,3,4].map(g=>{const y=T+(H-T-B)*(1-g/4);const tv=stp*g;return `<line class="grid" x1="${L}" x2="${W-RR}" y1="${y}" y2="${y}"/><text x="${L-6}" y="${y+4}" text-anchor="end">${tv>=1000?(tv/1000).toLocaleString('pt-BR')+'k':tv}</text>`}).join('')+idx.map((i,k)=>{const v=d.m[i],pv=d.m[i-1]||0,h=top?(H-T-B)*v/top:0,bx=L+k*cw+cw*.2,bw=cw*.6,cx=bx+bw/2;const lab=MES[i%12];
+    const mk=v>0&&pv===0?`<text class="mk up" x="${cx}" y="${H-B-h-6}" text-anchor="middle">▲ +${fk(v)}</text>`:(v===0&&pv>0?`<text class="mk dn" x="${cx}" y="${H-B-6}" text-anchor="middle">▼ −${fk(pv)}</text>`:'');
+    return `${v?`<rect class="bar" x="${bx}" y="${H-B-h}" width="${bw}" height="${h}" rx="3"><title>${MES[i%12]}/${2025+Math.floor(i/12)}: ${brl(v)}</title></rect>`:''}${mk}<text x="${cx}" y="${H-6}" text-anchor="middle">${lab}</text>`}).join('')+(tot?`<line class="avg" x1="${L}" x2="${W-RR+10}" y1="${ay}" y2="${ay}"/><text class="avgt" x="${W-RR+16}" y="${ay+4}">Média ${brl(avg)}</text>`:'')+`</svg>`;
   // yoy
   const cm=REF.getMonth(); // meses completos
   const a26=[...Array(cm)].reduce((a,_,i)=>a+d.m[12+i],0),a25=[...Array(cm)].reduce((a,_,i)=>a+d.m[i],0);
@@ -1161,12 +1225,22 @@ function cdRender(keep){
   const erow=(t,sm,msg)=>`<div class="cd-row"><h3>${t} <small>${sm}</small></h3><span class="cd-none">${msg}</span></div>`;
   const rDim=erow('Por dimensão',`últimos ${n} meses`,'Sem faturamento no período'),rEvo=erow('Evolução mensal',`últimos ${n} meses`,'Sem faturamento no período'),rYoy=erow('Comparativo temporal — Ano × Ano',`${REF.getFullYear()-1} × ${REF.getFullYear()}`,'Sem faturamento nos dois anos'),rOrd=erow('Pedidos',`últimos ${n} meses`,'Sem pedidos no período');
   const diff=a26-a25;
-  const yoy=!anyYoy?`<div class="cd-rows"><div class="cd-row"><span class="cd-none" style="text-align:left">Sem faturamento em ${REF.getFullYear()-1} nem em ${REF.getFullYear()}. O comparativo aparece quando houver vendas.</span></div></div>`:
-  `<div class="cd-yoy"><div class="cmp"><div class="cd-kpi"><div class="k">Acumulado de jan a ${MES[cm-1].toLowerCase()} de ${REF.getFullYear()}</div><div class="v">${brl(a26)}</div></div><div class="cd-kpi"><div class="k">Mesmo período de ${REF.getFullYear()-1}</div><div class="v">${brl(a25)}</div></div><div class="cd-kpi"><div class="k">Variação no acumulado</div>${a25?`<div class="v ${diff>=0?'up':'dn'}">${diff>=0?'+':''}${pc(a26,a25)}%</div><div class="n">${diff>=0?'+':'−'}${brl(Math.abs(diff))} sobre ${REF.getFullYear()-1}</div>`:`<div class="v">—</div><div class="n">Sem base de comparação</div>`}</div></div>
-  <div style="overflow-x:auto"><table class="cd-yt"><thead><tr><th scope="col">Mês</th><th scope="col" class="v">${REF.getFullYear()-1}</th><th scope="col" class="v">${REF.getFullYear()}</th><th scope="col" class="v">Variação</th></tr></thead><tbody>${MES.map((mn,i)=>`<tr><td>${mn}</td><td class="v">${brl(d.m[i])}</td><td class="v">${i>cm?'—':brl(d.m[12+i])}${i===cm?' <small style="color:var(--mute)">parcial</small>':''}</td><td class="v">${i<cm?fv(d.m[12+i],d.m[i]):'<span class="nu">—</span>'}</td></tr>`).join('')}</tbody><tfoot><tr><td>Acumulado</td><td class="v">${brl(a25)}</td><td class="v">${brl(a26)}</td><td class="v">${fv(a26,a25)}</td></tr></tfoot></table></div></div>`;
+  const cum=arr=>{let t=0;return [...Array(cm)].map((_,i)=>t+=arr[i])};
+  const c25=cum(d.m.slice(0,12)),c26=cum(d.m.slice(12));
+  const sumTxt=a25?(a26>=a25?`<span class="up">+${pc(a26,a25)}% · ${brl(a26-a25)} à frente</span>`:`<span class="dn">${pc(a26,a25)}% · faltam ${brl(a25-a26)} para empatar</span>`):'<span class="nu">Sem base de comparação</span>';
+  const LW=340,LH=140,PX=8,cmax=Math.max(c25[cm-1]||0,c26[cm-1]||0,1);
+  const lx=i=>PX+i*(LW-2*PX)/Math.max(cm-1,1),ly=v=>LH-22-(LH-34)*v/cmax;
+  const pl=arr=>arr.map((v,i)=>`${i?'L':'M'}${lx(i).toFixed(1)} ${ly(v).toFixed(1)}`).join(' ');
+  const line=`<svg class="cd-line" viewBox="0 0 ${LW} ${LH}" role="img" aria-label="Acumulado de ${REF.getFullYear()-1} e ${REF.getFullYear()}, de janeiro a ${MES[cm-1].toLowerCase()}"><line class="grid" x1="${PX}" x2="${LW-PX}" y1="${LH-22}" y2="${LH-22}"/><path class="l25" d="${pl(c25)}"/><path class="l26" d="${pl(c26)}"/><text x="${PX}" y="${LH-6}">Jan</text><text x="${LW-PX}" y="${LH-6}" text-anchor="end">${MES[cm-1]}</text></svg>`;
+  const mxm=Math.max(...d.m,1);
+  const bw=v=>v>0?Math.max(2,v/mxm*100):0;
+  const yoy=!anyYoy?`<div class="cd-rows">${rYoy}</div>`:
+  `<div class="cd-yoy"><div class="cmp"><div class="cd-sub">Acumulado jan–${MES[cm-1].toLowerCase()}</div><div class="cd-cc"><div class="cd-kpi"><div class="k">${REF.getFullYear()}</div><div class="v">${brl(a26)}</div></div><div class="cd-kpi mut"><div class="k">${REF.getFullYear()-1} · mesmo período</div><div class="v">${brl(a25)}</div></div></div><div class="cd-sum">${sumTxt}</div>${line}</div>
+  <div class="mm"><div class="cd-leg"><span>Mês a mês</span><span><i class="y25"></i>${REF.getFullYear()-1}</span><span><i class="y26"></i>${REF.getFullYear()}</span></div><ul class="cd-ml">${MES.map((mn,i)=>{const a=d.m[i],b=i>cm?null:d.m[12+i];return `<li><span class="mn">${mn}</span><span class="bb">${a?`<span class="b25" style="width:${bw(a)}%"></span>`:''}${b?`<span class="b26" style="width:${bw(b)}%"></span>`:''}<small>${fkm(a)} → ${b===null?'—':fkm(b)}${i===cm?' (parcial)':''}</small></span><span class="vr">${i<cm?fv(b,a):'<span class="nu">—</span>'}</span></li>`}).join('')}</ul></div></div>`;
   // pedidos
   const shown=ords.slice(0,8);
-  const ordHtml=ords.length?`<ul class="cd-ord">${shown.map(o=>`<li><b>${CD.ord==='pedido'?'PD-'+o.pd:'NF-e '+String(o.nf).padStart(8,'0')}</b><span>${o.d.toLocaleDateString('pt-BR')}</span><span style="color:var(--mute)">${CD.ord==='pedido'?'Faturado':'Autorizada'}</span><b>${brl2(o.v)}</b></li>`).join('')}</ul>${ords.length>shown.length?`<p style="font-size:12px;color:var(--mute);margin:8px 0 0">Mostrando ${shown.length} de ${ords.length} pedidos.</p>`:''}`:`<div class="cd-rows"><div class="cd-row"><span class="cd-none" style="text-align:left">Sem pedidos no período</span></div></div>`;
+  const DSC=['3,0','3,0','5,0','2,0'];
+  const ordHtml=ords.length?`<div class="cd-oc">${shown.map(o=>{const op=CD.oopen.has(o.pd),rr=rngf(o.pd),k=1+Math.floor(rr()*3),ds=DSC[Math.floor(rr()*4)],ped=CD.ord==='pedido';return `<div class="cd-or"><button type="button" class="cd-oh" data-or="${o.pd}" aria-expanded="${op}"><span class="l1"><span class="dt">${o.d.toLocaleDateString('pt-BR')}</span><span class="nm">${ped?'#'+(1100000+o.pd):'NF-e '+String(o.nf).padStart(8,'0')}</span><b>${brl(o.v)}</b><span class="it">${k} ${k===1?'item':'itens'}</span><span class="bd">${ped?'Faturado':'Autorizada'}</span></span><span class="l2">Desc. A ${ds}%</span><i class="ph ph-caret-${op?'up':'down'}" aria-hidden="true"></i></button>${op?`<div class="cd-dp">${itemsTbl(mkItems(o.pd,Math.round(o.v),k))}</div>`:''}</div>`}).join('')}</div>${ords.length>shown.length?`<p style="font-size:12px;color:var(--mute);margin:8px 0 0">Mostrando ${shown.length} de ${ords.length} pedidos.</p>`:''}`:`<div class="cd-rows"><div class="cd-row"><span class="cd-none" style="text-align:left">Sem pedidos no período</span></div></div>`;
     $('#cdBody').innerHTML=`<div class="cd-top"><div style="min-width:0"><h2 id="cdT">${esc(x.n)}</h2>
   <div class="sub sep"><span>Consultor <b>${esc(CONSULTORES[x.cons]||'—')}</b></span><span>${x.cod!=='novo'?'cód. <b>'+esc(x.cod)+'</b>':'prospect, sem código'}</span></div>
   <div class="cd-meta"><span class="cd-st s-${x.st}">${stHtml(x)}</span>${x.st!=='Prospect'?`<button type="button" class="cd-pill cd-cls" id="cdCls" aria-haspopup="dialog" aria-expanded="false" title="Classificação comercial, pelo faturamento dos últimos 12 meses"><b>Classe ${cls}</b><i class="ph ph-info" aria-hidden="true"></i></button>`:''}<span class="cd-pill">${esc(stLong(x))}</span><span class="cd-pill">${esc(x.city)} <span class="uf">${x.uf}</span></span><span class="cd-pill">Crédito desta loja: ${esc(d.cred)}</span>${d.adv?'<span class="cd-pill warn">Só pagamento antecipado</span>':''}</div>
@@ -1242,6 +1316,8 @@ function perPop(btn){
     else if(t.dataset.mode){CD.mode=t.dataset.mode;sel=`[data-mode="${t.dataset.mode}"]`}
     else if(t.dataset.tab){CD.tab=t.dataset.tab;sel=`[data-tab="${t.dataset.tab}"]`}
     else if(t.dataset.ord){CD.ord=t.dataset.ord;sel=`[data-ord="${t.dataset.ord}"]`}
+    else if(t.dataset.dr){const k=t.dataset.dr;CD.dopen.has(k)?CD.dopen.delete(k):CD.dopen.add(k);sel=`[data-dr="${k}"]`}
+    else if(t.dataset.or){const k=+t.dataset.or;CD.oopen.has(k)?CD.oopen.delete(k):CD.oopen.add(k);sel=`[data-or="${k}"]`}
     else return;
     cdRender();refocus(sel);
   });
