@@ -84,6 +84,9 @@ button{cursor:pointer;touch-action:manipulation}
 .ico-btn{width:var(--ctl-sm);height:var(--ctl-sm);border:0;background:none;border-radius:var(--r-sm);display:grid;place-items:center;color:var(--mute)}
 .ico-btn:hover{background:var(--bg)}
 .ico-btn:active{background:var(--line)}
+#menuBtn[aria-expanded=true]{background:var(--muted-bg);color:var(--ink)}
+#menuBtn[aria-expanded=true]:hover{background:var(--line-soft)}
+#menuBtn[aria-expanded=true]:active{background:var(--line)}
 .rota-top{width:auto;padding:0 8px;gap:6px;display:flex;align-items:center;font-size:12px}
 .ico-btn i,.s-ico{font-size:17px}
 .search{flex:0 1 400px;position:relative}
