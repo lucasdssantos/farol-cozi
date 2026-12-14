@@ -384,6 +384,7 @@ td .tag,.rc .tag{cursor:default;user-select:text}
 .menu button:active{background:var(--line)}
 .empty{padding:36px;text-align:center;color:var(--mute)}
 .pag{position:sticky;bottom:calc(var(--s-5) * -1);z-index:3;background:var(--card);border-top:1px solid var(--line);display:flex;align-items:center;justify-content:flex-end;gap:var(--s-3);padding:var(--s-2) var(--s-3);font-size:12px;color:var(--mute)}
+.pag .cnt{margin-right:auto;color:var(--mute)}.pag .cnt strong{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
 .pag button{border:0;background:none;font-weight:600;color:var(--ink);padding:6px 10px;border-radius:var(--r-sm);display:inline-flex;align-items:center;gap:4px}
 .pag button:not(:disabled):hover{background:var(--muted-bg)}
 .pag button:disabled{color:var(--mute);opacity:.55;cursor:default}
@@ -707,7 +708,8 @@ function draw(){
   const none='<tr><td colspan="8"><div class="empty">Nenhum cliente com esses filtros. Limpe a busca ou escolha outra cidade.</div></td></tr>';
   $('#tb').innerHTML=slice.length?slice.map(x=>{const c=rowCells(x);return `<tr data-id="${x.id}"><td>${c.emp}</td><td>${c.st}</td><td>${c.opp}</td><td>${c.why}</td><td class="num">${x.last}${x.lastNote?`<div class="note">${esc(x.lastNote)}</div>`:''}</td><td class="num" title="${x.v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'})}">${fmtV(x.v)}</td><td class="r">${c.btn}</td><td>${c.kb}</td></tr>`}).join(''):none;
   $('#grid').innerHTML=slice.map(x=>{const c=rowCells(x);return `<div class="rc"><div class="h">${c.emp}${c.kb}</div><div class="st">${c.st}${c.opp}</div>${c.why}<div class="f"><span>Última compra ${x.last}</span><span>${fmtV(x.v)}</span>${c.btn}</div></div>`}).join('')||'<div class="empty">Nenhum cliente com esses filtros.</div>';
-  $('#pag').innerHTML=`<button type="button" id="pp" ${S.page<=1?'disabled':''}><i class="ph ph-caret-left" aria-hidden="true"></i>Anterior</button><span>Página ${S.page} de ${pages}</span><button type="button" id="pn" ${S.page>=pages?'disabled':''}>Próximo<i class="ph ph-caret-right" aria-hidden="true"></i></button>`;
+  const ini=r.length?(S.page-1)*S.per+1:0,fim=Math.min(r.length,S.page*S.per);
+  $('#pag').innerHTML=`<span class="cnt">${r.length?`<strong>${ini} a ${fim}</strong> de <strong>${r.length}</strong> ${r.length===1?'cliente':'clientes'}`:'Nenhum cliente'}</span><button type="button" id="pp" ${S.page<=1?'disabled':''}><i class="ph ph-caret-left" aria-hidden="true"></i>Anterior</button><span>Página ${S.page} de ${pages}</span><button type="button" id="pn" ${S.page>=pages?'disabled':''}>Próximo<i class="ph ph-caret-right" aria-hidden="true"></i></button>`;
   const mp=S.view==='map';
   $('#tbl').hidden=mp;$('#onde').hidden=mp;$('#mapv').hidden=!mp;$('#exp').hidden=mp;
   $('#tbl').classList.toggle('cards',S.view==='card');
