@@ -303,6 +303,17 @@ tbody tr:hover{background:var(--row-hover)}
 .t-Acompanhar{background:var(--t-acompanhar-bg);color:var(--t-acompanhar-fg)}
 .t-Priorizar{background:var(--t-priorizar-bg);color:var(--t-priorizar-fg)}
 .t-Retomada{background:var(--t-retomada-bg);color:var(--t-retomada-fg)}
+/* colunas informativas: sem pílula, sem cara de botão */
+.stc .sp{background:none;height:auto;padding:0;gap:7px;color:var(--ink-2);font-weight:500;font-size:13px}
+.stc .sp .dot{width:8px;height:8px}
+.stc .sp-Ativo .dot{background:#4f9a6a}
+.stc .sp-Frio .dot,.stc .sp-Morno .dot,.stc .sp-Quente .dot,.stc .sp-Prospect .dot{background:#a79c93}
+.stc .sp-Morno .dot{background:#c9a15a}.stc .sp-Quente .dot{background:#c98150}
+.stc .sp em{color:var(--mute);opacity:1;margin-left:2px}
+.stc small{padding-left:15px}
+td .tag{background:none;color:var(--ink-2);padding:0;font-weight:500;font-size:13px;gap:6px}
+td .tag i{color:var(--mute);font-size:15px}
+.rc .tag{background:none;padding:0}
 .why{font-size:12px;line-height:1.4;display:grid;gap:4px}
 .why .a{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
 .why .tg{display:inline-flex;align-items:center;height:20px;padding:0 8px;border-radius:99px;background:var(--t-retomada-bg);color:var(--t-retomada-fg);font-weight:600;white-space:nowrap}
