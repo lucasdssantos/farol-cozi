@@ -241,8 +241,22 @@ dialog.cd::backdrop{background:rgba(42,24,16,.5)}
 .cd-scroll{flex:1;min-height:0;overflow-y:auto;padding:var(--s-4) var(--s-5) var(--s-5);display:grid;gap:var(--s-5)}
 .cd-per{display:flex;align-items:center;gap:var(--s-3);flex-wrap:wrap;font-size:12px;color:var(--mute)}
 .cd-per button.btn{height:32px;font-size:12px;gap:8px}
-.cpop.per{padding:4px}
-.cpop.per ul{padding:0;max-height:none}
+.cpop.per{max-width:none;padding:0;display:grid;grid-template-columns:168px 1fr;overflow:hidden}
+.cpop.per .pr{padding:6px;border-right:1px solid var(--line-soft)}
+.cpop.per .pc{padding:12px 14px;display:grid;gap:10px;align-content:start}
+.cpop.per .pt{font-size:12px;font-weight:600;color:var(--mute)}
+.pm-y{display:grid;gap:6px}.pm-y b{font-size:12px;font-weight:600;color:var(--ink)}
+.pm-g{display:grid;grid-template-columns:repeat(6,1fr);gap:3px 0}
+.pm{height:28px;border:0;background:none;border-radius:0;font:inherit;font-size:12px;color:var(--ink-2);cursor:pointer;text-transform:capitalize}
+.pm:hover{background:var(--muted-bg)}
+.pm.in{background:var(--red-soft);color:var(--wine)}
+.pm.end{background:var(--red);color:var(--on-accent);border-radius:6px;font-weight:600}
+.pm.in:not(.end):hover{background:var(--red-soft)}
+.pm:focus-visible{outline:2px solid var(--red);outline-offset:-2px}
+.pf{display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid var(--line-soft);padding-top:10px;font-size:12px;color:var(--ink-2)}
+.pf .pri{background:var(--red);color:var(--on-accent);border-color:var(--red);height:30px;padding:0 14px}
+.pf .pri:disabled{opacity:.45;cursor:default}
+@media(max-width:520px){.cpop.per{grid-template-columns:1fr}.cpop.per .pr{border-right:0;border-bottom:1px solid var(--line-soft)}}
 .cd-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s-3)}
 .cd-kpi{border:1px solid var(--line);border-radius:var(--r-sm);padding:var(--s-3) var(--s-4);background:var(--card)}
 .cd-kpi .k{font-size:12px;color:var(--mute)}
@@ -1209,19 +1223,20 @@ function cdData(x){
 }
 function cdOpen(id){
   const x=ALL.find(a=>a.id===+id);if(!x)return;
-  CD.x=x;CD.d=cdData(x);CD.dopen=new Set();CD.oopen=new Set();CD.n=12;CD.tab='Material';CD.mode='valor';CD.view='atual';CD.ord='pedido';
+  CD.x=x;CD.d=cdData(x);CD.dopen=new Set();CD.oopen=new Set();CD.n=12;CD.e=23;CD.tab='Material';CD.mode='valor';CD.view='atual';CD.ord='pedido';
   cdRender();$('#cdlg').showModal();
 }
 function cdRender(keep){
-  const x=CD.x,d=CD.d,n=CD.n,st=$('#cdBody .cd-scroll');const sc=st?st.scrollTop:0;
-  const idx=[...Array(n)].map((_,i)=>24-n+i);
+  const x=CD.x,d=CD.d,n=CD.n,e=CD.e,st=$('#cdBody .cd-scroll');const sc=st?st.scrollTop:0;
+  const idx=[...Array(n)].map((_,i)=>e+1-n+i);
+  const plb=perLbl(),pln=(e===23?"nos ":"de ")+plb;
   const tot=idx.reduce((a,i)=>a+d.m[i],0);
-  const ords=d.orders.filter(o=>(o.d.getFullYear()-2025)*12+o.d.getMonth()>=24-n);
+  const ords=d.orders.filter(o=>(mi=>mi>=e+1-n&&mi<=e)((o.d.getFullYear()-2025)*12+o.d.getMonth()));
   const prevTot=idx.reduce((a,i)=>a+(d.m[i-n]||0),0);
   const lastTxt=x.last&&x.last!=='—'?x.last:'—';
   const rev12=d.m.slice(12).reduce((a,b)=>a+b,0),cls=rev12>180000?'S':rev12>=120000?'A':rev12>=60000?'B':'C';
   const gl='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(x.n+' '+x.city+' '+x.uf);
-  const per=`<div class="cd-per"><label for="cdP">Período</label><button type="button" class="btn" id="cdP" aria-haspopup="listbox" aria-expanded="false"><i class="ph ph-calendar-blank" aria-hidden="true"></i>${n===12?'Últimos 12 meses':n===6?'Últimos 6 meses':'Últimos 3 meses'}<i class="ph ph-caret-down" aria-hidden="true"></i></button><span>vale para KPIs, dimensões, evolução e pedidos</span></div>`;
+  const per=`<div class="cd-per"><label for="cdP">Período</label><button type="button" class="btn" id="cdP" aria-haspopup="listbox" aria-expanded="false"><i class="ph ph-calendar-blank" aria-hidden="true"></i>${esc(plb[0].toUpperCase()+plb.slice(1))}<i class="ph ph-caret-down" aria-hidden="true"></i></button><span>vale para KPIs, dimensões, evolução e pedidos</span></div>`;
   // dimensao
   const dn=DIMS[CD.tab],rr=rngf(x.id*17+CD.tab.length*101);const w=dn.map(()=>.15+rr());const sw=w.reduce((a,b)=>a+b,0);
   const price=dn.map(()=>18+Math.floor(rr()*260));const dl=dn.map(()=>Math.round((rr()-.35)*80));
@@ -1239,7 +1254,7 @@ function cdRender(keep){
     let y=H-B-h-6;
     for(let t=0;t<4&&placed.some(q=>Math.abs(q.y-y)<13&&q.x0<cx+wd/2&&q.x1>cx-wd/2);t++)y-=14;
     placed.push({y,x0:cx-wd/2,x1:cx+wd/2});mkY[o.k]=y;mkX[o.k]=cx;mkT[o.k]=[o.dv>0,txt]});
-  const chart=`<svg class="cd-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${tot?`Faturamento mensal de ${esc(x.n)}: total ${brl(tot)} nos últimos ${n} meses`:`Sem faturamento nos últimos ${n} meses`}">`+Array.from({length:ng+1},(_,g)=>g).map(g=>{const y=T+(H-T-B)*(1-g/ng);const tv=stp*g;return `<line class="${g===0?'axis':'gl'}" x1="${L}" x2="${W-RR}" y1="${y}" y2="${y}"/><text x="${L-6}" y="${y+4}" text-anchor="end">${(tv/1000).toLocaleString('pt-BR')}k</text>`}).join('')+idx.map((i,k)=>{const v=d.m[i],pv=d.m[i-1]||0,h=top?(H-T-B)*v/top:0,bx=L+k*cw+cw*.16,bw=cw*.68,cx=bx+bw/2;const lab=MES[i%12];
+  const chart=`<svg class="cd-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${tot?`Faturamento mensal de ${esc(x.n)}: total ${brl(tot)} ${pln}`:`Sem faturamento ${pln}`}">`+Array.from({length:ng+1},(_,g)=>g).map(g=>{const y=T+(H-T-B)*(1-g/ng);const tv=stp*g;return `<line class="${g===0?'axis':'gl'}" x1="${L}" x2="${W-RR}" y1="${y}" y2="${y}"/><text x="${L-6}" y="${y+4}" text-anchor="end">${(tv/1000).toLocaleString('pt-BR')}k</text>`}).join('')+idx.map((i,k)=>{const v=d.m[i],pv=d.m[i-1]||0,h=top?(H-T-B)*v/top:0,bx=L+k*cw+cw*.16,bw=cw*.68,cx=bx+bw/2;const lab=MES[i%12];
     const mk=mkT[k]?`<text class="mk ${mkT[k][0]?'up':'dn'}" x="${mkX[k]}" y="${mkY[k]}" text-anchor="middle"><tspan class="g">${mkT[k][1].slice(0,1)}</tspan>${mkT[k][1].slice(1)}</text>`:'';
     const bd=L+k*cw,dvm=v-pv;return `<rect class="hb" data-k="${k}" x="${bd}" y="${T}" width="${cw}" height="${H-T-B}"/>${v?`<path class="bar" d="${barPath(bx,H-B-h,bw,h,6)}"/>`:''}${mk}<rect class="hz" data-k="${k}" data-l="${MES[i%12]}/${2025+Math.floor(i/12)}" data-v="${v}" data-d="${i>0?dvm:''}" data-pv="${pv}" data-cx="${cx}" data-top="${H-B-h}" x="${bd}" y="${T}" width="${cw}" height="${H-T}"/><text x="${cx}" y="${H-6}" text-anchor="middle">${lab}</text>`}).join('')+(tot?`<line class="avg" x1="${L}" x2="${W-RR}" y1="${ay}" y2="${ay}"/><text class="avgt" x="${W-RR}" y="${ay+13}" text-anchor="end">Média ${brl(avg)}</text>`:'')+`</svg>`;
   // yoy
@@ -1250,7 +1265,7 @@ function cdRender(keep){
   const fv=(a,b)=>{const q=pc(a,b);return q===null?(a>0?'<span class="nu">novo</span>':'<span class="nu">—</span>'):`<span class="${q>=0?'up':'dn'}">${q>=0?'+':''}${q}%</span>`};
   const anyYoy=d.m.some(v=>v>0),emptyAll=!tot&&!anyYoy;
   const erow=(t,sm,msg)=>`<div class="cd-row"><h3>${t} <small>${sm}</small></h3><span class="cd-none">${msg}</span></div>`;
-  const rDim=erow('Por dimensão',`últimos ${n} meses`,'Sem faturamento no período'),rEvo=erow('Evolução mensal',`últimos ${n} meses`,'Sem faturamento no período'),rYoy=erow('Comparativo temporal — Ano × Ano',`${REF.getFullYear()-1} × ${REF.getFullYear()}`,'Sem faturamento nos dois anos'),rOrd=erow('Pedidos',`últimos ${n} meses`,'Sem pedidos no período');
+  const rDim=erow('Por dimensão',`${plb}`,'Sem faturamento no período'),rEvo=erow('Evolução mensal',`${plb}`,'Sem faturamento no período'),rYoy=erow('Comparativo temporal — Ano × Ano',`${REF.getFullYear()-1} × ${REF.getFullYear()}`,'Sem faturamento nos dois anos'),rOrd=erow('Pedidos',`${plb}`,'Sem pedidos no período');
   const diff=a26-a25;
   const cum=arr=>{let t=0;return [...Array(cm)].map((_,i)=>t+=arr[i])};
   const c25=cum(d.m.slice(0,12)),c26=cum(d.m.slice(12));
@@ -1274,13 +1289,13 @@ function cdRender(keep){
   <div class="cd-act"><a class="btn" href="${gl}" target="_blank" rel="noopener"><i class="ph ph-map-pin" aria-hidden="true"></i>Ver no Google</a><button type="button" class="btn" id="cdPdf"><i class="ph ph-file-pdf" aria-hidden="true"></i>Gerar PDF</button><button type="button" class="btn" id="cdCopy"><i class="ph ph-copy" aria-hidden="true"></i>Copiar resumo</button><button type="button" class="btn" id="cdRota" aria-pressed="${S.route.has(x.id)}"><i class="ph ph-${S.route.has(x.id)?'check-circle':'path'}" aria-hidden="true"></i>${S.route.has(x.id)?'Remover da rota':'Adicionar à rota'}</button></div></div>
   <button type="button" class="x" id="cdX" aria-label="Fechar">×</button></div>
   <div class="cd-scroll">${per}
-  <div class="cd-kpis"><div class="cd-kpi"><div class="k">Total faturado nos últimos ${n} meses</div><div class="v">${brl(tot)}</div><div class="n">${prevTot?`vs ${brl(prevTot)} no período anterior`:'sem base de comparação'}</div></div><div class="cd-kpi"><div class="k">Pedidos faturados nos últimos ${n} meses</div><div class="v">${ords.length}</div><div class="n">${ords.length?'ticket médio '+brl(tot/ords.length):'sem pedidos no período'}</div></div><div class="cd-kpi"><div class="k">Último faturamento</div><div class="v">${esc(lastTxt)}</div><div class="n">${lastTxt==='—'?'sem histórico':brl2(d.lastV)}</div></div></div>
-${tot?`  <section class="cd-sec"><div class="cd-head"><h3>Por dimensão <small>últimos ${n} meses</small></h3><div class="cd-tabs" role="group" aria-label="Modo"><button type="button" data-view="atual" class="${CD.view==='atual'?'on':''}" aria-pressed="${CD.view==='atual'}">Visão atual</button><button type="button" data-view="variacao" class="${CD.view==='variacao'?'on':''}" aria-pressed="${CD.view==='variacao'}">Variação</button><span style="width:8px"></span><button type="button" data-mode="valor" class="${CD.mode==='valor'?'on':''}" aria-pressed="${CD.mode==='valor'}">Valor (R$)</button><button type="button" data-mode="quantidade" class="${CD.mode==='quantidade'?'on':''}" aria-pressed="${CD.mode==='quantidade'}">Quantidade</button></div></div>
+  <div class="cd-kpis"><div class="cd-kpi"><div class="k">Total faturado ${pln}</div><div class="v">${brl(tot)}</div><div class="n">${prevTot?`vs ${brl(prevTot)} no período anterior`:'sem base de comparação'}</div></div><div class="cd-kpi"><div class="k">Pedidos faturados ${pln}</div><div class="v">${ords.length}</div><div class="n">${ords.length?'ticket médio '+brl(tot/ords.length):'sem pedidos no período'}</div></div><div class="cd-kpi"><div class="k">Último faturamento</div><div class="v">${esc(lastTxt)}</div><div class="n">${lastTxt==='—'?'sem histórico':brl2(d.lastV)}</div></div></div>
+${tot?`  <section class="cd-sec"><div class="cd-head"><h3>Por dimensão <small>${plb}</small></h3><div class="cd-tabs" role="group" aria-label="Modo"><button type="button" data-view="atual" class="${CD.view==='atual'?'on':''}" aria-pressed="${CD.view==='atual'}">Visão atual</button><button type="button" data-view="variacao" class="${CD.view==='variacao'?'on':''}" aria-pressed="${CD.view==='variacao'}">Variação</button><span style="width:8px"></span><button type="button" data-mode="valor" class="${CD.mode==='valor'?'on':''}" aria-pressed="${CD.mode==='valor'}">Valor (R$)</button><button type="button" data-mode="quantidade" class="${CD.mode==='quantidade'?'on':''}" aria-pressed="${CD.mode==='quantidade'}">Quantidade</button></div></div>
   <div class="cd-tabs" role="group" aria-label="Dimensão" style="margin-bottom:var(--s-3)">${Object.keys(DIMS).map(k=>`<button type="button" data-tab="${k}" class="${CD.tab===k?'on':''}" aria-pressed="${CD.tab===k}">${k}</button>`).join('')}</div>${dimHtml}</section>
-  <section class="cd-sec"><h3>Evolução mensal <small>últimos ${n} meses</small></h3>${tot?'<div class="cd-cw">'+chart+'<div class="cd-ct" id="cdCt" role="tooltip"></div></div>':'<div class="cd-empty">Sem faturamento no período</div>'}</section>
+  <section class="cd-sec"><h3>Evolução mensal <small>${plb}</small></h3>${tot?'<div class="cd-cw">'+chart+'<div class="cd-ct" id="cdCt" role="tooltip"></div></div>':'<div class="cd-empty">Sem faturamento no período</div>'}</section>
 `:`<div class="cd-rows">${rDim}${rEvo}${emptyAll?rYoy+rOrd:''}</div>`}
   ${emptyAll?'':!anyYoy?`<div class="cd-rows">${rYoy}</div>`:`<section class="cd-sec"><h3>Comparativo temporal — Ano × Ano <small>sempre ${REF.getFullYear()-1} × ${REF.getFullYear()}, não acompanha o período selecionado</small></h3>${yoy}</section>`}
-  ${emptyAll?'':ords.length?`<section class="cd-sec"><div class="cd-head"><h3>Pedidos <small>últimos ${n} meses, ${ords.length} no total</small></h3><div class="cd-tabs" role="group" aria-label="Agrupar por"><button type="button" data-ord="pedido" class="${CD.ord==='pedido'?'on':''}" aria-pressed="${CD.ord==='pedido'}">Por pedido</button><button type="button" data-ord="nota" class="${CD.ord==='nota'?'on':''}" aria-pressed="${CD.ord==='nota'}">Por nota</button></div></div>${ordHtml}</section>`:`<div class="cd-rows">${rOrd}</div>`}
+  ${emptyAll?'':ords.length?`<section class="cd-sec"><div class="cd-head"><h3>Pedidos <small>${plb}, ${ords.length} no total</small></h3><div class="cd-tabs" role="group" aria-label="Agrupar por"><button type="button" data-ord="pedido" class="${CD.ord==='pedido'?'on':''}" aria-pressed="${CD.ord==='pedido'}">Por pedido</button><button type="button" data-ord="nota" class="${CD.ord==='nota'?'on':''}" aria-pressed="${CD.ord==='nota'}">Por nota</button></div></div>${ordHtml}</section>`:`<div class="cd-rows">${rOrd}</div>`}
   <p style="font-size:12px;color:var(--mute);margin:0">Valores ilustrativos gerados para esta réplica a partir do cadastro do cliente; não são dados reais de faturamento.</p></div>`;
   const ns=$('#cdBody .cd-scroll');if(ns)ns.scrollTop=keep===false?0:sc;
 }
@@ -1303,29 +1318,38 @@ document.addEventListener('pointerdown',e=>{const p=document.querySelector('.cpo
 $('#cdlg').addEventListener('cancel',e=>{if(document.querySelector('.cpop.per')){e.preventDefault();document.querySelector('.cpop.per').remove();const b=document.getElementById('cdP');if(b){b.setAttribute('aria-expanded','false');b.focus()}return}if(document.querySelector('.cpol')){e.preventDefault();closeCls();const b=document.getElementById('cdCls');if(b)b.focus()}});
 $('#cdlg').addEventListener('close',closeCls);
 
+const mlb=i=>MES[i%12]+'/'+(2025+Math.floor(i/12));
+function perLbl(n=CD.n,e=CD.e){return e===23?(n===12?'últimos 12 meses':'últimos '+n+' meses'):(n===12&&e===11?'ano de 2025':n===1?mlb(e):mlb(e+1-n)+' a '+mlb(e))}
 function perPop(btn){
   const had=document.querySelector('.cpop.per');
   const shut=ref=>{const d=document.querySelector('.cpop.per');if(d)d.remove();btn.setAttribute('aria-expanded','false');if(ref)btn.focus()};
   if(had){shut(true);return}
   closeCons();closeCls();
-  const opts=[[12,'Últimos 12 meses'],[6,'Últimos 6 meses'],[3,'Últimos 3 meses']];
+  const pre=[['Últimos 3 meses',3,23],['Últimos 6 meses',6,23],['Últimos 12 meses',12,23],['Últimos 24 meses',24,23],['Ano de 2025',12,11]];
+  let a=null,hv=null,sel=[CD.e+1-CD.n,CD.e];
   const d=document.createElement('div');d.className='cpop per';
-  d.innerHTML=`<ul role="listbox" aria-label="Período">${opts.map(([v,l],i)=>`<li role="option" tabindex="-1" data-v="${v}" aria-selected="${v===CD.n}"><span class="ck"><i class="ph ph-check" aria-hidden="true"></i></span><span>${l}</span></li>`).join('')}</ul>`;
+  const isP=(p)=>p[1]===CD.n&&p[2]===CD.e;
+  const first=pre.findIndex(isP);
+  const yr=y=>`<div class="pm-y"><b>${2025+y}</b><div class="pm-g">${[...Array(12)].map((_,m)=>`<button type="button" class="pm" data-i="${y*12+m}">${MES[m]}</button>`).join('')}</div></div>`;
+  d.innerHTML=`<div class="pr"><ul role="listbox" aria-label="Atalhos de período">${pre.map((p,i)=>`<li role="option" tabindex="-1" data-i="${i}" aria-selected="${i===first}"><span class="ck"><i class="ph ph-check" aria-hidden="true"></i></span><span>${p[0]}</span></li>`).join('')}</ul></div><div class="pc"><div class="pt">Personalizado</div>${yr(0)}${yr(1)}<div class="pf"><span id="pfT"></span><button type="button" class="btn pri" id="pfA">Aplicar</button></div></div>`;
   $('#cdlg').appendChild(d);btn.setAttribute('aria-expanded','true');
-  const r=btn.getBoundingClientRect();d.style.width=Math.max(190,r.width)+'px';d.style.left=r.left+'px';d.style.top=(r.bottom+6)+'px';
-  const items=[...d.querySelectorAll('li')];let act=Math.max(0,opts.findIndex(o=>o[0]===CD.n));
-  const paint=()=>{items.forEach((li,i)=>li.classList.toggle('act',i===act));items[act].focus({preventScroll:true})};
-  const pick=i=>{CD.n=opts[i][0];shut();cdRender();const b=$('#cdP');if(b)b.focus({preventScroll:true})};
-  d.addEventListener('click',e=>{const li=e.target.closest('li');if(li)pick(items.indexOf(li))});
-  d.addEventListener('mousemove',e=>{const li=e.target.closest('li');if(li){act=items.indexOf(li);items.forEach((x,i)=>x.classList.toggle('act',i===act))}});
+  const r=btn.getBoundingClientRect(),W=Math.min(460,innerWidth-16);d.style.width=W+'px';d.style.left=Math.max(8,Math.min(r.left,innerWidth-W-8))+'px';d.style.top=(r.bottom+6)+'px';
+  const ms=[...d.querySelectorAll('.pm')],items=[...d.querySelectorAll('li')],ft=d.querySelector('#pfT'),ap=d.querySelector('#pfA');
+  const range=()=>{if(a===null)return sel;const b=hv===null?a:hv;return [Math.min(a,b),Math.max(a,b)]};
+  const paint=()=>{const [s0,e0]=range();ms.forEach(m=>{const i=+m.dataset.i;m.classList.toggle('in',i>=s0&&i<=e0);m.classList.toggle('end',i===s0||i===e0)});
+    ft.textContent=a!==null&&hv===null?'Escolha o mês final':(e0===s0?mlb(s0):mlb(s0)+' a '+mlb(e0))+' ('+(e0-s0+1)+(e0===s0?' mês)':' meses)');ap.disabled=a!==null&&hv===null};
+  const apply=(n,e)=>{CD.n=n;CD.e=e;shut();cdRender();const b=$('#cdP');if(b)b.focus({preventScroll:true})};
+  d.addEventListener('click',e=>{
+    const li=e.target.closest('li');if(li){const p=pre[+li.dataset.i];apply(p[1],p[2]);return}
+    const m=e.target.closest('.pm');if(m){const i=+m.dataset.i;if(a===null){a=i;hv=null}else{sel=[Math.min(a,i),Math.max(a,i)];a=null;hv=null}paint();return}
+    if(e.target.closest('#pfA')){const [s0,e0]=range();apply(e0-s0+1,e0)}});
+  d.addEventListener('mouseover',e=>{const m=e.target.closest('.pm');if(m&&a!==null){hv=+m.dataset.i;paint()}});
   d.addEventListener('keydown',e=>{
-    if(e.key==='ArrowDown'){e.preventDefault();act=Math.min(items.length-1,act+1);paint()}
-    else if(e.key==='ArrowUp'){e.preventDefault();act=Math.max(0,act-1);paint()}
-    else if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(act)}
-    else if(e.key==='Escape'){e.preventDefault();e.stopPropagation();shut(true)}
-    else if(e.key==='Tab')shut();
-  });
-  paint();
+    if(e.key==='Escape'){e.preventDefault();e.stopPropagation();shut(true)}
+    else if(e.key==='Tab'&&!d.contains(document.activeElement))shut();
+    else if(e.target.closest&&e.target.closest('li')&&(e.key==='ArrowDown'||e.key==='ArrowUp')){e.preventDefault();const k=items.indexOf(e.target.closest('li'))+(e.key==='ArrowDown'?1:-1);items[Math.max(0,Math.min(items.length-1,k))].focus()}
+    else if(e.target.closest&&e.target.closest('li')&&(e.key==='Enter'||e.key===' ')){e.preventDefault();e.target.closest('li').click()}});
+  paint();(items[Math.max(0,first)]||ms[0]).focus({preventScroll:true});
 }
 (function(){
   const dlg=$('#cdlg');
@@ -1334,7 +1358,7 @@ function perPop(btn){
     if(e.target===dlg){dlg.close();return}
     const t=e.target.closest('button');if(!t)return;
     if(t.id==='cdX'){dlg.close();return}
-    if(t.id==='cdCopy'){const x=CD.x,tot=CD.d.m.slice(24-CD.n).reduce((a,b)=>a+b,0);const txt=`${x.n}\n${x.city}/${x.uf}${x.cod!=='novo'?', cód. '+x.cod:''}\nSituação: ${stLabel(x)} (${stLong(x)})\nFaturado nos últimos ${CD.n} meses: ${brl(tot)}\nÚltimo faturamento: ${x.last}`;try{navigator.clipboard.writeText(txt).then(()=>toast('Resumo copiado'),()=>toast('Não foi possível copiar'))}catch(_){toast('Não foi possível copiar')}return}
+    if(t.id==='cdCopy'){const x=CD.x,tot=CD.d.m.slice(CD.e+1-CD.n,CD.e+1).reduce((a,b)=>a+b,0);const txt=`${x.n}\n${x.city}/${x.uf}${x.cod!=='novo'?', cód. '+x.cod:''}\nSituação: ${stLabel(x)} (${stLong(x)})\nFaturado ${(CD.e===23?'nos ':'de ')+perLbl()}: ${brl(tot)}\nÚltimo faturamento: ${x.last}`;try{navigator.clipboard.writeText(txt).then(()=>toast('Resumo copiado'),()=>toast('Não foi possível copiar'))}catch(_){toast('Não foi possível copiar')}return}
     if(t.id==='cdPdf'){closeCls();dlg.close();dlg.show();document.body.classList.add('pcd');const done=()=>{document.body.classList.remove('pcd');removeEventListener('afterprint',done);if(dlg.open)dlg.close();dlg.showModal()};addEventListener('afterprint',done);try{print()}catch(_){done();toast('Não foi possível abrir a impressão')}return}
     if(t.id==='cdCls'){clsPop(t);return}
     if(t.id==='cdRota'){const id=CD.x.id;S.route.has(id)?S.route.delete(id):S.route.add(id);render();cdRender();refocus('#cdRota');return}
