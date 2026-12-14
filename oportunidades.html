@@ -275,10 +275,11 @@ dialog.cd::backdrop{background:rgba(42,24,16,.5)}
 .cd-it .r{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.cd-it th.r{padding-right:0}.cd-it td.r:last-child{padding-right:0;color:var(--ink);font-weight:600}
 .cd-it .cod{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;color:var(--mute);font-size:11px}
 .cd-bars{display:grid;gap:10px}
-.cd-chart .mk{font-size:11px;font-weight:700}
+.cd-chart .mk{font-size:10px;font-weight:700}
+.cd-chart .mk .g{font-size:7px;baseline-shift:1px}
 .cd-chart .mk.up{fill:#16a34a}.cd-chart .mk.dn{fill:#ef4444}
-.cd-chart .avg{stroke:var(--mute);stroke-width:1;stroke-dasharray:4 4;opacity:.7}
-.cd-chart .avgt{font-size:10.5px;paint-order:stroke;stroke:var(--card);stroke-width:3px;stroke-linejoin:round}
+.cd-chart .avg{stroke:var(--ink-2);stroke-width:1.2;stroke-dasharray:5 4;opacity:.85}
+.cd-chart .avgt{fill:var(--ink-2);font-size:10.5px;paint-order:stroke;stroke:var(--card);stroke-width:3px;stroke-linejoin:round}
 .cd-sub{font-size:12px;color:var(--mute);margin-bottom:var(--s-2)}
 .cd-cc{display:grid;grid-template-columns:1fr 1fr;gap:var(--s-2)}
 .cd-kpi.mut .v{color:var(--mute)}
@@ -324,7 +325,8 @@ html.no-icons .cd-dh>.ph,html.no-icons .cd-oh>.ph{display:block;visibility:hidde
 .cd-chart .bar{rx:6px}
 .cd-chart .bar{fill:var(--dv-1);transition:opacity .15s}
 .cd-chart .bar:hover{opacity:.75}
-.cd-chart .grid{stroke:var(--line-soft);stroke-width:1;stroke-dasharray:3 5}
+.cd-chart .grid{stroke:var(--line-strong);stroke-opacity:.75;stroke-width:1;stroke-dasharray:2 5;stroke-linecap:round}
+.cd-chart .axis{stroke:var(--line-strong);stroke-width:1.5}
 .cd-empty{padding:var(--s-5);text-align:center;color:var(--mute);border:1px dashed var(--line-strong);border-radius:var(--r-sm);font-size:12px}
 .cd-yoy{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:var(--s-4)}
 .cd-yoy .cmp{display:grid;gap:var(--s-2);align-content:start}
@@ -1220,14 +1222,14 @@ function cdRender(keep){
   const W=1000,H=250,L=44,B=26,T=12,RR=8,cw=(W-L-RR)/n;
   const avg=tot/n,ay=H-B-(H-T-B)*avg/top;
   // marcadores: as 4 maiores variações em relação ao mês anterior
-  const dvs=idx.map((i,k)=>({k,dv:d.m[i]-(d.m[i-1]||0),v:d.m[i],pv:d.m[i-1]||0})).filter(o=>o.dv!==0&&(o.v>0||o.pv>0)).sort((a,b)=>Math.abs(b.dv)-Math.abs(a.dv)).slice(0,4);
+  const dvs=idx.map((i,k)=>({k,dv:d.m[i]-(d.m[i-1]||0),v:d.m[i],pv:d.m[i-1]||0})).filter(o=>o.dv!==0&&o.v>0).sort((a,b)=>Math.abs(b.dv)-Math.abs(a.dv)).slice(0,4);
   const placed=tot?[{y:ay+12,x0:W-RR-104,x1:W-RR}]:[],mkY={},mkT={},mkX={};
-  dvs.sort((a,b)=>a.k-b.k).forEach(o=>{const txt=(o.dv>0?'▲ +':'▼ −')+fk(Math.abs(o.dv)),wd=txt.length*6.4+4,cx=Math.max(L+wd/2+4,Math.min(W-RR-wd/2,L+o.k*cw+cw*.5)),h=top?(H-T-B)*o.v/top:0;
+  dvs.sort((a,b)=>a.k-b.k).forEach(o=>{const txt=(o.dv>0?'▲ +':'▼ −')+fk(Math.abs(o.dv)),wd=txt.length*5.6+4,cx=Math.max(L+wd/2+4,Math.min(W-RR-wd/2,L+o.k*cw+cw*.5)),h=top?(H-T-B)*o.v/top:0;
     let y=H-B-h-6;
     for(let t=0;t<4&&placed.some(q=>Math.abs(q.y-y)<13&&q.x0<cx+wd/2&&q.x1>cx-wd/2);t++)y-=14;
     placed.push({y,x0:cx-wd/2,x1:cx+wd/2});mkY[o.k]=y;mkX[o.k]=cx;mkT[o.k]=[o.dv>0,txt]});
-  const chart=`<svg class="cd-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${tot?`Faturamento mensal de ${esc(x.n)}: total ${brl(tot)} nos últimos ${n} meses`:`Sem faturamento nos últimos ${n} meses`}">`+[0,1,2,3,4].map(g=>{const y=T+(H-T-B)*(1-g/4);const tv=stp*g;return `<line class="grid" x1="${L}" x2="${W-RR}" y1="${y}" y2="${y}"/><text x="${L-6}" y="${y+4}" text-anchor="end">${(tv/1000).toLocaleString('pt-BR')}k</text>`}).join('')+idx.map((i,k)=>{const v=d.m[i],pv=d.m[i-1]||0,h=top?(H-T-B)*v/top:0,bx=L+k*cw+cw*.16,bw=cw*.68,cx=bx+bw/2;const lab=MES[i%12];
-    const mk=mkT[k]?`<text class="mk ${mkT[k][0]?'up':'dn'}" x="${mkX[k]}" y="${mkY[k]}" text-anchor="middle">${mkT[k][1]}</text>`:'';
+  const chart=`<svg class="cd-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${tot?`Faturamento mensal de ${esc(x.n)}: total ${brl(tot)} nos últimos ${n} meses`:`Sem faturamento nos últimos ${n} meses`}">`+[0,1,2,3,4].map(g=>{const y=T+(H-T-B)*(1-g/4);const tv=stp*g;return `<line class="${g===0?'axis':'grid'}" x1="${L}" x2="${W-RR}" y1="${y}" y2="${y}"/><text x="${L-6}" y="${y+4}" text-anchor="end">${(tv/1000).toLocaleString('pt-BR')}k</text>`}).join('')+idx.map((i,k)=>{const v=d.m[i],pv=d.m[i-1]||0,h=top?(H-T-B)*v/top:0,bx=L+k*cw+cw*.16,bw=cw*.68,cx=bx+bw/2;const lab=MES[i%12];
+    const mk=mkT[k]?`<text class="mk ${mkT[k][0]?'up':'dn'}" x="${mkX[k]}" y="${mkY[k]}" text-anchor="middle"><tspan class="g">${mkT[k][1].slice(0,1)}</tspan>${mkT[k][1].slice(1)}</text>`:'';
     return `${v?`<rect class="bar" x="${bx}" y="${H-B-h}" width="${bw}" height="${h}" rx="6"><title>${MES[i%12]}/${2025+Math.floor(i/12)}: ${brl(v)}</title></rect>`:''}${mk}<text x="${cx}" y="${H-6}" text-anchor="middle">${lab}</text>`}).join('')+(tot?`<line class="avg" x1="${L}" x2="${W-RR}" y1="${ay}" y2="${ay}"/><text class="avgt" x="${W-RR}" y="${ay+13}" text-anchor="end">Média ${brl(avg)}</text>`:'')+`</svg>`;
   // yoy
   const cm=REF.getMonth(); // meses completos
