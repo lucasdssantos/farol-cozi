@@ -650,7 +650,7 @@ function citiesHtml(){
     <span class="cn" title="${esc(cityTxt(c))}"><b>${esc(nm)}</b>${uf?`<i>${esc(uf)}</i>`:''}</span>
     <div class="mx"><div><span class="lb2">Clientes</span><div class="v" title="${c.c.toLocaleString('pt-BR')} clientes pedindo ação de ${c.t.toLocaleString('pt-BR')} na cidade">${cmp(c.c)} <small>/ ${cmp(c.t)}</small></div></div>
     <div><span class="lb2">Em jogo</span><div class="v" title="${esc(c.v)} em orçamentos abertos nos últimos 180 dias">R$ ${cmp(val)}</div></div></div>
-    <div class="stt ${c.d<90?'ok':''}">Parado há ${c.d} dias</div>
+    <div class="stt ${c.d<90?'ok':''}" title="O cliente com ação em aberto nesta cidade que está há mais tempo sem comprar">Cliente mais parado há ${c.d} dias</div>
     <div class="p"><strong>+${c.p.toLocaleString('pt-BR')}</strong> prospects na região</div></button>`}).join('');
 }
 const stLabel=x=>x.st==='Ativo'?'Ativo':x.st==='Prospect'?'Prospect':'Inativo '+x.st.toLowerCase();
