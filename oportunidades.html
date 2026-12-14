@@ -242,7 +242,7 @@ dialog.cd::backdrop{background:rgba(42,24,16,.5)}
 .cd-per{display:flex;align-items:center;gap:var(--s-3);flex-wrap:wrap;font-size:12px;color:var(--mute)}
 .cd-per button.btn{height:32px;font-size:12px;gap:8px}
 .cpop.per{max-width:none;padding:0;overflow:hidden}
-.cpop.per .pm{display:grid;grid-template-columns:150px 1fr}
+.cpop.per .pm{display:grid;grid-template-columns:164px 1fr}
 .cpop.per .pa{padding:12px 10px;border-right:1px solid var(--line-soft);display:flex;flex-direction:column;gap:4px;align-content:start}
 .cpop.per .pl{display:block;font-size:11.5px;font-weight:500;color:var(--mute);margin:0 0 2px}
 .cpop.per .pa .pl+div{margin-bottom:8px}
@@ -250,15 +250,19 @@ dialog.cd::backdrop{background:rgba(42,24,16,.5)}
 .pq{display:block;width:100%;text-align:left;border:0;background:none;border-radius:6px;padding:8px 10px;font:inherit;font-size:13px;color:var(--ink);cursor:pointer}
 .pq:hover{background:var(--muted-bg)}.pq.on{background:var(--red-soft);color:var(--wine);font-weight:600}
 .pq:focus-visible,.dy:focus-visible,.seg button:focus-visible,.pnv .ib:focus-visible{outline:2px solid var(--red);outline-offset:-2px}
-.prl{display:grid;gap:6px}
-.prl input{width:100%;flex:none;padding:0 6px!important;box-sizing:border-box}
+.cpop.per .pl2{margin-top:10px}
+.prl{display:flex;gap:6px;align-items:center}
+.cpop.per .prl input{width:46px;flex:none;text-align:center;padding:0 4px!important;-moz-appearance:textfield}
+.prl input::-webkit-outer-spin-button,.prl input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
 .cpop.per input[type=number],.cpop.per input[type=date]{height:34px;min-width:0;border:1px solid var(--line);border-radius:var(--r-ctl);background:var(--bg);padding:0 8px;font:inherit;font-size:13px;color:var(--ink)}
 .cpop.per input:focus-visible{outline:2px solid var(--red);outline-offset:-1px}
 .cpop.per input[type=date]::-webkit-calendar-picker-indicator{display:none}
-.seg{min-width:0;display:flex;border:1px solid var(--line);border-radius:var(--r-ctl);overflow:hidden;height:34px;flex:1}
-.seg button{flex:1;border:0;background:var(--bg);font:inherit;font-size:12px;color:var(--ink-2);cursor:pointer;padding:0}
+.seg{min-width:0;flex:1;display:flex;border:1px solid var(--line);border-radius:var(--r-ctl);overflow:hidden;height:34px}
+.seg button{flex:1;min-width:0;border:0;border-radius:0;background:var(--bg);font:inherit;font-size:12px;color:var(--ink-2);cursor:pointer;padding:0;height:auto}
 .seg button+button{border-left:1px solid var(--line)}
+.seg button:hover:not([aria-pressed=true]){background:var(--muted-bg)}
 .seg button[aria-pressed=true]{background:var(--red-soft);color:var(--wine);font-weight:600}
+
 .cpop.per .pb{padding:12px 14px 10px;display:grid;gap:8px;align-content:start}
 .pdt{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .pdt label{display:grid;gap:3px;font-size:11.5px;color:var(--mute)}
@@ -1364,14 +1368,14 @@ function perPop(btn){
   const st={mode:CD.pm,rel:CD.rel||{n:12,u:'meses'},a:new Date(CD.from),b:new Date(CD.to),pick:false,hv:null,vm:new Date(CD.to.getFullYear(),CD.to.getMonth(),1)};
   const d=document.createElement('div');d.className='cpop per';d.setAttribute('role','dialog');d.setAttribute('aria-label','Escolher período');
   d.innerHTML=`<div class="pm"><div class="pa"><span class="pl">Períodos rápidos</span><div id="ppre" role="group" aria-label="Períodos rápidos">${PRE.map(([l,n,u])=>`<button type="button" class="pq" data-n="${n}" data-u="${u}">${l}</button>`).join('')}<button type="button" class="pq" data-t="1">Tudo</button></div>
-</div>
+<span class="pl pl2">Últimos</span><div class="prl"><input type="number" id="pnN" min="1" max="999" inputmode="numeric" aria-label="Quantidade"><div class="seg" role="group" aria-label="Unidade"><button type="button" data-u="dias">dias</button><button type="button" data-u="meses">meses</button></div></div></div>
    <div class="pb"><div class="pdt"><label>De<input type="date" id="pdF" min="${isoD(MINd)}" max="${isoD(TODAY)}"></label><label>Até<input type="date" id="pdT" min="${isoD(MINd)}" max="${isoD(TODAY)}"></label></div>
     <div class="pnv"><button type="button" class="ib" id="pPrev" aria-label="Mês anterior"><i class="ph ph-caret-left" aria-hidden="true"></i></button><strong id="pMon" aria-live="polite"></strong><button type="button" class="ib" id="pNext" aria-label="Próximo mês"><i class="ph ph-caret-right" aria-hidden="true"></i></button></div>
     <div class="pcal" id="pcal" role="grid"></div></div></div>
    <div class="pfo"><div><span class="pl">Período selecionado</span><strong id="pSum"></strong></div><button type="button" class="btn pri" id="pfA">Aplicar</button></div>`;
   $('#cdlg').appendChild(d);btn.setAttribute('aria-expanded','true');
   const r=btn.getBoundingClientRect(),W=Math.min(500,innerWidth-16);d.style.width=W+'px';d.style.left=Math.max(8,Math.min(r.left,innerWidth-W-8))+'px';d.style.top=(r.bottom+6)+'px';
-  const q=sel=>d.querySelector(sel),f=q('#pdF'),t=q('#pdT'),cal=q('#pcal'),ap=q('#pfA');
+  const q=sel=>d.querySelector(sel),nI=q('#pnN'),f=q('#pdF'),t=q('#pdT'),cal=q('#pcal'),ap=q('#pfA');
   const sameD=(x,y)=>x&&y&&isoD(x)===isoD(y);
   const valid=()=>st.mode==='tudo'||(st.a&&st.b&&st.a<=st.b&&st.a>=MINd&&st.b<=TODAY);
   const monthName=dt=>{const m=dt.toLocaleDateString('pt-BR',{month:'long'});return m[0].toUpperCase()+m.slice(1)+' de '+dt.getFullYear()};
@@ -1379,6 +1383,8 @@ function perPop(btn){
   function sync(){
     const act=st.mode==='tudo'?'tudo':st.mode==='rel'?st.rel.n+st.rel.u:'';
     d.querySelectorAll('.pq').forEach(b=>{const on=b.dataset.t?act==='tudo':(+b.dataset.n+b.dataset.u===act);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
+    nI.value=st.mode==='rel'?st.rel.n:'';nI.placeholder=String(st.rel.n);
+    d.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.u===st.rel.u&&st.mode==='rel'));
     f.value=st.a?isoD(st.a):'';t.value=st.b&&!st.pick?isoD(st.b):(st.pick?'':(st.b?isoD(st.b):''));
     const ra=st.pick&&st.hv?[st.a,st.hv].sort((x,y)=>x-y):[st.a,st.b];
     q('#pMon').textContent=monthName(st.vm);
@@ -1398,11 +1404,14 @@ function perPop(btn){
   const pickDay=dt=>{st.mode='custom';if(!st.pick){st.a=dt;st.b=null;st.pick=true;st.hv=null}else{const a=st.a;st.a=dt<a?dt:a;st.b=dt<a?a:dt;st.pick=false;st.hv=null}};
   d.addEventListener('click',e=>{e.stopPropagation();
     const pq=e.target.closest('.pq');if(pq){if(pq.dataset.t){st.mode='tudo';st.a=new Date(MINd);st.b=new Date(TODAY);st.pick=false;st.vm=new Date(TODAY.getFullYear(),TODAY.getMonth(),1)}else setRel(+pq.dataset.n,pq.dataset.u);sync();commit();return}
+    const sg=e.target.closest('.seg button');if(sg){const u=sg.dataset.u;setRel(Math.max(1,+nI.value||st.rel.n),u);sync();return}
     const dy=e.target.closest('.dy');if(dy){const dt=parseD(dy.dataset.d);pickDay(dt);if(dt.getMonth()!==st.vm.getMonth()){st.vm=new Date(dt.getFullYear(),dt.getMonth(),1)}focusIso=dy.dataset.d;sync();return}
     if(e.target.closest('#pPrev')){st.vm=new Date(st.vm.getFullYear(),st.vm.getMonth()-1,1);sync();return}
     if(e.target.closest('#pNext')){st.vm=new Date(st.vm.getFullYear(),st.vm.getMonth()+1,1);sync();return}
     if(e.target.closest('#pfA'))commit()});
   d.addEventListener('mouseover',e=>{const dy=e.target.closest('.dy');if(st.pick&&dy&&!dy.disabled){const h=parseD(dy.dataset.d);if(!st.hv||!sameD(st.hv,h)){st.hv=h;cal.querySelectorAll('.dy').forEach(b=>{const dt=parseD(b.dataset.d),[x,y]=[st.a,st.hv].sort((p,q2)=>p-q2);b.classList.toggle('r',dt>x&&dt<y);b.classList.toggle('e',sameD(dt,x)||sameD(dt,y))});}}});
+  nI.addEventListener('input',()=>{const n=Math.round(+nI.value);if(n>=1){setRel(Math.min(n,999),st.rel.u);const k=nI.value;sync();nI.value=k}});
+  nI.addEventListener('blur',()=>{if(st.mode==='rel')nI.value=st.rel.n});
   const dIn=()=>{const a=parseD(f.value),b=parseD(t.value);if(a&&b){st.mode='custom';st.pick=false;st.a=a;st.b=b;st.vm=new Date(b.getFullYear(),b.getMonth(),1);const k=document.activeElement;sync();k&&k.focus&&k.focus({preventScroll:true})}else{ap.disabled=true}};
   f.addEventListener('change',dIn);t.addEventListener('change',dIn);
   d.addEventListener('keydown',e=>{
