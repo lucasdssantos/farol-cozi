@@ -62,3 +62,9 @@ Quase toda tela: cartões de resumo em cima, lista/tabela de detalhe embaixo. Ve
 
 - O usuário achou a primeira explicação complexa; foi pedida uma versão simples ("painel de um carro").
 - A outra sessão tentou `npx impeccable install` e falhou por `impeccable.style` bloqueado. Nesta sessão isso já foi resolvido e o impeccable está instalado em `.claude/`.
+
+## Padrão visual: bordas
+
+- **Controles e campos** (campo de busca, botões, chips de filtro, abas, seletores, popovers) usam o mesmo raio moderado: token `--r-ctl` (10px). Itens dentro de um popover usam 6px.
+- **Pílula total** (`border-radius:99px`) fica restrita a rótulos informativos que não são clicáveis (tag de oportunidade, status, badges, contadores), a barras de progresso e a barras de rolagem.
+- Nunca misturar pílula e canto moderado em controles vizinhos; novos componentes interativos nascem com `--r-ctl`.
