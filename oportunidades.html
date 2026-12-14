@@ -290,7 +290,9 @@ td{padding:var(--s-3) var(--s-4);border-bottom:1px solid var(--line-soft);vertic
 tbody tr:hover{background:var(--row-hover)}
 .emp .en{border:0;background:none;padding:0;font-family:inherit;text-align:left;cursor:pointer;display:block;font-size:13px;font-weight:500;color:var(--ink);text-transform:uppercase;letter-spacing:.01em;overflow-wrap:anywhere}
 .emp .en:hover{color:var(--red);text-decoration:underline;text-underline-offset:3px}
-.emp{position:relative}.emp.hasg .en{padding-right:32px}
+.emp{position:relative;min-width:0;max-width:272px}
+.rc .emp{max-width:none}
+.emp .en{display:block;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.emp.hasg .en{padding-right:32px}
 .emp .grp{position:absolute;top:-3px;right:0;display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border:1px solid var(--line);background:var(--card);border-radius:6px;color:var(--mute);cursor:pointer;padding:0}
 .emp .grp i{font-size:14px}
 .emp .grp:hover,.emp .grp[aria-expanded=true]{background:var(--muted-bg);color:var(--ink);border-color:var(--line-strong)}
