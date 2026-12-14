@@ -339,6 +339,8 @@ td .tag,.rc .tag{cursor:default;user-select:text}
 .kebab{position:relative}
 .menu{position:fixed;z-index:20;background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);box-shadow:0 8px 24px rgba(40,20,20,.15);min-width:170px;padding:4px;text-align:left;overscroll-behavior:contain}
 .menu button{display:block;width:100%;border:0;background:none;text-align:left;padding:7px 10px;border-radius:var(--r-sm);font-size:12px}
+.menu button{display:flex;align-items:center;gap:8px}
+.menu button i{color:var(--mute);font-size:15px}
 .menu button:hover,.menu button:focus-visible{background:var(--bg)}
 .menu button:active{background:var(--line)}
 .empty{padding:36px;text-align:center;color:var(--mute)}
@@ -423,6 +425,9 @@ html.no-icons .side.rail .nav a::before,html.no-icons .side.rail .nav button::be
   .routebar{transform:translate(-50%,0)}
   .toast,.toast.show{transition:none}
 }
+@media print{.side,.rail,.top,#onde,.toolbar,.pag,.routebar,.toast,#exp,#mapv,.tabs{display:none!important}
+html,body,.app,.scroll,#main{height:auto!important;overflow:visible!important;background:#fff!important}
+.wrap{max-width:none!important;padding:0!important}.tw{overflow:visible!important}table{min-width:0!important;font-size:10px}thead{position:static!important}tr{break-inside:avoid}.c-rota,.c-more,td:nth-last-child(-n+2) .ico-btn{display:none!important}}
 </style>
 </head>
 <body>
@@ -449,7 +454,7 @@ html.no-icons .side.rail .nav a::before,html.no-icons .side.rail .nav button::be
       <div class="bar">
         <div class="tabs" id="tabs" role="group" aria-label="Visão da carteira"></div>
         <div class="acts">
-        <button class="btn" id="exp" title="Copia a lista filtrada em formato CSV"><i class="ph ph-copy" aria-hidden="true"></i>Copiar CSV</button>
+        <button class="btn kebab" id="exp" type="button" aria-haspopup="menu" aria-expanded="false" title="Exporta a lista filtrada"><i class="ph ph-export" aria-hidden="true"></i>Exportar<i class="ph ph-caret-down" aria-hidden="true"></i></button>
         <select class="btn" id="cons" name="consultor" aria-label="Consultor"></select>
         <div class="seg" role="group" aria-label="Visualização">
           <button id="vList" class="on" data-fb="Lista" aria-label="Lista" aria-pressed="true" title="Lista"><i class="ph ph-list-bullets" aria-hidden="true"></i></button>
@@ -765,11 +770,26 @@ function openRoute(){
   $('#dlg').showModal();
 }
 $('#rbGo').onclick=openRoute;$('#rotaTop').onclick=openRoute;$('#dlX').onclick=()=>$('#dlg').close();
-$('#exp').onclick=()=>{
-  const r=filtered();const h=['Empresa','Código','Cidade','UF','Status','Oportunidade','Última compra','Compras 180d (R$)'];
-  const csv=[h].concat(r.map(x=>[x.n,x.cod,x.city,x.uf,x.st,x.opp,x.last,x.v])).map(l=>l.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(';')).join('\n');
-  try{navigator.clipboard.writeText(csv).then(()=>toast(r.length+' linhas copiadas em CSV'),()=>toast('Não foi possível copiar'))}catch(_){toast('Não foi possível copiar')}
-};
+function expRows(){const r=filtered();const h=['Empresa','Código','Cidade','UF','Status','Oportunidade','Última compra','Compras 180d (R$)'];return {r,t:[h].concat(r.map(x=>[x.n,x.cod,x.city,x.uf,stLabel(x),x.opp,x.last,x.v]))}}
+function openExp(btn){
+  const had=btn.getAttribute('aria-expanded')==='true';closeMenu();btn.setAttribute('aria-expanded','false');if(had)return;
+  const d=document.createElement('div');d.className='menu';d.setAttribute('role','menu');d.setAttribute('aria-label','Exportar lista');
+  d.innerHTML='<button type="button" role="menuitem" data-a="xls"><i class="ph ph-table" aria-hidden="true"></i>Planilha (copiar para Excel)</button><button type="button" role="menuitem" data-a="pdf"><i class="ph ph-file-pdf" aria-hidden="true"></i>PDF (imprimir ou salvar)</button>';
+  const shut=ref=>{closeMenu();btn.setAttribute('aria-expanded','false');if(ref)btn.focus()};
+  d.addEventListener('keydown',ev=>{const it=[...d.querySelectorAll('button')],i=it.indexOf(document.activeElement);
+    if(ev.key==='ArrowDown'){ev.preventDefault();it[(i+1)%it.length].focus()}
+    else if(ev.key==='ArrowUp'){ev.preventDefault();it[(i-1+it.length)%it.length].focus()}
+    else if(ev.key==='Escape'){ev.stopPropagation();shut(true)}else if(ev.key==='Tab')shut()});
+  d.addEventListener('click',ev=>{const a=ev.target.closest('[data-a]')?.dataset.a;if(!a)return;shut(true);
+    if(a==='xls'){const {r,t}=expRows();const tsv=t.map(l=>l.map(c=>String(c).replace(/[\t\n]/g,' ')).join('\t')).join('\n');
+      try{navigator.clipboard.writeText(tsv).then(()=>toast(r.length+' linhas copiadas. Cole no Excel ou Google Planilhas'),()=>toast('Não foi possível copiar'))}catch(_){toast('Não foi possível copiar')}}
+    if(a==='pdf'){setTimeout(()=>{try{window.print()}catch(_){toast('Não foi possível abrir a impressão')}},50)}});
+  btn.parentElement.appendChild(d);btn.setAttribute('aria-expanded','true');
+  const r=btn.getBoundingClientRect(),h=d.offsetHeight;
+  d.style.left=Math.max(8,r.right-d.offsetWidth)+'px';d.style.top=(r.bottom+4+h>innerHeight-8?Math.max(8,r.top-4-h):r.bottom+4)+'px';
+  d.querySelector('button').focus();
+}
+$('#exp').onclick=e=>{e.stopPropagation();openExp($('#exp'))};
 const side=$('#side'),scrim=$('#scrim'),mb=$('#menuBtn');
 const PREF='farol-menu';
 const getPref=()=>{try{return localStorage.getItem(PREF)}catch(_){return null}};
