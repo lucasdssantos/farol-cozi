@@ -339,8 +339,10 @@ td .tag,.rc .tag{cursor:default;user-select:text}
 .kebab{position:relative}
 .menu{position:fixed;z-index:20;background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);box-shadow:0 8px 24px rgba(40,20,20,.15);min-width:170px;padding:4px;text-align:left;overscroll-behavior:contain}
 .menu button{display:block;width:100%;border:0;background:none;text-align:left;padding:7px 10px;border-radius:var(--r-sm);font-size:12px}
-.menu button{display:flex;align-items:center;gap:8px}
-.menu button i{color:var(--mute);font-size:15px}
+.menu button{display:flex;align-items:center;gap:10px;padding:9px 12px;font-size:13px;color:var(--ink)}
+.menu button i{color:var(--mute);font-size:16px}
+.menu button:focus{outline:none}.menu button:focus-visible{background:var(--muted-bg);box-shadow:inset 0 0 0 1px var(--line-strong)}
+.menu.mx{min-width:168px;padding:6px;border-radius:var(--r-md)}
 .menu button:hover,.menu button:focus-visible{background:var(--bg)}
 .menu button:active{background:var(--line)}
 .empty{padding:36px;text-align:center;color:var(--mute)}
@@ -771,9 +773,9 @@ function openRoute(){
 }
 $('#rbGo').onclick=openRoute;$('#rotaTop').onclick=openRoute;$('#dlX').onclick=()=>$('#dlg').close();
 function expRows(){const r=filtered();const h=['Empresa','Código','Cidade','UF','Status','Oportunidade','Última compra','Compras 180d (R$)'];return {r,t:[h].concat(r.map(x=>[x.n,x.cod,x.city,x.uf,stLabel(x),x.opp,x.last,x.v]))}}
-function openExp(btn){
+function openExp(btn,kb){
   const had=btn.getAttribute('aria-expanded')==='true';closeMenu();btn.setAttribute('aria-expanded','false');if(had)return;
-  const d=document.createElement('div');d.className='menu';d.setAttribute('role','menu');d.setAttribute('aria-label','Exportar lista');
+  const d=document.createElement('div');d.className='menu';d.setAttribute('role','menu');d.setAttribute('aria-label','Exportar lista');d.classList.add('mx');
   d.innerHTML='<button type="button" role="menuitem" data-a="xls"><i class="ph ph-table" aria-hidden="true"></i>Planilha</button><button type="button" role="menuitem" data-a="pdf"><i class="ph ph-file-pdf" aria-hidden="true"></i>PDF</button>';
   const shut=ref=>{closeMenu();btn.setAttribute('aria-expanded','false');if(ref)btn.focus()};
   d.addEventListener('keydown',ev=>{const it=[...d.querySelectorAll('button')],i=it.indexOf(document.activeElement);
@@ -787,9 +789,9 @@ function openExp(btn){
   btn.parentElement.appendChild(d);btn.setAttribute('aria-expanded','true');
   const r=btn.getBoundingClientRect(),h=d.offsetHeight;
   d.style.left=Math.max(8,r.right-d.offsetWidth)+'px';d.style.top=(r.bottom+4+h>innerHeight-8?Math.max(8,r.top-4-h):r.bottom+4)+'px';
-  d.querySelector('button').focus();
+  if(kb)d.querySelector('button').focus();
 }
-$('#exp').onclick=e=>{e.stopPropagation();openExp($('#exp'))};
+$('#exp').onclick=e=>{e.stopPropagation();openExp($('#exp'),e.detail===0)};
 const side=$('#side'),scrim=$('#scrim'),mb=$('#menuBtn');
 const PREF='farol-menu';
 const getPref=()=>{try{return localStorage.getItem(PREF)}catch(_){return null}};
