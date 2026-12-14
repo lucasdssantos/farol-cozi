@@ -449,6 +449,11 @@ dialog::backdrop{background:rgba(30,10,10,.45)}
 .dl li::before{content:counter(n);width:20px;height:20px;border-radius:50%;background:var(--red);color:var(--on-accent);display:grid;place-items:center;font-size:12px;font-weight:700;flex:none}
 .dl small{color:var(--mute);display:flex;flex-wrap:wrap;column-gap:8px;font-size:12px}
 .df{padding:12px 16px;border-top:1px solid var(--line);display:flex;justify-content:flex-end;gap:8px}
+/* Tooltip personalizado: curto e direto, uma linha; textos longos quebram em até 240px */
+.tip{position:fixed;z-index:60;left:0;top:0;max-width:240px;width:max-content;padding:5px 8px;border-radius:6px;background:var(--ink);color:var(--on-accent);font-size:12px;font-weight:500;line-height:1.35;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .12s;box-shadow:0 4px 14px rgba(42,31,27,.22);white-space:nowrap}
+.tip.long{white-space:normal;max-width:240px}
+.tip.on{opacity:1;visibility:visible}
+@media(prefers-reduced-motion:reduce){.tip{transition:none}}
 .toast{position:fixed;right:18px;top:58px;background:var(--ink);color:var(--on-accent);padding:8px 12px;border-radius:var(--r-md);font-size:12px;opacity:0;visibility:hidden;transition:opacity .2s,visibility 0s .2s;pointer-events:none;z-index:40;display:flex;align-items:center;gap:12px}
 .toast button{border:0;border-radius:var(--r-sm);background:var(--on-dark-soft);color:var(--on-accent);font-weight:600;padding:4px 10px}
 .toast :focus-visible{outline-color:var(--on-accent)}
@@ -1153,6 +1158,39 @@ let tt;function toast(m,undo){
 new ResizeObserver(es=>{const w=es[0].contentRect.width;const nr=w<1120;$('#tbl').classList.toggle('narrow',nr);$('#wrap').classList.toggle('narrow',nr)}).observe($('#tbl'));
 render();
 document.fonts.load('16px Phosphor').then(f=>{if(!f.length)document.documentElement.classList.add('no-icons')},()=>document.documentElement.classList.add('no-icons'));
+
+/* ---------- tooltip personalizado ---------- */
+(()=>{
+  const tip=document.createElement('div');tip.className='tip';tip.setAttribute('role','tooltip');document.body.appendChild(tip);
+  let cur=null,timer=0;
+  const grab=el=>{ // move title nativo para data-tip, preservando o nome acessível
+    if(el.hasAttribute('title')){const t=el.getAttribute('title');if(t){el.dataset.tip=t;if(!el.hasAttribute('aria-label')&&!el.textContent.trim())el.setAttribute('aria-label',t)}el.removeAttribute('title')}
+    return el.dataset.tip||'';
+  };
+  const hide=()=>{clearTimeout(timer);timer=0;tip.classList.remove('on');cur=null};
+  const place=el=>{
+    const r=el.getBoundingClientRect(),w=tip.offsetWidth,h=tip.offsetHeight,m=8,side=!!el.closest('.side');
+    let x,y;
+    if(side){x=r.right+8;y=r.top+(r.height-h)/2}
+    else{x=r.left+(r.width-w)/2;y=r.top-h-8;if(y<m)y=r.bottom+8}
+    x=Math.max(m,Math.min(x,innerWidth-w-m));y=Math.max(m,Math.min(y,innerHeight-h-m));
+    tip.style.left=x+'px';tip.style.top=y+'px';
+  };
+  const show=(el,delay)=>{
+    const t=grab(el);if(!t)return;
+    if(el.closest('.side:not(.rail)'))return; // menu aberto: o rótulo já está visível
+    if(cur===el&&tip.classList.contains('on'))return;
+    hide();cur=el;
+    timer=setTimeout(()=>{tip.textContent=t;tip.classList.toggle('long',t.length>48);place(el);tip.classList.add('on')},delay);
+  };
+  document.addEventListener('pointerover',e=>{if(e.pointerType==='touch')return;const el=e.target.closest('[title],[data-tip]');if(!el){hide();return}if(el!==cur)show(el,350)});
+  document.addEventListener('pointerout',e=>{if(cur&&!cur.contains(e.relatedTarget))hide()});
+  document.addEventListener('focusin',e=>{const el=e.target.closest('[title],[data-tip]');if(el&&el.matches(':focus-visible'))show(el,0)});
+  document.addEventListener('focusout',hide);
+  document.addEventListener('pointerdown',hide,true);
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')hide()});
+  addEventListener('scroll',hide,true);addEventListener('resize',hide);
+})();
 </script>
 </body>
 </html>
