@@ -345,7 +345,7 @@ tbody tr:hover{background:var(--row-hover)}
 .sp-Morno{background:var(--sb-morno);color:var(--sf-morno)}
 .sp-Quente{background:var(--sb-quente);color:var(--sf-quente)}
 .sp-Prospect{background:var(--sb-prospect);color:var(--sf-prospect)}
-.stc small{color:var(--mute);font-size:12px;padding-left:2px}
+.stc small{color:var(--mute);font-size:12px;padding-left:15px}
 .tag{display:inline-flex;align-items:center;gap:4px;border-radius:99px;padding:4px 10px;font-size:12px;font-weight:600;white-space:nowrap}
 .t-Reativar{background:var(--t-reativar-bg);color:var(--t-reativar-fg)}
 .t-Comprou{background:var(--t-comprou-bg);color:var(--t-comprou-fg)}
@@ -683,7 +683,10 @@ function citiesHtml(){
 const stLabel=x=>x.st==='Ativo'?'Ativo':x.st==='Prospect'?'Prospect':'Inativo '+x.st.toLowerCase();
 const stHtml=x=>x.st==='Ativo'||x.st==='Prospect'?x.st:`Inativo <em>${x.st}</em>`;
 const cityTxt=c=>{const [a,b]=c.n.split(' · ');return b?`${a} (${b})`:a};
-const stLine=x=>x.st==='Prospect'||!x.stSub||x.stSub==='—'?'sem histórico de compra':(x.st==='Ativo'?'comprou há ':'sem compra há ')+x.stSub;
+const stTempo=t=>{const g=r=>{const m=String(t).match(r);return m?+m[1]:0},a=g(/(\d+)\s*a/),m=g(/(\d+)\s*m/),d=g(/(\d+)\s*d/);
+  const pl=(n,u,us)=>n+' '+(n===1?u:us),o=[];if(a)o.push(pl(a,'ano','anos'));if(m)o.push(pl(m,'mês','meses'));if(!a&&!m&&d)o.push(pl(d,'dia','dias'));
+  return o.length?o.join(' e '):t};
+const stLine=x=>x.st==='Prospect'||!x.stSub||x.stSub==='—'?'sem histórico de compra':(x.st==='Ativo'?'comprou há ':'sem compra há ')+stTempo(x.stSub);
 function whyA(x){
   const p=String(x.l1).split(' · ');
   return p.length>1?`<span class="tg">${esc(p[0])}</span><span class="vl">${esc(p[1])}</span>${p[2]?`<span class="dt">${esc(p[2])}</span>`:''}`:esc(x.l1);
