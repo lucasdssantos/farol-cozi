@@ -450,7 +450,7 @@ dialog::backdrop{background:rgba(30,10,10,.45)}
 .dl small{color:var(--mute);display:flex;flex-wrap:wrap;column-gap:8px;font-size:12px}
 .df{padding:12px 16px;border-top:1px solid var(--line);display:flex;justify-content:flex-end;gap:8px}
 /* Tooltip personalizado: curto e direto, uma linha; textos longos quebram em até 240px */
-.tip{position:fixed;z-index:60;left:0;top:0;max-width:240px;width:max-content;padding:5px 8px;border-radius:6px;background:var(--ink);color:var(--on-accent);font-size:12px;font-weight:500;line-height:1.35;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .12s;box-shadow:0 4px 14px rgba(42,31,27,.22);white-space:nowrap}
+.tip{position:fixed;z-index:60;left:0;top:0;max-width:calc(100vw - 16px);width:max-content;padding:5px 8px;border-radius:6px;background:var(--ink);color:var(--on-accent);font-size:12px;font-weight:500;line-height:1.35;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .12s;box-shadow:0 4px 14px rgba(42,31,27,.22);white-space:nowrap}
 .tip::after{content:'';position:absolute;width:8px;height:8px;background:var(--ink);transform:rotate(45deg);border-radius:1px}
 .tip.t::after{bottom:-4px;left:calc(var(--a,50%) - 4px)}
 .tip.b::after{top:-4px;left:calc(var(--a,50%) - 4px)}
@@ -1187,7 +1187,7 @@ document.fonts.load('16px Phosphor').then(f=>{if(!f.length)document.documentElem
     if(el.closest('.side:not(.rail)'))return; // menu aberto: o rótulo já está visível
     if(cur===el&&tip.classList.contains('on'))return;
     hide();cur=el;
-    timer=setTimeout(()=>{tip.textContent=t;tip.classList.toggle('long',t.length>48);place(el);tip.classList.add('on')},delay);
+    timer=setTimeout(()=>{tip.textContent=t;tip.classList.toggle('long',t.length>60);place(el);tip.classList.add('on')},delay);
   };
   document.addEventListener('pointerover',e=>{if(e.pointerType==='touch')return;const el=e.target.closest('[title],[data-tip]');if(!el){hide();return}if(el!==cur)show(el,350)});
   document.addEventListener('pointerout',e=>{if(cur&&!cur.contains(e.relatedTarget))hide()});
