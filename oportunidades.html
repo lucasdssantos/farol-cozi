@@ -290,7 +290,20 @@ td{padding:var(--s-3) var(--s-4);border-bottom:1px solid var(--line-soft);vertic
 tbody tr:hover{background:var(--row-hover)}
 .emp .en{border:0;background:none;padding:0;font-family:inherit;text-align:left;cursor:pointer;display:block;font-size:13px;font-weight:500;color:var(--ink);text-transform:uppercase;letter-spacing:.01em;overflow-wrap:anywhere}
 .emp .en:hover{color:var(--red);text-decoration:underline;text-underline-offset:3px}
-.emp .en i{font-size:12px;color:var(--mute);margin-left:4px;vertical-align:-1px}
+.emp{position:relative}.emp.hasg .en{padding-right:32px}
+.emp .grp{position:absolute;top:-3px;right:0;display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border:1px solid var(--line);background:var(--card);border-radius:6px;color:var(--mute);cursor:pointer;padding:0}
+.emp .grp i{font-size:14px}
+.emp .grp:hover,.emp .grp[aria-expanded=true]{background:var(--muted-bg);color:var(--ink);border-color:var(--line-strong)}
+.gpop{position:fixed;z-index:25;width:340px;max-width:calc(100vw - 16px);background:var(--card);border:1px solid var(--line);border-radius:var(--r-sm);box-shadow:0 12px 32px rgba(60,30,20,.18);padding:6px}
+.gpop h3{margin:0;padding:8px 10px 2px;font-size:13px;font-weight:600}
+.gpop .gs{padding:0 10px 8px;font-size:12px;color:var(--mute)}
+.gpop ul{list-style:none;margin:0;padding:0 2px 0 0;max-height:264px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--line-strong) transparent}
+.gpop li{padding:8px 10px;border-radius:6px;display:grid;gap:1px}
+.gpop li+li{border-top:1px solid var(--line-soft)}
+.gpop li b{font-weight:500;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gpop li small{font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums;display:flex;gap:4px 12px;flex-wrap:wrap}
+.gpop li.me b::after{content:'Este cliente';margin-left:8px;font-size:11px;font-weight:600;color:var(--wine);background:var(--red-soft);padding:1px 6px;border-radius:99px;vertical-align:1px}
+.gpop .ex{padding:8px 10px 4px;font-size:12px;color:var(--mute);border-top:1px solid var(--line-soft);margin-top:4px}
 .emp small{color:var(--mute);font-size:12px;display:flex;flex-wrap:wrap;column-gap:8px;row-gap:0}
 .emp .cod{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:11.5px}
 .st{display:flex;align-items:center;gap:6px;font-size:13px}
@@ -650,11 +663,11 @@ function whyHtml(x){
   const b=x.l3==='sem compra'?`Sem compra há <strong>${esc(x.l2)}</strong>`:`<strong>${esc(x.l2)}</strong><span class="c">${esc(x.l3)}</span>`;
   return `<div class="why"><div class="a">${a}</div><div class="b">${b}</div></div>`;
 }
-const grpIco='<i class="ph ph-tree-structure" aria-hidden="true"></i>';
+const grpBtn=x=>`<button type="button" class="grp" data-grp="${x.id}" aria-haspopup="dialog" aria-expanded="false" aria-label="Ver todos os CNPJs deste grupo empresarial: ${esc(x.n)}" title="Ver todos os CNPJs deste grupo empresarial"><i class="ph ph-buildings" aria-hidden="true"></i></button>`;
 function rowCells(x){
   const on=S.route.has(x.id);
   return {
-    emp:`<div class="emp"><button type="button" class="en" data-open="${x.id}" title="Ver detalhes de ${esc(x.n)}">${esc(x.n)}${x.g?grpIco:''}</button><small><span class="cod">cód. ${esc(x.cod)}</span><span>${esc(x.city)} <span class="uf">${x.uf}</span></span></small></div>`,
+    emp:`<div class="emp${x.g?' hasg':''}"><button type="button" class="en" data-open="${x.id}" title="Ver detalhes de ${esc(x.n)}">${esc(x.n)}</button>${x.g?grpBtn(x):''}<small><span class="cod">cód. ${esc(x.cod)}</span><span>${esc(x.city)} <span class="uf">${x.uf}</span></span></small></div>`,
     st:`<div class="stc"><span class="sp sp-${x.st}"><span class="dot" aria-hidden="true"></span>${x.st}</span><small>${esc(stLine(x))}</small></div>`,
     opp:`<span class="tag t-${OPPC[x.opp]}">${x.opp}</span>`,
     why:whyHtml(x),
@@ -779,6 +792,27 @@ $('#tbl').addEventListener('click',e=>{
   const m=e.target.closest('[data-m]');
   if(m){openMenu(m);return}
 });
+
+function grpData(x){const r=rngf(x.id*7+3),n=2+Math.floor(r()*4),base=x.n.replace(/\s+(LTDA|ME|EIRELI|S\.?A\.?|CIA).*$/,'');
+  const cn=k=>{const d=String(10000000+Math.floor(rngf(x.id*31+7)()*89999999));return d.slice(0,2)+'.'+d.slice(2,5)+'.'+d.slice(5,8)+'/'+String(1+k).padStart(4,'0')+'-'+String(Math.floor(rngf(k+x.id)()*90)+10)};
+  const cities=[[x.city,x.uf],['Ribeirão Preto','SP'],['Goiânia','GO'],['Uberlândia','MG'],['Londrina','PR'],['Cuiabá','MT']];
+  return Array.from({length:n},(_,k)=>({me:k===0,n:k===0?x.n:base+' FILIAL '+String(k+1).padStart(2,'0'),cnpj:cn(k),c:cities[k%cities.length]}));}
+function closeGrp(ref){const p=document.querySelector('.gpop');if(p)p.remove();const b=document.querySelector('[data-grp][aria-expanded=true]');if(b){b.setAttribute('aria-expanded','false');if(ref&&b.isConnected)b.focus()}}
+function openGrp(btn){
+  if(btn.getAttribute('aria-expanded')==='true'){closeGrp(true);return}
+  closeGrp();closeMenu();
+  const x=ALL.find(a=>a.id===+btn.dataset.grp),g=grpData(x);
+  const d=document.createElement('div');d.className='gpop';d.setAttribute('role','dialog');d.setAttribute('aria-label','CNPJs do grupo empresarial');
+  d.innerHTML=`<h3>Grupo empresarial</h3><div class="gs">${g.length} CNPJs neste grupo</div><ul>${g.map(o=>`<li class="${o.me?'me':''}"><b title="${esc(o.n)}">${esc(o.n)}</b><small><span>${o.cnpj}</span><span>${esc(o.c[0])} <span class="uf">${o.c[1]}</span></span></small></li>`).join('')}</ul><div class="ex">Dados de exemplo</div>`;
+  d.addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation();closeGrp(true)}});
+  document.body.appendChild(d);btn.setAttribute('aria-expanded','true');
+  const r=btn.getBoundingClientRect(),h=d.offsetHeight;
+  d.style.left=Math.max(8,Math.min(r.left-8,innerWidth-d.offsetWidth-8))+'px';
+  d.style.top=(r.bottom+6+h>innerHeight-8?Math.max(8,r.top-6-h):r.bottom+6)+'px';
+  d.tabIndex=-1;d.focus({preventScroll:true});
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-grp]');if(b){e.stopPropagation();openGrp(b);return}if(!e.target.closest('.gpop'))closeGrp()},true);
+document.addEventListener('scroll',e=>{if(!e.target.closest||!e.target.closest('.gpop'))closeGrp()},true);
 function closeMenu(refocus){
   const t=document.querySelector('[data-m][aria-expanded="true"]');
   document.querySelectorAll('.menu').forEach(x=>x.remove());
