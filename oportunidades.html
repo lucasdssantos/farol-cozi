@@ -206,6 +206,8 @@ dialog.cd::backdrop{background:rgba(42,24,16,.5)}
 .cd-top .x:hover{background:var(--muted-bg);color:var(--ink)}
 .cd-meta{display:flex;flex-wrap:wrap;gap:var(--s-2);align-items:center;margin-top:var(--s-3)}
 .cd-pill{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:99px;border:1px solid var(--line);font-size:12px;background:var(--card);color:var(--ink-2)}
+.cd-pill.bad{background:var(--red-soft);border-color:var(--red-line);color:var(--wine);font-weight:600}
+.cd-note{flex-basis:100%;font-size:12px;color:var(--mute)}
 .cd-pill.warn{background:var(--t-reativar-bg);border-color:transparent;color:var(--t-reativar-fg);font-weight:600}
 .cd-st{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;color:var(--ink-2);margin-right:4px}
 .cd-st::before{content:'';width:8px;height:8px;border-radius:50%;background:#a79c93;flex:none}
@@ -221,6 +223,26 @@ dialog.cd::backdrop{background:rgba(42,24,16,.5)}
 .cd-cls:focus-visible{outline:2px solid var(--c);outline-offset:2px}
 .cpol .cl{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:6px;background:var(--c);color:var(--ink);font-weight:700;font-size:12px}
 .cpol{position:fixed;z-index:30;width:min(500px,calc(100vw - 24px));background:var(--card);border:1px solid var(--line-strong);border-radius:var(--r-sm);box-shadow:0 10px 30px rgba(42,31,27,.18);padding:14px 16px;font-size:12px;color:var(--ink-2)}
+.cd-act .cnt{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 5px;border-radius:99px;background:var(--muted-bg);color:var(--ink-2);font-size:11px;font-weight:600}
+.cd-act .sw{gap:8px}
+.cd-act .sw .trk{width:28px;height:16px;border-radius:99px;background:var(--line-strong);position:relative;transition:background .15s;flex:none}
+.cd-act .sw .kn{position:absolute;top:2px;left:2px;width:12px;height:12px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25);transition:transform .15s}
+.cd-act .sw[aria-checked=true] .trk{background:var(--red)}
+.cd-act .sw[aria-checked=true] .kn{transform:translateX(12px)}
+.cd-per .net{display:inline-flex;align-items:center;gap:6px;color:var(--wine);font-weight:500}
+.cpol.cgrp{width:min(440px,calc(100vw - 24px))}
+.cpol.cgrp h4{display:flex;align-items:center;gap:8px}
+.cpol.cgrp h4 i{color:var(--red);font-size:16px}
+.cpol.cgrp ul{list-style:none;margin:0;padding:0;max-height:300px;overflow-y:auto;border-top:1px solid var(--line-soft)}
+.cpol.cgrp li{padding:10px 8px;border-bottom:1px solid var(--line-soft);display:grid;gap:3px}
+.cpol.cgrp li.me{background:var(--muted-bg)}
+.cpol.cgrp .l1{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.cpol.cgrp .l1 b{font-size:12.5px;color:var(--ink);font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cpol.cgrp .l1 em{font-style:normal;font-size:11px;font-weight:600;color:var(--ink-2);background:var(--card);border:1px solid var(--line);border-radius:99px;padding:1px 8px}
+.cpol.cgrp .l2,.cpol.cgrp .l3{display:flex;flex-wrap:wrap;gap:2px 12px;font-size:12px;color:var(--mute)}
+.cpol.cgrp .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px;color:var(--ink-2)}
+.cpol.cgrp .l3 .ok{color:var(--green,#15803d);font-weight:600}
+.cpol.cgrp .ex{padding:8px 8px 0;font-size:11px;color:var(--mute)}
 .cpol h4{margin:0 0 2px;font-size:13px;color:var(--ink)}
 .cpol p{margin:0 0 10px;color:var(--mute)}
 .cpol p.nt{margin:10px 0 0;line-height:1.45}
@@ -1254,16 +1276,17 @@ function cdData(x){
     for(let i=12;i<24;i++){if(!m[i])continue;const k=i===li?1:1+(r()<.4?1:0);let left=m[i];for(let j=0;j<k;j++){const v=j===k-1?left:Math.round(left*(.4+r()*.3));left-=v;const dmax=i===li?ld.getDate():(i===23?11:27);const d=(i===li&&j===k-1)?new Date(ld):new Date(2025+Math.floor(i/12),i%12,1+Math.floor(r()*Math.max(dmax,1)));orders.push({d,v,pd:10000+Math.floor(r()*89999),nf:1000+Math.floor(r()*98999)})}}
     orders.sort((a,b)=>b.d-a.d);
   }
-  const cr=rngf(x.id*31+7);const adv=cr()<.35;const cred=cr()<.5?'sem limite definido no ERP':'limite de R$ '+nfInt.format(5000+Math.floor(cr()*20)*2500);
-  return {m,orders,lastV,adv,cred};
+  const cr=rngf(x.id*31+7);const adv=cr()<.35;const hasL=cr()>=.5,lim=hasL?5000+Math.floor(cr()*40)*2500:0,u=cr(),used=!hasL?0:u<.18?Math.round(lim*(1.1+cr()*1.7)):u<.3?lim:Math.round(lim*(.1+cr()*.8));
+  const cred=hasL?'limite de R$ '+nfInt.format(lim):'sem limite definido no ERP';
+  return {m,orders,lastV,adv,cred,lim,used};
 }
 function cdOpen(id){
   const x=ALL.find(a=>a.id===+id);if(!x)return;
-  CD.x=x;CD.d=cdData(x);CD.dopen=new Set();CD.oopen=new Set();perSet('rel',{n:12,u:'meses'});CD.tab='Material';CD.mode='valor';CD.view='atual';CD.ord='pedido';
+  CD.x=x;CD.d=cdData(x);CD.rede=false;CD.dn=null;CD.dopen=new Set();CD.oopen=new Set();perSet('rel',{n:12,u:'meses'});CD.tab='Material';CD.mode='valor';CD.view='atual';CD.ord='pedido';
   cdRender();$('#cdlg').showModal();
 }
 function cdRender(keep){
-  const x=CD.x,d=CD.d,n=CD.n,e=CD.e,st=$('#cdBody .cd-scroll');const sc=st?st.scrollTop:0;
+  const x=CD.x,n=CD.n,e=CD.e,d=CD.rede&&x.g?(CD.dn||(CD.dn=netData(x,CD.d))):CD.d,st=$('#cdBody .cd-scroll');const sc=st?st.scrollTop:0;
   const idx=[...Array(n)].map((_,i)=>e+1-n+i);
   const plb=perLbl(),pln=(CD.pm==='rel'?"nos ":"de ")+plb;
   const fr=i=>{const dim=new Date(2025,i%12+1,0).getDate();let a=1,b=dim;if(i===e)b=CD.to.getDate();if(i===e+1-n)a=CD.from.getDate();return Math.max(0,b-a+1)/dim};
@@ -1272,9 +1295,9 @@ function cdRender(keep){
   const ords=d.orders.filter(o=>o.d>=CD.from&&o.d<=new Date(CD.to.getFullYear(),CD.to.getMonth(),CD.to.getDate(),23,59,59));
   const prevTot=idx.reduce((a,i)=>a+(M[i-n]||0),0);
   const lastTxt=x.last&&x.last!=='—'?x.last:'—';
-  const rev12=d.m.slice(12).reduce((a,b)=>a+b,0),cls=rev12>180000?'S':rev12>=120000?'A':rev12>=60000?'B':'C';
+  const rev12=CD.d.m.slice(12).reduce((a,b)=>a+b,0),cls=rev12>180000?'S':rev12>=120000?'A':rev12>=60000?'B':'C';
   const gl='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(x.n+' '+x.city+' '+x.uf);
-  const per=`<div class="cd-per"><label for="cdP">Período</label><button type="button" class="btn" id="cdP" aria-haspopup="listbox" aria-expanded="false"><i class="ph ph-calendar-blank" aria-hidden="true"></i>${esc(plb[0].toUpperCase()+plb.slice(1))}<i class="ph ph-caret-down" aria-hidden="true"></i></button><span>vale para KPIs, dimensões, evolução e pedidos</span></div>`;
+  const per=`<div class="cd-per"><label for="cdP">Período</label><button type="button" class="btn" id="cdP" aria-haspopup="listbox" aria-expanded="false"><i class="ph ph-calendar-blank" aria-hidden="true"></i>${esc(plb[0].toUpperCase()+plb.slice(1))}<i class="ph ph-caret-down" aria-hidden="true"></i></button>${CD.rede&&x.g?`<span class="net"><i class="ph ph-buildings" aria-hidden="true"></i>Somando as ${grpData(x).length} empresas da rede</span>`:'<span>vale para KPIs, dimensões, evolução e pedidos</span>'}</div>`;
   // dimensao
   const dn=DIMS[CD.tab],rr=rngf(x.id*17+CD.tab.length*101);const w=dn.map(()=>.15+rr());const sw=w.reduce((a,b)=>a+b,0);
   const price=dn.map(()=>18+Math.floor(rr()*260));const dl=dn.map(()=>Math.round((rr()-.35)*80));
@@ -1322,9 +1345,9 @@ function cdRender(keep){
   const DSC=['3,0','3,0','5,0','2,0'];
   const ordHtml=ords.length?`<div class="cd-oc">${shown.map(o=>{const op=CD.oopen.has(o.pd),rr=rngf(o.pd),k=1+Math.floor(rr()*3),ds=DSC[Math.floor(rr()*4)],ped=CD.ord==='pedido';return `<div class="cd-or"><button type="button" class="cd-oh" data-or="${o.pd}" aria-expanded="${op}"><span class="l1"><span class="dt">${o.d.toLocaleDateString('pt-BR')}</span><span class="nm">${ped?'#'+(1100000+o.pd):'NF-e '+String(o.nf).padStart(8,'0')}</span><b>${brl(o.v)}</b><span class="it">${k} ${k===1?'item':'itens'}</span><span class="bd">${ped?'Faturado':'Autorizada'}</span></span><span class="l2">Desc. A ${ds}%</span><i class="ph ph-caret-${op?'up':'down'}" aria-hidden="true"></i></button>${op?`<div class="cd-dp">${itemsTbl(mkItems(o.pd,Math.round(o.v),k))}</div>`:''}</div>`}).join('')}</div>${ords.length>shown.length?`<p style="font-size:12px;color:var(--mute);margin:8px 0 0">Mostrando ${shown.length} de ${ords.length} pedidos.</p>`:''}`:`<div class="cd-rows"><div class="cd-row"><span class="cd-none" style="text-align:left">Sem pedidos no período</span></div></div>`;
     $('#cdBody').innerHTML=`<div class="cd-top"><div style="min-width:0"><h2 id="cdT">${esc(x.n)}</h2>
-  <div class="sub sep"><span>Consultor <b>${esc(CONSULTORES[x.cons]||'—')}</b></span><span>${x.cod!=='novo'?'cód. <b>'+esc(x.cod)+'</b>':'prospect, sem código'}</span></div>
-  <div class="cd-meta"><span class="cd-st s-${x.st}">${stHtml(x)}</span>${x.st!=='Prospect'?`<button type="button" class="cd-pill cd-cls" id="cdCls" data-c="${cls}" aria-haspopup="dialog" aria-expanded="false" title="Classificação comercial, pelo faturamento dos últimos 12 meses"><b>Classe ${cls}</b><i class="ph ph-info" aria-hidden="true"></i></button>`:''}<span class="cd-pill">${esc(stLong(x))}</span><span class="cd-pill">${esc(x.city)} <span class="uf">${x.uf}</span></span><span class="cd-pill">Crédito desta loja: ${esc(d.cred)}</span>${d.adv?'<span class="cd-pill warn">Só pagamento antecipado</span>':''}</div>
-  <div class="cd-act"><a class="btn" href="${gl}" target="_blank" rel="noopener"><i class="ph ph-map-pin" aria-hidden="true"></i>Ver no Google</a><button type="button" class="btn" id="cdPdf"><i class="ph ph-file-pdf" aria-hidden="true"></i>Gerar PDF</button><button type="button" class="btn" id="cdCopy"><i class="ph ph-copy" aria-hidden="true"></i>Copiar resumo</button><button type="button" class="btn" id="cdRota" aria-pressed="${S.route.has(x.id)}"><i class="ph ph-${S.route.has(x.id)?'check-circle':'path'}" aria-hidden="true"></i>${S.route.has(x.id)?'Remover da rota':'Adicionar à rota'}</button></div></div>
+  <div class="sub sep">${x.g?`<span>Rede <b>${esc(grpBase(x))}</b></span>`:''}<span>Consultor <b>${esc(CONSULTORES[x.cons]||'—')}</b></span><span>${x.cod!=='novo'?'cód. <b>'+esc(x.cod)+'</b>':'prospect, sem código'}</span></div>
+  <div class="cd-meta"><span class="cd-st s-${x.st}">${stHtml(x)}</span>${x.st!=='Prospect'?`<button type="button" class="cd-pill cd-cls" id="cdCls" data-c="${cls}" aria-haspopup="dialog" aria-expanded="false" title="Classificação comercial, pelo faturamento dos últimos 12 meses"><b>Classe ${cls}</b><i class="ph ph-info" aria-hidden="true"></i></button>`:''}<span class="cd-pill">${esc(stLong(x))}</span><span class="cd-pill">${esc(x.city)} <span class="uf">${x.uf}</span></span>${credPill(d,x)}${d.adv?'<span class="cd-pill warn">Só pagamento antecipado</span>':''}</div>
+  <div class="cd-act"><a class="btn" href="${gl}" target="_blank" rel="noopener"><i class="ph ph-map-pin" aria-hidden="true"></i>Ver no Google</a>${x.g?`<button type="button" class="btn" id="cdGrp" aria-haspopup="dialog" aria-expanded="false"><i class="ph ph-buildings" aria-hidden="true"></i>Grupo<span class="cnt">${grpData(x).length}</span></button><button type="button" class="btn sw" id="cdNet" role="switch" aria-checked="${!!CD.rede}"><span class="trk" aria-hidden="true"><span class="kn"></span></span>Comparar com a rede</button>`:''}<button type="button" class="btn" id="cdPdf"><i class="ph ph-file-pdf" aria-hidden="true"></i>Gerar PDF</button><button type="button" class="btn" id="cdCopy"><i class="ph ph-copy" aria-hidden="true"></i>Copiar resumo</button><button type="button" class="btn" id="cdRota" aria-pressed="${S.route.has(x.id)}"><i class="ph ph-${S.route.has(x.id)?'check-circle':'path'}" aria-hidden="true"></i>${S.route.has(x.id)?'Remover da rota':'Adicionar à rota'}</button></div></div>
   <button type="button" class="x" id="cdX" aria-label="Fechar">×</button></div>
   <div class="cd-scroll">${per}
   <div class="cd-kpis"><div class="cd-kpi"><div class="k">Total faturado ${pln}</div><div class="v">${brl(tot)}</div><div class="n">${prevTot?`vs ${brl(prevTot)} no período anterior`:'sem base de comparação'}</div></div><div class="cd-kpi"><div class="k">Pedidos faturados ${pln}</div><div class="v">${ords.length}</div><div class="n">${ords.length?'ticket médio '+brl(tot/ords.length):'sem pedidos no período'}</div></div><div class="cd-kpi"><div class="k">Último faturamento</div><div class="v">${esc(lastTxt)}</div><div class="n">${lastTxt==='—'?'sem histórico':brl2(d.lastV)}</div></div></div>
@@ -1340,20 +1363,42 @@ ${tot?`  <section class="cd-sec"><div class="cd-head"><h3>Por dimensão <small>$
 
 /* classificação comercial: popover com a política de classes */
 const CLS=[['S','Acima de R$ 180.000','12%','10%'],['A','R$ 120.000 a R$ 179.999','10%','8%'],['B','R$ 60.000 a R$ 119.999','8%','7%'],['C','Abaixo de R$ 60.000','—','—']];
-function closeCls(){const p=document.querySelector('.cpol');if(p)p.remove();const b=document.getElementById('cdCls');if(b)b.setAttribute('aria-expanded','false')}
+function credPill(d,x){
+  const sh=x.g?'<span class="cd-note">Limite compartilhado com o grupo, posição do último diário.</span>':'';
+  if(d.lim&&d.used>d.lim)return `<span class="cd-pill bad"><i class="ph ph-warning-circle" aria-hidden="true"></i>Limite de ${brl(d.lim)} estourado em ${brl(d.used)}</span>${sh}`;
+  if(d.lim&&d.used>=d.lim)return `<span class="cd-pill warn"><i class="ph ph-warning" aria-hidden="true"></i>Limite de ${brl(d.lim)} atingido</span>${sh}`;
+  return `<span class="cd-pill">Crédito desta loja: ${esc(d.cred)}</span>`}
+const grpBase=x=>x.n.replace(/\s+(LTDA|ME|EIRELI|S\.?A\.?|CIA).*$/,'');
+function netData(x,d){const g=grpData(x).slice(1),m=d.m.slice(),orders=d.orders.slice();
+  g.forEach((o,k)=>{const r=rngf(x.id*53+k*17+5),f=.3+r()*.9;
+    for(let i=0;i<24;i++){const own=d.m[i],add=own?Math.round(own*f*(.7+r()*.6)):(r()<.35?Math.round(Math.max(x.v,3000)/3*f*(.4+r())):0);m[i]+=add;
+      if(add&&i>=12)orders.push({d:new Date(2025+Math.floor(i/12),i%12,1+Math.floor(r()*(i===23?11:27))),v:add,pd:20000+Math.floor(r()*79999),nf:2000+Math.floor(r()*97999)})}});
+  orders.sort((a,b)=>b.d-a.d);return Object.assign({},d,{m,orders})}
+function closeCls(){const p=document.querySelector('.cpol');if(p)p.remove();['cdCls','cdGrp'].forEach(i=>{const b=document.getElementById(i);if(b)b.setAttribute('aria-expanded','false')})}
+function cgPop(btn){
+  const had=document.querySelector('.cpol.cgrp');closeCls();if(had)return;
+  const x=CD.x,g=grpData(x),r=rngf(x.id*11+1),cons=CONSULTORES[x.cons]||'—';
+  const pop=document.createElement('div');pop.className='cpol cgrp';pop.setAttribute('role','dialog');pop.setAttribute('aria-label','Empresas do grupo');
+  pop.innerHTML=`<h4><i class="ph ph-buildings" aria-hidden="true"></i>Empresas do grupo</h4><p>${g.length} empresas, filiais da mesma raiz</p><ul>${g.map((o,k)=>{const dt=o.me?(x.last&&x.last!=='—'?x.last:'—'):new Date(2025+Math.floor(r()*2),Math.floor(r()*12),1+Math.floor(r()*27)).toLocaleDateString('pt-BR');const st=o.me?stLabel(x):'Ativo';
+    return `<li class="${o.me?'me':''}"><div class="l1"><b>${esc(o.n)}</b><em>${o.me?'este':'filial'}</em></div><div class="l2"><span class="mono">${o.cnpj}</span><span>${esc(o.c[0])}/${o.c[1]}</span></div><div class="l3"><span class="${/^Ativo/.test(st)?'ok':''}">${esc(st)}</span><span>última ${esc(dt)}</span><span>${esc(cons)}</span></div></li>`}).join('')}</ul><div class="ex">Dados de exemplo</div>`;
+  $('#cdlg').appendChild(pop);btn.setAttribute('aria-expanded','true');
+  const rc=btn.getBoundingClientRect();
+  pop.style.left=Math.max(12,Math.min(rc.left,innerWidth-pop.offsetWidth-12))+'px';
+  pop.style.top=(rc.bottom+6+pop.offsetHeight>innerHeight-8?Math.max(8,rc.top-6-pop.offsetHeight):rc.bottom+6)+'px';
+}
 function clsPop(btn){
-  if(document.querySelector('.cpol')){closeCls();return}
+  const had=document.querySelector('.cpol.ccls');closeCls();if(had)return;
   const d=CD.d,rev=d.m.slice(12).reduce((a,b)=>a+b,0),me=rev>180000?'S':rev>=120000?'A':rev>=60000?'B':'C';
   const row=CLS.find(r=>r[0]===me);
-  const pop=document.createElement('div');pop.className='cpol';pop.setAttribute('role','dialog');pop.setAttribute('aria-label','Política comercial, classificação');
+  const pop=document.createElement('div');pop.className='cpol ccls';pop.setAttribute('role','dialog');pop.setAttribute('aria-label','Política comercial, classificação');
   pop.innerHTML=`<h4>Política comercial: classificação</h4><p>Faturou <b>${brl(rev)}</b> nos últimos 12 meses.</p><table><thead><tr><th>Classe</th><th>Faturamento em 12 meses</th><th>Escala</th><th>Extra</th></tr></thead><tbody>${CLS.map(r=>`<tr${r[0]===me?' class="me"':''}><td><span class="cl" data-c="${r[0]}">${r[0]}</span>${r[0]===me?'<small>este cliente</small>':''}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join('')}</tbody></table><p class="nt">${me==='C'?'Classe C: cliente padrão, sem benefício pré-aprovado.':`Classe ${me}: cliente com benefício pré-aprovado, escala de ${row[2]} e extra de ${row[3]}.`} Soma o faturamento de todas as lojas do grupo econômico. Calculado em ${REF.toLocaleDateString('pt-BR')}.</p>`;
   $('#cdlg').appendChild(pop);btn.setAttribute('aria-expanded','true');
   const r=btn.getBoundingClientRect();
   pop.style.left=Math.max(12,Math.min(r.left,innerWidth-pop.offsetWidth-12))+'px';
   pop.style.top=(r.bottom+6+pop.offsetHeight>innerHeight-8?Math.max(8,r.top-6-pop.offsetHeight):r.bottom+6)+'px';
 }
-document.addEventListener('pointerdown',e=>{const p=document.querySelector('.cpol');if(p&&!p.contains(e.target)&&!e.target.closest('#cdCls'))closeCls()},true);
-$('#cdlg').addEventListener('cancel',e=>{if(document.querySelector('.cpop.per')){e.preventDefault();document.querySelector('.cpop.per').remove();const b=document.getElementById('cdP');if(b){b.setAttribute('aria-expanded','false');b.focus()}return}if(document.querySelector('.cpol')){e.preventDefault();closeCls();const b=document.getElementById('cdCls');if(b)b.focus()}});
+document.addEventListener('pointerdown',e=>{const p=document.querySelector('.cpol');if(p&&!p.contains(e.target)&&!e.target.closest('#cdCls,#cdGrp'))closeCls()},true);
+$('#cdlg').addEventListener('cancel',e=>{if(document.querySelector('.cpop.per')){e.preventDefault();document.querySelector('.cpop.per').remove();const b=document.getElementById('cdP');if(b){b.setAttribute('aria-expanded','false');b.focus()}return}if(document.querySelector('.cpol')){e.preventDefault();const b=document.querySelector('#cdCls[aria-expanded=true],#cdGrp[aria-expanded=true]');closeCls();if(b)b.focus()}});
 $('#cdlg').addEventListener('close',closeCls);
 
 const fdt=d=>d.toLocaleDateString('pt-BR');
@@ -1443,6 +1488,8 @@ function perPop(btn){
     if(t.id==='cdCopy'){const x=CD.x,tot=CD.tot;const txt=`${x.n}\n${x.city}/${x.uf}${x.cod!=='novo'?', cód. '+x.cod:''}\nSituação: ${stLabel(x)} (${stLong(x)})\nFaturado ${(CD.e===23?'nos ':'de ')+perLbl()}: ${brl(tot)}\nÚltimo faturamento: ${x.last}`;try{navigator.clipboard.writeText(txt).then(()=>toast('Resumo copiado'),()=>toast('Não foi possível copiar'))}catch(_){toast('Não foi possível copiar')}return}
     if(t.id==='cdPdf'){closeCls();dlg.close();dlg.show();document.body.classList.add('pcd');const done=()=>{document.body.classList.remove('pcd');removeEventListener('afterprint',done);if(dlg.open)dlg.close();dlg.showModal()};addEventListener('afterprint',done);try{print()}catch(_){done();toast('Não foi possível abrir a impressão')}return}
     if(t.id==='cdCls'){clsPop(t);return}
+    if(t.id==='cdGrp'){cgPop(t);return}
+    if(t.id==='cdNet'){CD.rede=!CD.rede;closeCls();cdRender();refocus('#cdNet');return}
     if(t.id==='cdRota'){const id=CD.x.id;S.route.has(id)?S.route.delete(id):S.route.add(id);render();cdRender();refocus('#cdRota');return}
     let sel=null;
     if(t.dataset.view){CD.view=t.dataset.view;sel=`[data-view="${t.dataset.view}"]`}
