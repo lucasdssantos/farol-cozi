@@ -245,7 +245,8 @@ dialog.cd::backdrop{background:rgba(42,24,16,.5)}
 .cd-scroll{flex:1;min-height:0;overflow-y:auto;padding:var(--s-4) var(--s-5) var(--s-5);display:grid;gap:var(--s-5)}
 .cd-per{display:flex;align-items:center;gap:var(--s-3);flex-wrap:wrap;font-size:12px;color:var(--mute)}
 .cd-per button.btn{height:32px;font-size:12px;gap:8px}
-.cpop.per{max-width:none;padding:0;overflow:hidden}
+.cpop.per{max-width:none;padding:0;overflow:visible}
+.cpop.per .pfo{border-radius:0 0 var(--r-sm) var(--r-sm)}
 .cpop.per .pm{display:grid;grid-template-columns:164px 1fr}
 .cpop.per .pa{padding:12px 10px;border-right:1px solid var(--line-soft);display:flex;flex-direction:column;gap:4px;align-content:start}
 .cpop.per .pl{display:block;font-size:11.5px;font-weight:500;color:var(--mute);margin:0 0 2px}
@@ -258,8 +259,17 @@ dialog.cd::backdrop{background:rgba(42,24,16,.5)}
 .prl{display:grid;grid-template-columns:54px 1fr;gap:6px}
 .cpop.per .prl input{width:100%;flex:none;text-align:left;padding:0 8px;-moz-appearance:textfield}
 .prl input::-webkit-outer-spin-button,.prl input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
-.cpop.per .prl select{height:34px;min-width:0;border:1px solid var(--line);border-radius:var(--r-ctl);background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' fill='none' stroke='%236f6159' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 1l4 4 4-4'/%3E%3C/svg%3E") no-repeat right 9px center;padding:0 24px 0 8px;font:inherit;font-size:13px;color:var(--ink);appearance:none;-webkit-appearance:none;cursor:pointer}
-.cpop.per .prl select:focus-visible{outline:2px solid var(--red);outline-offset:-1px}
+.prl{position:relative}
+.cpop.per .unit{display:flex;align-items:center;justify-content:space-between;gap:6px;height:34px;min-width:0;border:1px solid var(--line);border-radius:var(--r-ctl);background:var(--bg);padding:0 8px 0 10px;font:inherit;font-size:13px;color:var(--ink);cursor:pointer}
+.cpop.per .unit i{font-size:13px;color:var(--mute)}
+.cpop.per .unit:hover,.cpop.per .unit[aria-expanded=true]{background:var(--muted-bg);border-color:var(--line-strong)}
+.cpop.per .unit:focus-visible{outline:2px solid var(--red);outline-offset:-1px}
+.umenu{position:absolute;z-index:5;left:60px;right:0;bottom:calc(100% + 4px);margin:0;padding:4px;list-style:none;background:var(--card);border:1px solid var(--line-strong);border-radius:var(--r-sm);box-shadow:0 10px 30px rgba(42,31,27,.18)}
+.umenu[hidden]{display:none}
+.umenu li{display:flex;align-items:center;gap:8px;padding:8px 8px;border-radius:6px;font-size:13px;cursor:pointer;color:var(--ink)}
+.umenu li:hover,.umenu li:focus-visible{background:var(--muted-bg);outline:none}
+.umenu li .ck{width:14px;color:var(--red);font-size:14px;visibility:hidden;display:inline-flex}
+.umenu li[aria-selected=true] .ck{visibility:visible}
 .cpop.per input[type=number],.cpop.per input[type=date]{height:34px;min-width:0;border:1px solid var(--line);border-radius:var(--r-ctl);background:var(--bg);padding:0 8px;font:inherit;font-size:13px;color:var(--ink)}
 .cpop.per input:focus-visible{outline:2px solid var(--red);outline-offset:-1px}
 .cpop.per input[type=date]::-webkit-calendar-picker-indicator{display:none}
@@ -1369,14 +1379,14 @@ function perPop(btn){
   const st={mode:CD.pm,rel:CD.rel||{n:12,u:'meses'},a:new Date(CD.from),b:new Date(CD.to),pick:false,hv:null,vm:new Date(CD.to.getFullYear(),CD.to.getMonth(),1)};
   const d=document.createElement('div');d.className='cpop per';d.setAttribute('role','dialog');d.setAttribute('aria-label','Escolher período');
   d.innerHTML=`<div class="pm"><div class="pa"><span class="pl">Períodos rápidos</span><div id="ppre" role="group" aria-label="Períodos rápidos">${PRE.map(([l,n,u])=>`<button type="button" class="pq" data-n="${n}" data-u="${u}">${l}</button>`).join('')}<button type="button" class="pq" data-t="1">Tudo</button></div>
-<span class="pl pl2">Últimos</span><div class="prl"><input type="number" id="pnN" min="1" max="999" inputmode="numeric" aria-label="Quantidade"><select id="pnU" aria-label="Unidade"><option value="dias">dias</option><option value="meses">meses</option></select></div></div>
+<span class="pl pl2">Últimos</span><div class="prl"><input type="number" id="pnN" min="1" max="999" inputmode="numeric" aria-label="Quantidade"><button type="button" class="unit" id="pnU" aria-haspopup="listbox" aria-expanded="false" aria-label="Unidade"><span></span><i class="ph ph-caret-down" aria-hidden="true"></i></button><ul class="umenu" role="listbox" aria-label="Unidade" hidden>${['dias','meses'].map(u=>`<li role="option" tabindex="-1" data-u="${u}"><span class="ck"><i class="ph ph-check" aria-hidden="true"></i></span>${u}</li>`).join('')}</ul></div></div>
    <div class="pb"><div class="pdt"><label>De<input type="date" id="pdF" min="${isoD(MINd)}" max="${isoD(TODAY)}"></label><label>Até<input type="date" id="pdT" min="${isoD(MINd)}" max="${isoD(TODAY)}"></label></div>
     <div class="pnv"><button type="button" class="ib" id="pPrev" aria-label="Mês anterior"><i class="ph ph-caret-left" aria-hidden="true"></i></button><strong id="pMon" aria-live="polite"></strong><button type="button" class="ib" id="pNext" aria-label="Próximo mês"><i class="ph ph-caret-right" aria-hidden="true"></i></button></div>
     <div class="pcal" id="pcal" role="grid"></div></div></div>
    <div class="pfo"><div><span class="pl">Período selecionado</span><strong id="pSum"></strong></div><button type="button" class="btn pri" id="pfA">Aplicar</button></div>`;
   $('#cdlg').appendChild(d);btn.setAttribute('aria-expanded','true');
   const r=btn.getBoundingClientRect(),W=Math.min(500,innerWidth-16);d.style.width=W+'px';d.style.left=Math.max(8,Math.min(r.left,innerWidth-W-8))+'px';d.style.top=(r.bottom+6)+'px';
-  const q=sel=>d.querySelector(sel),nI=q('#pnN'),uI=q('#pnU'),f=q('#pdF'),t=q('#pdT'),cal=q('#pcal'),ap=q('#pfA');
+  const q=sel=>d.querySelector(sel),nI=q('#pnN'),uI=q('#pnU'),um=q('.umenu'),f=q('#pdF'),t=q('#pdT'),cal=q('#pcal'),ap=q('#pfA');
   const sameD=(x,y)=>x&&y&&isoD(x)===isoD(y);
   const valid=()=>st.mode==='tudo'||(st.a&&st.b&&st.a<=st.b&&st.a>=MINd&&st.b<=TODAY);
   const monthName=dt=>{const m=dt.toLocaleDateString('pt-BR',{month:'long'});return m[0].toUpperCase()+m.slice(1)+' de '+dt.getFullYear()};
@@ -1385,7 +1395,7 @@ function perPop(btn){
     const act=st.mode==='tudo'?'tudo':st.mode==='rel'?st.rel.n+st.rel.u:'';
     d.querySelectorAll('.pq').forEach(b=>{const on=b.dataset.t?act==='tudo':(+b.dataset.n+b.dataset.u===act);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
     nI.value=st.mode==='rel'?st.rel.n:'';nI.placeholder=String(st.rel.n);
-    uI.value=st.rel.u;
+    uI.firstChild.textContent=st.rel.u;um.querySelectorAll('li').forEach(l=>l.setAttribute('aria-selected',l.dataset.u===st.rel.u));
     f.value=st.a?isoD(st.a):'';t.value=st.b&&!st.pick?isoD(st.b):(st.pick?'':(st.b?isoD(st.b):''));
     const ra=st.pick&&st.hv?[st.a,st.hv].sort((x,y)=>x-y):[st.a,st.b];
     q('#pMon').textContent=monthName(st.vm);
@@ -1404,6 +1414,9 @@ function perPop(btn){
   const commit=()=>{if(!valid())return;if(st.mode==='rel')perSet('rel',st.rel);else if(st.mode==='tudo')perSet('tudo');else perSet('custom',null,st.a,st.b);shut();cdRender();const b=$('#cdP');if(b)b.focus({preventScroll:true})};
   const pickDay=dt=>{st.mode='custom';if(!st.pick){st.a=dt;st.b=null;st.pick=true;st.hv=null}else{const a=st.a;st.a=dt<a?dt:a;st.b=dt<a?a:dt;st.pick=false;st.hv=null}};
   d.addEventListener('click',e=>{e.stopPropagation();
+    const ul=e.target.closest('.umenu li');if(ul){uPick(ul.dataset.u);return}
+    if(e.target.closest('#pnU')){uOpen(um.hidden);return}
+    if(!um.hidden)uOpen(false);
     const pq=e.target.closest('.pq');if(pq){if(pq.dataset.t){st.mode='tudo';st.a=new Date(MINd);st.b=new Date(TODAY);st.pick=false;st.vm=new Date(TODAY.getFullYear(),TODAY.getMonth(),1)}else setRel(+pq.dataset.n,pq.dataset.u);sync();commit();return}
     const dy=e.target.closest('.dy');if(dy){const dt=parseD(dy.dataset.d);pickDay(dt);if(dt.getMonth()!==st.vm.getMonth()){st.vm=new Date(dt.getFullYear(),dt.getMonth(),1)}focusIso=dy.dataset.d;sync();return}
     if(e.target.closest('#pPrev')){st.vm=new Date(st.vm.getFullYear(),st.vm.getMonth()-1,1);sync();return}
@@ -1411,7 +1424,15 @@ function perPop(btn){
     if(e.target.closest('#pfA'))commit()});
   d.addEventListener('mouseover',e=>{const dy=e.target.closest('.dy');if(st.pick&&dy&&!dy.disabled){const h=parseD(dy.dataset.d);if(!st.hv||!sameD(st.hv,h)){st.hv=h;cal.querySelectorAll('.dy').forEach(b=>{const dt=parseD(b.dataset.d),[x,y]=[st.a,st.hv].sort((p,q2)=>p-q2);b.classList.toggle('r',dt>x&&dt<y);b.classList.toggle('e',sameD(dt,x)||sameD(dt,y))});}}});
   nI.addEventListener('input',()=>{const n=Math.round(+nI.value);if(n>=1){setRel(Math.min(n,999),st.rel.u);const k=nI.value;sync();nI.value=k}});
-  uI.addEventListener('change',()=>{setRel(Math.max(1,+nI.value||st.rel.n),uI.value);sync()});
+  const uOpen=o=>{um.hidden=!o;uI.setAttribute('aria-expanded',o);if(o){(um.querySelector('[aria-selected=true]')||um.firstChild).focus()}};
+  const uPick=u=>{setRel(Math.max(1,+nI.value||st.rel.n),u);uOpen(false);sync();uI.focus()};
+  uI.addEventListener('keydown',e=>{if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();uOpen(true)}});
+  um.addEventListener('keydown',e=>{const l=[...um.children],i=l.indexOf(e.target.closest('li'));
+    if(e.key==='ArrowDown'){e.preventDefault();l[Math.min(l.length-1,i+1)].focus()}
+    else if(e.key==='ArrowUp'){e.preventDefault();l[Math.max(0,i-1)].focus()}
+    else if(e.key==='Enter'||e.key===' '){e.preventDefault();uPick(e.target.closest('li').dataset.u)}
+    else if(e.key==='Escape'){e.preventDefault();e.stopPropagation();uOpen(false);uI.focus()}
+    else if(e.key==='Tab'){uOpen(false)}});
   nI.addEventListener('blur',()=>{if(st.mode==='rel')nI.value=st.rel.n});
   const dIn=()=>{const a=parseD(f.value),b=parseD(t.value);if(a&&b){st.mode='custom';st.pick=false;st.a=a;st.b=b;st.vm=new Date(b.getFullYear(),b.getMonth(),1);const k=document.activeElement;sync();k&&k.focus&&k.focus({preventScroll:true})}else{ap.disabled=true}};
   f.addEventListener('change',dIn);t.addEventListener('change',dIn);
