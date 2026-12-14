@@ -922,7 +922,7 @@ function openMenu(btn){
   });
   d.addEventListener('click',ev=>{
     const a=ev.target.dataset.a;if(!a)return;
-    if(a==='ver')toast('Abrindo ficha de '+x.n.toLowerCase());
+    if(a==='ver'){closeMenu();cdOpen(x.id);return}
     if(a==='copiar'){try{navigator.clipboard.writeText(x.cod).then(()=>toast('Código '+x.cod+' copiado'),()=>toast('Código: '+x.cod))}catch(_){toast('Código: '+x.cod)}}
     if(a==='afastar'){closeMenu(true);toast('Afastamento solicitado para '+x.n.toLowerCase());return}
     closeMenu(true);
