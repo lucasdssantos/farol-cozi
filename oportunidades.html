@@ -443,6 +443,18 @@ td .tag,.rc .tag{cursor:default;user-select:text}
 .routebar .cl{background:var(--on-dark-soft);color:var(--on-accent)}
 dialog{border:0;border-radius:var(--r-md);padding:0;width:min(440px,calc(100% - 32px));box-shadow:0 20px 60px rgba(0,0,0,.3)}
 dialog::backdrop{background:rgba(30,10,10,.45)}
+dialog.idlg{width:min(560px,calc(100% - 32px));max-height:min(88vh,760px);color:var(--ink);background:var(--card);display:none;flex-direction:column;overflow:hidden}
+dialog.idlg[open]{display:flex}
+.idlg .dh{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:16px}
+.idlg .ib{padding:var(--s-4);overflow:auto;display:grid;gap:var(--s-4);font-size:13px;line-height:1.5;color:var(--ink-2)}
+.idlg .ib p{margin:0}.idlg .ib strong{color:var(--ink)}
+.idlg .ol{display:grid;gap:12px;margin:0;padding:0;list-style:none}
+.idlg .ol li{display:grid;grid-template-columns:150px 1fr;gap:12px;align-items:start}
+.idlg .ol .tag{justify-self:start}
+.idlg .note{background:var(--muted-bg);border-radius:var(--r-sm);padding:12px 14px;display:grid;gap:6px}
+.idlg .note h3{margin:0;font-size:13px;color:var(--ink)}
+@media(max-width:560px){.idlg .ol li{grid-template-columns:1fr;gap:4px}}
+
 .dh{margin:0;padding:var(--s-3) var(--s-4);border-bottom:1px solid var(--line);font-weight:700;font-size:15px}
 .dl{margin:0;padding:6px 0;list-style:none;max-height:320px;overflow:auto;overscroll-behavior:contain;counter-reset:n}
 .dl li{display:flex;gap:10px;padding:8px 16px;align-items:center;font-size:12px;counter-increment:n}
@@ -572,7 +584,7 @@ html,body,.app,.scroll,#main{height:auto!important;overflow:visible!important;ba
             <thead><tr>
               <th scope="col" aria-sort="none" class="c-emp"><button data-s="n">Empresa</button></th>
               <th scope="col" class="c-st">Status</th>
-              <th scope="col" class="c-opp"><span class="thl">Oportunidade <button type="button" class="info" aria-label="Sobre a classificação de oportunidade: sugerida pelo Farol" title="Classificação sugerida pelo Farol"><i class="ph ph-info" aria-hidden="true"></i></button></span></th>
+              <th scope="col" class="c-opp"><span class="thl">Oportunidade <button type="button" class="info" aria-label="Entender as oportunidades" aria-haspopup="dialog" title="Como funcionam as oportunidades"><i class="ph ph-info" aria-hidden="true"></i></button></span></th>
               <th scope="col" aria-sort="none" class="c-why"><button data-s="why">Por que agora <span class="ar" data-a="why"></span></button></th>
               <th scope="col" class="c-last" aria-sort="none"><button data-s="last">Última compra <span class="ar" data-a="last"></span></button></th>
               <th scope="col" class="c-v" aria-sort="none"><button data-s="v">Compras 180d <span class="ar" data-a="v"></span></button></th>
@@ -601,6 +613,18 @@ html,body,.app,.scroll,#main{height:auto!important;overflow:visible!important;ba
 <div class="scrim" id="scrim" hidden></div>
 
 <dialog id="dlg" aria-labelledby="dlT"><h2 class="dh" id="dlT">Rota de visitas</h2><ol class="dl" id="dl"></ol><div class="df"><button class="btn" id="dlCopy">Copiar roteiro</button><button class="btn" id="dlX">Fechar</button></div></dialog>
+<dialog id="idlg" class="idlg" aria-labelledby="idT"><h2 class="dh" id="idT">Sobre as oportunidades</h2><div class="ib">
+<p>A oportunidade é a <strong>ação comercial</strong> sugerida para o cliente, de acordo com a chance de ele comprar de novo. É diferente da <strong>Situação</strong> (Ativo ou Inativo), que só olha há quanto tempo ele não compra.</p>
+<ul class="ol">
+<li><span class="tag t-Priorizar">Priorizar</span><span>Cliente ativo no ponto de recompra, ou que passou do ritmo e tem boa chance de voltar. Momento ideal de contato.</span></li>
+<li><span class="tag t-Acompanhar">Acompanhar</span><span>Cliente ativo que ainda não chegou ao ponto de recompra, ou que passou do ritmo com chance menor de comprar.</span></li>
+<li><span class="tag t-Retomada">Retomada provável</span><span>Cliente inativo com boa chance de voltar a comprar. Vale insistir.</span></li>
+<li><span class="tag t-Reativar">Reativar</span><span>Cliente inativo que esfriou. Exige um esforço de reconquista.</span></li>
+<li><span class="tag t-Comprou">Comprou recentemente</span><span>Já comprou depois da data prevista. Previsão cumprida, sem urgência.</span></li>
+</ul>
+<div class="note"><h3>Sobre o ritmo de compra</h3><p>O ritmo é o intervalo habitual entre as compras do cliente. Passar do ritmo é um fato histórico, não uma data prevista: a previsão pode errar por volta de dois meses e, em boa parte dos casos, o cliente já comprou depois dela.</p><p>A contagem vale a partir da última compra <strong>nesta loja</strong>. A coluna "Última compra" mostra a do <strong>grupo</strong>, por isso as duas podem não bater quando outra filial comprou.</p></div>
+<p>Use como <strong>lista de prioridade</strong>, não como agenda: a previsão acerta bem em <strong>quem mexer</strong>, mas não na data exata.</p>
+</div><div class="df"><button class="btn" id="idX" type="button">Entendi</button></div></dialog>
 <dialog id="cdlg" class="cd" aria-labelledby="cdT"><div id="cdBody"></div></dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -1197,6 +1221,10 @@ document.fonts.load('16px Phosphor').then(f=>{if(!f.length)document.documentElem
   document.addEventListener('keydown',e=>{if(e.key==='Escape')hide()});
   addEventListener('scroll',hide,true);addEventListener('resize',hide);
 })();
+
+$('#idlg').addEventListener('click',e=>{if(e.target===e.currentTarget)e.currentTarget.close()});
+$('#idX').onclick=()=>$('#idlg').close();
+document.querySelector('th .info').addEventListener('click',e=>{e.stopPropagation();$('#idlg').showModal()});
 </script>
 </body>
 </html>
