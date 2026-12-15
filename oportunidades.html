@@ -1648,7 +1648,7 @@ document.fonts.load('16px Phosphor').then(f=>{if(!f.length)document.documentElem
     if(el.closest('.side:not(.rail)'))return; // menu aberto: o rótulo já está visível
     if(cur===el&&tip.classList.contains('on'))return;
     hide();cur=el;
-    timer=setTimeout(()=>{raise(tip);tip.textContent=t;tip.classList.toggle('long',t.length>60);tip.classList.toggle('def',el.dataset.tipk==='def');place(el);tip.classList.add('on')},delay);
+    timer=setTimeout(()=>{raise(tip);tip.textContent=t;tip.classList.toggle('long',t.length>60);tip.classList.toggle('def',el.dataset.tipk==='def'||t.length>45);place(el);tip.classList.add('on')},delay);
   };
   document.addEventListener('pointerover',e=>{if(e.pointerType==='touch')return;const el=find(e.target);if(!el){hide();return}if(el!==cur)show(el,350)});
   document.addEventListener('pointerout',e=>{if(cur&&!cur.contains(e.relatedTarget))hide()});
