@@ -416,8 +416,8 @@ html.no-icons .cd-chart .mk .g{display:none}
 html.no-icons .cd-dh>.ph,html.no-icons .cd-oh>.ph{display:block;visibility:hidden}
 .cd-oh .l2{grid-column:1;font-size:11px;color:var(--mute);padding-left:112px}
 .cd-oh>i{grid-column:2;grid-row:1/3;color:var(--mute);font-size:14px}
-.cd-oh .dt{width:100px;color:var(--mute);font-variant-numeric:tabular-nums}
-.cd-oh .nm{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:11px;color:var(--ink-2)}
+.cd-oh .dt{width:100px;color:var(--ink-2);font-size:13px;font-variant-numeric:tabular-nums}
+.cd-oh .nm{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:11px;color:var(--mute)}
 .cd-oh b{font-size:14px;font-variant-numeric:tabular-nums}
 .cd-oh .it{color:var(--mute)}
 .cd-oh .bd{padding:1px 8px;border-radius:99px;border:1px solid #b7e4c6;background:#eaf8ef;color:#14532d;font-size:11px;font-weight:600}
@@ -438,6 +438,7 @@ html.no-icons .cd-dh>.ph,html.no-icons .cd-oh>.ph{display:block;visibility:hidde
 .cd-ct .v{display:block;font-size:14px;font-weight:600;color:var(--dv-1);font-variant-numeric:tabular-nums}
 .cd-ct .d{display:block;margin-top:2px;font-weight:500;color:var(--mute)}
 .cd-ct .d i{font-size:12px;vertical-align:-1px}
+.cd-ml small .c{color:var(--ink);font-weight:600}
 .cd-ml small i{font-size:10px;vertical-align:-1px;color:var(--mute)}
 .cd-ct .d.up{color:#16a34a}.cd-ct .d.dn{color:#dc2626}
 @media(prefers-reduced-motion:reduce){.cd-ct,.cd-chart .hb{transition:none}}
@@ -539,7 +540,7 @@ th.c-last{min-width:120px;width:120px}
 th.c-v{min-width:110px;width:110px}
 th.c-rota{min-width:84px;width:84px}
 th.c-more{min-width:52px;width:52px}
-th{font-size:13px;color:var(--mute);font-weight:500;text-align:left;padding:var(--s-3) var(--s-4);white-space:nowrap}
+th{font-size:12px;color:var(--mute);font-weight:600;text-align:left;padding:var(--s-3) var(--s-4);white-space:nowrap}
 th button{border:0;background:none;padding:4px 2px;margin-left:-2px;min-height:24px;font:inherit;color:inherit;display:inline-flex;gap:3px;align-items:center}
 th button:hover{color:var(--ink)}
 th.r,td.r{text-align:right}
@@ -547,7 +548,7 @@ th.r button{margin-left:0;margin-right:-2px}
 .thl{display:inline-flex;align-items:center;gap:2px;min-height:24px}
 td{padding:var(--s-3) var(--s-4);border-bottom:1px solid var(--line-soft);vertical-align:middle}
 tbody tr:hover{background:var(--row-hover)}
-.emp .en{border:0;background:none;padding:0;font-family:inherit;text-align:left;cursor:pointer;display:block;font-size:13px;font-weight:500;color:var(--ink);text-transform:uppercase;letter-spacing:.01em;overflow-wrap:anywhere}
+.emp .en{border:0;background:none;padding:0;font-family:inherit;text-align:left;cursor:pointer;display:block;font-size:13px;font-weight:600;color:var(--ink);text-transform:uppercase;letter-spacing:.01em;overflow-wrap:anywhere}
 .emp .en:hover{color:var(--red);text-decoration:underline;text-underline-offset:3px}
 .emp{position:relative;min-width:0;max-width:310px}
 .rc .emp{max-width:none}
@@ -1454,7 +1455,7 @@ function cdRender(keep){
     if(g1!==null&&g2!==null)insYoy=`<div class="cd-ins"><i class="ph ph-buildings" aria-hidden="true"></i><span>Contra ${REF.getFullYear()-1}, esta empresa <b>${sg(g1)}</b> e a rede <b>${sg(g2)}</b>${g1>=g2?', desempenho melhor que o da rede':', desempenho abaixo do da rede'}. Participação na rede: <b>${Math.round(s25)}%</b> em ${REF.getFullYear()-1} e <b>${Math.round(s26)}%</b> em ${REF.getFullYear()}.</span></div>`}
   const yoy=!anyYoy?`<div class="cd-rows">${rYoy}</div>`:
   `<div class="cd-yoy"><div class="cmp"><div class="cd-sub">Acumulado jan–${MES[cm-1].toLowerCase()}</div><div class="cd-cc"><div class="cd-kpi"><div class="k">${REF.getFullYear()}</div><div class="v">${brl(a26)}</div></div><div class="cd-kpi mut"><div class="k">${REF.getFullYear()-1} · mesmo período</div><div class="v">${brl(a25)}</div></div></div><div class="cd-sum">${sumTxt}</div>${line}</div>
-  <div class="mm"><div class="cd-leg"><span>Mês a mês</span><span><i class="y25"></i>${REF.getFullYear()-1}</span><span><i class="y26"></i>${REF.getFullYear()}</span></div><ul class="cd-ml">${MES.map((mn,i)=>{const a=d.m[i],b=i>cm?null:d.m[12+i];return `<li><span class="mn">${mn}</span><span class="bb">${a?`<span class="b25" style="width:${bw(a)}%"></span>`:''}${b?`<span class="b26" style="width:${bw(b)}%"></span>`:''}<small>${fkm(a)} <i class="ph ph-arrow-right" aria-hidden="true"></i> ${b===null?'—':fkm(b)}${i===cm?' (parcial)':''}</small></span><span class="vr">${i<cm?fv(b,a):'<span class="nu">—</span>'}</span></li>`}).join('')}</ul></div></div>`;
+  <div class="mm"><div class="cd-leg"><span>Mês a mês</span><span><i class="y25"></i>${REF.getFullYear()-1}</span><span><i class="y26"></i>${REF.getFullYear()}</span></div><ul class="cd-ml">${MES.map((mn,i)=>{const a=d.m[i],b=i>cm?null:d.m[12+i];return `<li><span class="mn">${mn}</span><span class="bb">${a?`<span class="b25" style="width:${bw(a)}%"></span>`:''}${b?`<span class="b26" style="width:${bw(b)}%"></span>`:''}<small><span class="p">${fkm(a)}</span> <i class="ph ph-arrow-right" aria-hidden="true"></i> <span class="c">${b===null?'—':fkm(b)}${i===cm?' (parcial)':''}</span></small></span><span class="vr">${i<cm?fv(b,a):'<span class="nu">—</span>'}</span></li>`}).join('')}</ul></div></div>`;
   // pedidos
   const shown=ords.slice(0,8);
   const DSC=['3,0','3,0','5,0','2,0'];
