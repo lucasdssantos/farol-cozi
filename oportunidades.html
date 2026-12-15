@@ -2096,7 +2096,7 @@ const REQ=new Set();
     if(!has)m='<div class="afm"><div class="afmh"><h3>Dados de mercado</h3></div><div class="afe"><i class="ph ph-info" aria-hidden="true"></i>Sem dados de mercado para este cliente.</div></div>';
     else{const d=mkData(x);
       m=(d.dias<=90?`<div class="afw" role="alert"><i class="ph ph-warning" aria-hidden="true"></i><div><strong>O cliente continua comprando no mercado!</strong><span>A última compra foi há ${d.dias} ${d.dias===1?'dia':'dias'}. Confirme o motivo antes de solicitar o afastamento.</span></div></div>`:'')+
-      `<div class="afm"><div class="afmh"><h3>Dados de mercado</h3>${x.conc?'<div class="afc"><i class="ph ph-circle-alert" aria-hidden="true"></i>Compra de concorrentes diretos</div>':''}</div>
+      `<div class="afm"><div class="afmh"><h3>Dados de mercado</h3>${(x.conc||d.dias<=90)?'<div class="afc"><i class="ph ph-circle-alert" aria-hidden="true"></i>Compra de concorrentes diretos</div>':''}</div>
       <div class="afs"><div><span>Compras nos últimos 12 meses</span><b>${d.vol.toLocaleString('pt-BR',{style:'currency',currency:'BRL'})}</b></div><div><span>Indústrias fornecedoras</span><b>${d.ind}</b></div><div><span>Última compra</span><b>${d.lastD.toLocaleDateString('pt-BR')}</b></div></div></div>`}
     B.innerHTML=`<p>${pr?'Ao aprovar, o cliente sai das listagens de prospect.':'Após a aprovação, o cliente entra na fila e segue visível até a atualização do ERP.'}</p>${m}
     <div class="afsec"><h3 class="afl" id="afLb">Motivo do afastamento<span class="req" aria-hidden="true">*</span><span class="sr">(obrigatório)</span></h3>
