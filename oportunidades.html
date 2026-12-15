@@ -614,9 +614,9 @@ td .tag,.rc .tag{cursor:default;user-select:text}
 .why .l1 .vl{font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
 .why .l1 .dt{font-variant-numeric:tabular-nums;flex:none}
 .why .l2{font-size:13px;font-weight:600;color:var(--ink-2);white-space:nowrap}
-.why .l2.sv-pr{color:var(--green);display:flex;align-items:center;gap:5px}
+.why .l2.sv-pr{color:#138061;display:flex;align-items:center;gap:5px}
 .why .l2.nil{color:var(--mute);font-weight:400}
-.why .l2.sv-md{color:#8f5a12}
+.why .l2.sv-md{color:#d97706}
 .why .l2.sv-hi{color:#a32626}
 .why .l3{color:var(--mute);opacity:.8;font-size:11px;font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sep{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:8px;row-gap:2px}
@@ -998,13 +998,12 @@ function whyHtml(x){
   if(x.l3==='sem compra'){sev=dn>=730?'hi':dn>=365?'md':'ok';l2=raw?esc(x.l2):`Sem compra há ${esc(x.l2)}`;if(raw){l3='sem compra';if(S.tab==='acao')sev='hi'}}
   else{
     const cad=+(String(x.l3).match(/(\d+)/)||[])[1],r=cad?dn/cad:0;
-    if(S.tab==='carteira'){
-      if(!cad)return `<div class="why"><div class="l2 nil">—</div></div>`;
-      if(dn<cad){const f=cad-dn,t=f<=0?'hoje':f===1?'amanhã':`em ${f} dias`;return `<div class="why"><div class="l2 sv-pr"><i class="ph ph-calendar-blank" aria-hidden="true"></i>${t}</div><div class="l3">compra prevista</div></div>`}
+    if(S.tab==='carteira'||S.tab==='acao'){
+      if(!cad&&S.tab==='carteira')return `<div class="why"><div class="l2 nil">—</div></div>`;
+      if(cad&&dn<=cad){const f=cad-dn,t=f<=0?'hoje':f===1?'amanhã':`em ${f} dias`;return `<div class="why"><div class="l2 sv-pr"><i class="ph ph-calendar-blank" aria-hidden="true"></i>${t}</div><div class="l3">compra prevista</div></div>`}
     }
     sev=r>=3?'hi':r>=1.2?'md':'ok';l2=esc(x.l2);
     if(cad)l3=raw?`compra a cada ${cad} dias`:`Ritmo habitual: a cada ${cad} dias`;
-    if(S.tab==='acao')sev='hi';
   }
   return `<div class="why">${head}<div class="l2 sv-${sev}">${l2}</div>${l3?`<div class="l3">${l3}</div>`:''}</div>`;
 }
