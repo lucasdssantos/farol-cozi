@@ -109,12 +109,17 @@ button{cursor:pointer;touch-action:manipulation}
 .acct .who{display:flex;flex-direction:column;gap:1px;flex:1;min-width:0;text-align:left}
 .acct .who strong{font-size:13px;font-weight:700;line-height:1.3;color:var(--on-accent);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .acct .who small{font-size:12px;font-weight:400;line-height:1.3;color:var(--side-label);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.acct .chev{margin-left:auto;font-size:15px;color:var(--side-label);transition:transform .2s ease,opacity .15s ease}
 .acct[aria-expanded=true]{background:var(--side-hover)}
-.acct[aria-expanded=true] .chev{transform:rotate(180deg)}
-.side.rail .nav .acct{padding:3px;width:calc(100% - 14px);margin:1px 7px;border-radius:12px}
+.nav .acrow{display:flex;align-items:center;gap:2px;margin:1px 8px}
+.nav .acrow .acct{flex:1;min-width:0;width:auto;margin:0}
+.nav .acrow .sair{flex:none;width:36px;height:36px;margin:0;padding:0;display:grid;place-items:center;border-radius:10px;color:var(--side-label)}
+.nav .acrow .sair:hover{background:var(--side-hover);color:var(--on-accent)}
+.nav .acrow .sair .ph{font-size:18px}
+.side.rail .nav .acrow{flex-direction:column;gap:2px;margin:1px 7px}
+.side.rail .nav .acrow .acct{width:100%;flex:none;padding:3px;margin:0}
+.side.rail .nav .acrow .sair{width:34px;height:34px;border-radius:12px}
+.side.rail .nav .acct{border-radius:12px}
 .side.rail .acct .av{width:28px;height:28px}
-.side.rail .acct .chev{opacity:0}
 .menu.acm{width:248px;padding:6px;border-radius:14px;box-shadow:0 14px 45px rgba(32,32,32,.2);animation:acm-in .16s ease both;z-index:80}
 @keyframes acm-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .menu.acm.r{animation-name:acm-in-r}
@@ -123,9 +128,7 @@ button{cursor:pointer;touch-action:manipulation}
 .acm .hd strong{display:block;font-size:13px;font-weight:700;color:var(--ink)}
 .acm .hd small{display:block;margin-top:3px;font-size:12px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .acm button{min-height:40px;font-weight:600}
-.acm button.out{color:#c0182a;border-top:1px solid var(--line);border-radius:0 0 6px 6px;margin-top:3px;padding-top:10px}
-.acm button.out i{color:#c0182a}
-.acm .vr{padding:8px 10px 4px;font-size:12px;color:var(--mute)}
+.acm .vr{margin-top:3px;padding:10px 10px 6px;border-top:1px solid var(--line);font-size:12px;color:var(--mute)}
 @media(prefers-reduced-motion:reduce){.menu.acm{animation:none}}
 
 /* Main */
@@ -1479,14 +1482,15 @@ const link=(i,t,v,b)=>{const nm=esc(t)+(b?`, ${b} pendente${b>1?'s':''}`:'');con
   return v?`<a href="#${v==='op'?'oportunidades':'afastamentos'}" data-view="${v}" ${v==='op'?'class="on" aria-current="page" ':''}data-ab="${esc(t.slice(0,2))}" aria-label="${nm}" title="${esc(t)}">${inner}</a>`:`<button type="button" data-nav data-ab="${esc(t.slice(0,2))}" aria-label="${nm}" title="${esc(t)}">${inner}</button>`};
 $('#nav').innerHTML = NAV.map(([s,items])=>`<div class="sec">${s}</div>`+items.map(([i,t,on,b])=>link(i,t,on,b)).join('')).join('')
   ;
-$('#nav2').innerHTML = `<button type="button" class="acct kebab" id="acctBtn" aria-haspopup="menu" aria-expanded="false" data-ab="${USER.ini}" aria-label="Conta de ${esc(USER.nome)}" title="${esc(USER.nome)}"><span class="av" aria-hidden="true">${USER.ini}</span><span class="who lb"><strong>${esc(USER.nome)}</strong><small>${esc(USER.papel)}</small></span><i class="ph ph-caret-up chev" aria-hidden="true"></i></button>`;
+$('#nav2').innerHTML = `<div class="acrow"><button type="button" class="acct kebab" id="acctBtn" aria-haspopup="menu" aria-expanded="false" data-ab="${USER.ini}" aria-label="Conta de ${esc(USER.nome)}" title="${esc(USER.nome)}"><span class="av" aria-hidden="true">${USER.ini}</span><span class="who lb"><strong>${esc(USER.nome)}</strong><small>${esc(USER.papel)}</small></span></button><button type="button" class="sair" id="sairBtn" aria-label="Sair" title="Sair"><i class="ph ph-${ic.q}" aria-hidden="true"></i></button></div>`;
+$('#sairBtn').addEventListener('click',()=>toast('Esta é uma réplica: só Oportunidades e Afastamentos estão ativas.'));
 (()=>{
   const b=$('#acctBtn'),open=()=>!!document.querySelector('.menu.acm'),sync=()=>b.setAttribute('aria-expanded',open());
   const shut=ref=>{closeMenu();sync();if(ref)b.focus()};
   const show=kb=>{
     closeMenu();const rail=$('#side').classList.contains('rail');
     const d=document.createElement('div');d.className='menu acm'+(rail?' r':'');d.setAttribute('role','menu');d.setAttribute('aria-label','Opções da conta');
-    d.innerHTML=`<div class="hd"><strong>${esc(USER.nome)}</strong><small>${esc(USER.email)}</small></div>`+ACCT.map(([i,t])=>`<button type="button" role="menuitem" data-r="1"><i class="ph ph-${ic[i]}" aria-hidden="true"></i>${t}</button>`).join('')+`<button type="button" role="menuitem" class="out" data-r="1"><i class="ph ph-${ic.q}" aria-hidden="true"></i>Sair</button><div class="vr">${USER.versao}</div>`;
+    d.innerHTML=`<div class="hd"><strong>${esc(USER.nome)}</strong><small>${esc(USER.email)}</small></div>`+ACCT.map(([i,t])=>`<button type="button" role="menuitem" data-r="1"><i class="ph ph-${ic[i]}" aria-hidden="true"></i>${t}</button>`).join('')+`<div class="vr">${USER.versao}</div>`;
     d.addEventListener('keydown',ev=>{const it=[...d.querySelectorAll('button')],i=it.indexOf(document.activeElement);
       if(ev.key==='ArrowDown'){ev.preventDefault();it[(i+1)%it.length].focus()}else if(ev.key==='ArrowUp'){ev.preventDefault();it[(i-1+it.length)%it.length].focus()}
       else if(ev.key==='Escape'){ev.stopPropagation();shut(true)}else if(ev.key==='Tab')shut()});
@@ -2639,7 +2643,7 @@ const REQ=new Set();
     const t=grab(el);if(!t)return;
     const norm=x=>x.replace(/\s+/g,' ').trim().toLowerCase();
     if(!el.closest('.side.rail')&&norm(t)===norm(el.textContent||'')&&![el,...el.querySelectorAll('*')].some(n=>n.scrollWidth>n.clientWidth+1))return; // já está legível na tela: sem tooltip
-    if(el.closest('.side:not(.rail)'))return; // menu aberto: o rótulo já está visível
+    if(el.closest('.side:not(.rail)')&&!el.matches('.sair'))return; // menu aberto: o rótulo já está visível (o Sair é só ícone)
     if(cur===el&&tip.classList.contains('on'))return;
     hide();cur=el;
     timer=setTimeout(()=>{raise(tip);tip.textContent=t;tip.classList.toggle('long',t.length>60);tip.classList.toggle('def',el.dataset.tipk==='def'||t.length>45);place(el);tip.classList.add('on')},delay);
