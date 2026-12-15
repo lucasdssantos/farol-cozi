@@ -1606,7 +1606,7 @@ document.fonts.load('16px Phosphor').then(f=>{if(!f.length)document.documentElem
   let cur=null,timer=0;
   const grab=el=>{ // move title nativo para data-tip, preservando o nome acessível
     if(el.hasAttribute('title')){const t=el.getAttribute('title');if(t){el.dataset.tip=t;if(!el.hasAttribute('aria-label')&&!el.textContent.trim())el.setAttribute('aria-label',t)}el.removeAttribute('title')}
-    if(!el.dataset.tip&&el.hasAttribute('aria-label')&&!el.textContent.trim().replace(/\s/g,''))el.dataset.tip=el.getAttribute('aria-label'); // botão só de ícone
+    if(!el.dataset.tip&&el.hasAttribute('aria-label')&&!el.textContent.trim().replace(/\s/g,''))el.dataset.tip=el.getAttribute('aria-label').replace(/^([^:]{3,30}): .+$/,'$1'); // botão só de ícone: sem o nome do cliente
     return el.dataset.tip||'';
   };
   const SEL='[title],[data-tip],button[aria-label],a[aria-label],[role=button][aria-label]';
