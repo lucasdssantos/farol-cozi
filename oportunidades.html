@@ -351,12 +351,12 @@ html.no-icons .cd-ib[data-fb]::after{content:attr(data-fb)}
 .cd-tabs button.on{background:var(--muted-bg);color:var(--ink);border-color:var(--line)}
 .cd-dim{border:1px solid var(--line);border-radius:var(--r-sm);background:var(--card);overflow:hidden}
 .cd-dr+.cd-dr{border-top:1px solid var(--line-soft)}
-.cd-dh{display:grid;grid-template-columns:16px minmax(110px,190px) minmax(60px,1fr) auto;gap:var(--s-3);align-items:center;width:100%;border:0;background:none;padding:9px 16px;font-size:12px;text-align:left;color:var(--ink)}
+.cd-dh{display:grid;grid-template-columns:16px var(--nw,190px) minmax(60px,1fr) auto;gap:var(--s-3);align-items:center;width:100%;border:0;background:none;padding:9px 16px;font-size:12px;text-align:left;color:var(--ink)}
 .cd-dh:hover{background:var(--bg)}
 .cd-dh i{color:var(--mute);font-size:13px}
 .cd-dh .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.cd-dh .t{height:8px;border-radius:99px;background:var(--line-soft);overflow:hidden}
-.cd-dh .f{display:block;height:100%;border-radius:99px;background:var(--c,var(--dv-1))}
+.cd-dh .t{height:14px;border-radius:2px;background:var(--line-soft);overflow:hidden}
+.cd-dh .f{display:block;height:100%;border-radius:2px;background:var(--c,var(--dv-1))}
 .cd-dh b{text-align:right;font-variant-numeric:tabular-nums;font-weight:600;font-size:13px}
 .cd-dh .vl{display:flex;align-items:center;justify-content:flex-end;gap:10px}
 .cd-dh b{min-width:84px}
@@ -1348,7 +1348,8 @@ function cdRender(keep){
   if(CD.cmp&&x.g&&!CD.rede&&tot){const rn=rngf(x.id*29+CD.tab.length*7),wn=w.map(v=>v*(.6+rn()*.9)),sn=wn.reduce((a,b)=>a+b,0);
     const cmpR=dn.map((nm,i)=>({nm,a:w[i]/sw*100,b:wn[i]/sn*100}));const top=cmpR.reduce((a,b)=>b.a>a.a?b:a),gap=cmpR.reduce((a,b)=>Math.abs(b.a-b.b)>Math.abs(a.a-a.b)?b:a),pp=Math.round(Math.abs(gap.a-gap.b));
     insDim=`<div class="cd-ins"><i class="ph ph-buildings" aria-hidden="true"></i><span>Concentra <b>${Math.round(top.a)}%</b> em ${esc(top.nm)} (rede: ${Math.round(top.b)}%).${pp>=1?` Maior diferença em <b>${esc(gap.nm)}</b>: ${pp} p.p. ${gap.a>=gap.b?'acima':'abaixo'} da rede.`:''}</span></div>`}
-  const dimHtml=tot?`<div class="cd-dim">${dimRows.map((r,ri)=>{const v=CD.mode==='valor'?r.val:r.q,key=CD.tab+'|'+r.nm,op=CD.dopen.has(key);const lab=CD.view==='variacao'?`<span class="d ${r.dl>=0?'up':'dn'}">${r.dl>=0?'+':''}${r.dl}%</span>`:(CD.mode==='valor'?brl(r.val):nfInt.format(r.q)+' un.');return `<div class="cd-dr"><button type="button" class="cd-dh" style="--c:var(--dv-${ri%5+1})" data-dr="${esc(key)}" aria-expanded="${op}"><i class="ph ph-caret-${op?'down':'right'}" aria-hidden="true"></i><span class="nm" title="${esc(r.nm)}">${esc(r.nm)}</span><span class="t"><span class="f" style="width:${Math.max(3,v/mx*100)}%"></span></span><span class="vl"><b>${lab}</b>${CD.view==='variacao'?'':`<em class="pc" title="${Math.round(r.val/tot*100)}% do total">${Math.round(r.val/tot*100)}%</em>`}</span></button>${op?`<div class="cd-dp">${itemsTbl(mkItems(x.id*131+ri*17+CD.tab.length,Math.round(r.val),2+(ri%3)))}</div>`:''}</div>`}).join('')}</div>`:`<div class="cd-empty">Sem dados para exibir</div>`;
+  const nwp=Math.min(220,Math.max(90,Math.max(...dimRows.map(r=>r.nm.length))*8.6+6));
+  const dimHtml=tot?`<div class="cd-dim" style="--nw:${Math.round(nwp)}px">${dimRows.map((r,ri)=>{const v=CD.mode==='valor'?r.val:r.q,key=CD.tab+'|'+r.nm,op=CD.dopen.has(key);const lab=CD.view==='variacao'?`<span class="d ${r.dl>=0?'up':'dn'}">${r.dl>=0?'+':''}${r.dl}%</span>`:(CD.mode==='valor'?brl(r.val):nfInt.format(r.q)+' un.');return `<div class="cd-dr"><button type="button" class="cd-dh" style="--c:var(--dv-${ri%5+1})" data-dr="${esc(key)}" aria-expanded="${op}"><i class="ph ph-caret-${op?'down':'right'}" aria-hidden="true"></i><span class="nm" title="${esc(r.nm)}">${esc(r.nm)}</span><span class="t"><span class="f" style="width:${Math.max(3,v/mx*100)}%"></span></span><span class="vl"><b>${lab}</b>${CD.view==='variacao'?'':`<em class="pc" title="${Math.round(r.val/tot*100)}% do total">${Math.round(r.val/tot*100)}%</em>`}</span></button>${op?`<div class="cd-dp">${itemsTbl(mkItems(x.id*131+ri*17+CD.tab.length,Math.round(r.val),2+(ri%3)))}</div>`:''}</div>`}).join('')}</div>`:`<div class="cd-empty">Sem dados para exibir</div>`;
   // grafico
   const vals=idx.map(i=>M[i]),vm=Math.max(...vals,0),stp=[500,1000,2000,2500,5000,10000,20000,25000,50000,100000,250000].find(q=>Math.ceil(vm/q)<=5)||500000,ng=Math.max(1,Math.ceil(vm/stp)),top=stp*ng;
   const W=1000,H=250,L=44,B=26,T=12,RR=8,cw=(W-L-RR)/n;
