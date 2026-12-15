@@ -202,8 +202,7 @@ dialog.cd::backdrop{background:rgba(42,24,16,.5)}
 .cd-top h2{margin:0;font-size:18px;text-transform:uppercase;letter-spacing:.01em;line-height:1.25}
 .cd-top .sub{margin-top:4px;font-size:12px;color:var(--mute)}
 .cd-top .sub b{color:var(--ink-2);font-weight:600}
-.cd-top .x{margin-left:auto;flex:none;border:0;background:none;width:36px;height:36px;border-radius:50%;font-size:20px;line-height:1;color:var(--mute)}
-.cd-top .x:hover{background:var(--muted-bg);color:var(--ink)}
+.cd-top .cdx{margin-left:auto;flex:none}
 .cd-meta{display:flex;flex-wrap:wrap;gap:var(--s-2);align-items:center;margin-top:var(--s-3)}
 .cd-pill{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:99px;border:1px solid var(--line);font-size:12px;background:var(--card);color:var(--ink-2)}
 .cd-pill.bad{background:var(--red-soft);border-color:var(--red-line);color:var(--wine);font-weight:600}
@@ -224,7 +223,7 @@ dialog.cd::backdrop{background:rgba(42,24,16,.5)}
 .cpol .cl{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:6px;background:var(--c);color:var(--ink);font-weight:700;font-size:12px}
 .cpol{position:fixed;z-index:30;width:min(500px,calc(100vw - 24px));background:var(--card);border:1px solid var(--line-strong);border-radius:var(--r-sm);box-shadow:0 10px 30px rgba(42,31,27,.18);padding:14px 16px;font-size:12px;color:var(--ink-2)}
 .cd-vw{margin-left:auto;display:flex;gap:2px;padding:3px;border:1px solid var(--line);border-radius:var(--r-ctl);background:var(--bg);flex:none}
-.cd-vw+.x{margin-left:0!important}
+.cd-vw+.cdx{margin-left:0!important}
 .cd-vw button{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 12px;border:0;border-radius:7px;background:none;font:inherit;font-size:13px;color:var(--mute);cursor:pointer}
 .cd-vw button i{font-size:14px}
 .cd-vw button:hover:not([aria-pressed=true]){color:var(--ink)}
@@ -459,8 +458,7 @@ html.no-icons .cd-dh>.ph,html.no-icons .cd-oh>.ph{display:block;visibility:hidde
 .mpop h3{margin:0 24px 2px 0;font-size:13px;font-weight:600;text-transform:uppercase;line-height:1.3}
 .mpop .sub{color:var(--mute);margin-bottom:8px}
 .mpop .row{display:flex;align-items:center;gap:6px;margin-bottom:8px}
-.mpop .x{position:absolute;top:6px;right:6px;border:0;background:none;width:28px;height:28px;border-radius:50%;font-size:16px;color:var(--mute)}
-.mpop .x:hover{background:var(--muted-bg)}
+.mpop .mpx{position:absolute;top:6px;right:6px}
 .mpop .rota{width:100%;justify-content:center}
 @media(max-width:700px){.mapbox{height:calc(100vh - 260px)}.mcap{right:12px;max-width:none;font-size:11px;padding:4px 10px}.mleg{padding:6px 10px}}
 /* Table card */
@@ -636,6 +634,8 @@ dialog.idlg[open]{display:flex}
 @media(max-width:560px){.idlg .ol li{grid-template-columns:1fr;gap:4px}}
 
 .dh{margin:0;padding:var(--s-3) var(--s-4);border-bottom:1px solid var(--line);font-weight:700;font-size:15px}
+.dh.dhx{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-right:var(--s-3)}
+.dh.dhx h2{margin:0;font-size:15px}
 .dl{margin:0;padding:6px 0;list-style:none;max-height:320px;overflow:auto;overscroll-behavior:contain;counter-reset:n}
 .dl li{display:flex;gap:10px;padding:8px 16px;align-items:center;font-size:12px;counter-increment:n}
 .dl li::before{content:counter(n);width:20px;height:20px;border-radius:50%;background:var(--red);color:var(--on-accent);display:grid;place-items:center;font-size:12px;font-weight:700;flex:none}
@@ -705,7 +705,7 @@ html.no-icons .side.rail .nav a::before,html.no-icons .side.rail .nav button::be
 @media print{body.pcd .skip,body.pcd .app,body.pcd .toast,body.pcd .tip,body.pcd .cpol{display:none!important}
 body.pcd dialog.cd{position:static!important;display:block!important;width:100%!important;max-width:none!important;max-height:none!important;box-shadow:none!important;margin:0!important;overflow:visible!important;border-radius:0!important}
 body.pcd .cd-scroll{overflow:visible!important;max-height:none!important}
-body.pcd .cd-top .x,body.pcd .cd-act,body.pcd .cd-per select{display:none!important}
+body.pcd .cd-top .cdx,body.pcd .cd-act,body.pcd .cd-per select{display:none!important}
 body.pcd .cd-sec,body.pcd .cd-kpi{break-inside:avoid}}
 @media print{.side,.rail,.top,#onde,.toolbar,.pag,html,body,.app,.scroll,#main{height:auto!important;overflow:visible!important;background:#fff!important}
 .wrap{max-width:none!important;padding:0!important}.tw{overflow:visible!important}table{min-width:0!important;font-size:10px}thead{position:static!important}tr{break-inside:avoid}.c-rota,.c-more,td:nth-last-child(-n+2) .ico-btn{display:none!important}}
@@ -797,7 +797,7 @@ body.pcd .cd-sec,body.pcd .cd-kpi{break-inside:avoid}}
 </div>
 <div class="scrim" id="scrim" hidden></div>
 
-<dialog id="dlg" aria-labelledby="dlT"><h2 class="dh" id="dlT">Rota de visitas</h2><ol class="dl" id="dl"></ol><div class="df"><button class="btn" id="dlClr">Limpar rota</button><button class="btn" id="dlCopy">Copiar roteiro</button><button class="btn" id="dlX">Fechar</button></div></dialog>
+<dialog id="dlg" aria-labelledby="dlT"><div class="dh dhx"><h2 id="dlT">Rota de visitas</h2><button type="button" class="ico-btn " id="dlXx" aria-label="Fechar" data-fb="Fechar" title="Fechar"><i class="ph ph-x" aria-hidden="true"></i></button></div><ol class="dl" id="dl"></ol><div class="df"><button class="btn" id="dlClr">Limpar rota</button><button class="btn" id="dlCopy">Copiar roteiro</button><button class="btn" id="dlX">Fechar</button></div></dialog>
 <dialog id="idlg" class="idlg" aria-labelledby="idT"><div class="dh"><h2 id="idT">Sobre as oportunidades</h2><button type="button" class="ico-btn" id="idC" aria-label="Fechar" data-fb="Fechar" title="Fechar"><i class="ph ph-x" aria-hidden="true"></i></button></div><div class="ib">
 <p>A oportunidade é a <strong>ação comercial</strong> sugerida para o cliente, de acordo com a chance de ele comprar de novo. É diferente da <strong>Situação</strong> (Ativo ou Inativo), que só olha há quanto tempo ele não compra.</p>
 <ul class="ol">
@@ -1140,7 +1140,7 @@ function openRoute(){
   $('#dlCopy').onclick=()=>{const t=list.map((x,i)=>`${i+1}. ${x.n} (${x.city}/${x.uf})`).join('\n');try{navigator.clipboard.writeText(t).then(()=>toast('Roteiro copiado'),()=>toast('Não foi possível copiar'))}catch(_){toast('Não foi possível copiar')}};
   $('#dlg').showModal();
 }
-$('#rotaTop').onclick=openRoute;$('#dlX').onclick=()=>$('#dlg').close();
+$('#rotaTop').onclick=openRoute;$('#dlX').onclick=$('#dlXx').onclick=()=>$('#dlg').close();
 function expRows(){const r=filtered();const h=['Empresa','Código','Cidade','UF','Status','Oportunidade','Última compra','Compras 180d (R$)'];return {r,t:[h].concat(r.map(x=>[x.n,x.cod,x.city,x.uf,stLabel(x),x.opp,x.last,x.v]))}}
 function openExp(btn,kb){
   const had=btn.getAttribute('aria-expanded')==='true';closeMenu();btn.setAttribute('aria-expanded','false');if(had)return;
@@ -1223,7 +1223,7 @@ function renderPop(pts){
   const x=p.x,v=mapView();
   const sx=(p.px-v.x0)/v.k,sy=(p.py-v.y0)/v.k;
   const on=S.route.has(x.id);
-  pop.innerHTML=`<button type="button" class="x" id="mpx" aria-label="Fechar">×</button><h3>${esc(x.n)}</h3><div class="sub sep"><span>${esc(x.city)} <span class="uf">${x.uf}</span></span>${x.cod!=='novo'&&x.cod!=='—'?'<span>cód. '+esc(x.cod)+'</span>':''}</div><div class="row"><span class="sp sp-${x.st}"><span class="dot" aria-hidden="true"></span>${stHtml(x)}</span><span style="color:var(--mute)">${esc(stLong(x))}</span></div><div class="row"><span class="tag t-${x.opp.split(' ')[0]}">${esc(x.opp)}</span></div><div class="why" style="margin-bottom:10px"><div class="a">${whyA(x)}</div></div><button type="button" class="rota" id="mpr" aria-pressed="${on}">${on?'Remover da rota':'Adicionar à rota'}</button>`;
+  pop.innerHTML=`<button type="button" class="ico-btn mpx" id="mpx" aria-label="Fechar" data-fb="Fechar" title="Fechar"><i class="ph ph-x" aria-hidden="true"></i></button><h3>${esc(x.n)}</h3><div class="sub sep"><span>${esc(x.city)} <span class="uf">${x.uf}</span></span>${x.cod!=='novo'&&x.cod!=='—'?'<span>cód. '+esc(x.cod)+'</span>':''}</div><div class="row"><span class="sp sp-${x.st}"><span class="dot" aria-hidden="true"></span>${stHtml(x)}</span><span style="color:var(--mute)">${esc(stLong(x))}</span></div><div class="row"><span class="tag t-${x.opp.split(' ')[0]}">${esc(x.opp)}</span></div><div class="why" style="margin-bottom:10px"><div class="a">${whyA(x)}</div></div><button type="button" class="rota" id="mpr" aria-pressed="${on}">${on?'Remover da rota':'Adicionar à rota'}</button>`;
   pop.hidden=false;
   const W=240,H=pop.offsetHeight,bw=v.cw,bh=v.ch;
   let l=sx+16,t=sy-H/2;if(l+W>bw-8)l=sx-W-16;if(l<8)l=8;t=Math.max(8,Math.min(t,bh-H-8));
@@ -1360,7 +1360,7 @@ function cdRender(keep){
   <div class="sub sep">${x.g?`<span>Rede <b>${esc(grpBase(x))}</b></span>`:''}<span>Consultor <b>${esc(CONSULTORES[x.cons]||'—')}</b></span><span>${x.cod!=='novo'?'cód. <b>'+esc(x.cod)+'</b>':'prospect, sem código'}</span></div>
   <div class="cd-meta"><span class="cd-st s-${x.st}">${stHtml(x)}</span>${x.st!=='Prospect'?`<button type="button" class="cd-pill cd-cls" id="cdCls" data-c="${cls}" aria-haspopup="dialog" aria-expanded="false" title="Classificação comercial, pelo faturamento dos últimos 12 meses"><b>Classe ${cls}</b><i class="ph ph-info" aria-hidden="true"></i></button>`:''}<span class="cd-pill">${esc(stLong(x))}</span><span class="cd-pill">${esc(x.city)} <span class="uf">${x.uf}</span></span>${credPill(d,x)}${d.adv?'<span class="cd-pill warn">Só pagamento antecipado</span>':''}</div>
   <div class="cd-act"><a class="btn" href="${gl}" target="_blank" rel="noopener"><i class="ph ph-map-pin" aria-hidden="true"></i>Ver no Google</a>${x.g?`<button type="button" class="btn" id="cdGrp" aria-haspopup="dialog" aria-expanded="false"><i class="ph ph-buildings" aria-hidden="true"></i>Grupo<span class="cnt">${grpData(x).length}</span></button>${CD.rede?'':`<button type="button" class="btn sw" id="cdNet" role="switch" aria-checked="${!!CD.cmp}"><span class="trk" aria-hidden="true"><span class="kn"></span></span>Comparar com a rede</button>`}`:''}<button type="button" class="btn" id="cdPdf"><i class="ph ph-file-pdf" aria-hidden="true"></i>Gerar PDF</button><button type="button" class="btn" id="cdCopy"><i class="ph ph-copy" aria-hidden="true"></i>Copiar resumo</button><button type="button" class="btn" id="cdRota" aria-pressed="${S.route.has(x.id)}"><i class="ph ph-${S.route.has(x.id)?'check-circle':'path'}" aria-hidden="true"></i>${S.route.has(x.id)?'Remover da rota':'Adicionar à rota'}</button></div></div>
-  ${x.g?`<div class="cd-vw" role="group" aria-label="Visão dos dados"><button type="button" data-vw="ind" aria-pressed="${!CD.rede}"><i class="ph ph-user" aria-hidden="true"></i>Individual</button><button type="button" data-vw="grp" aria-pressed="${!!CD.rede}"><i class="ph ph-buildings" aria-hidden="true"></i>Grupo</button></div>`:''}<button type="button" class="x" id="cdX" aria-label="Fechar">×</button></div>
+  ${x.g?`<div class="cd-vw" role="group" aria-label="Visão dos dados"><button type="button" data-vw="ind" aria-pressed="${!CD.rede}"><i class="ph ph-user" aria-hidden="true"></i>Individual</button><button type="button" data-vw="grp" aria-pressed="${!!CD.rede}"><i class="ph ph-buildings" aria-hidden="true"></i>Grupo</button></div>`:''}<button type="button" class="ico-btn cdx" id="cdX" aria-label="Fechar" data-fb="Fechar" title="Fechar"><i class="ph ph-x" aria-hidden="true"></i></button></div>
   <div class="cd-scroll">${per}
   <div class="cd-kpis"><div class="cd-kpi"><div class="k">Total faturado ${pln}</div><div class="v">${brl(tot)}</div><div class="n">${prevTot?`vs ${brl(prevTot)} no período anterior`:'sem base de comparação'}</div>${netLine}</div><div class="cd-kpi"><div class="k">Pedidos faturados ${pln}</div><div class="v">${ords.length}</div><div class="n">${ords.length?'ticket médio '+brl(tot/ords.length):'sem pedidos no período'}</div></div><div class="cd-kpi"><div class="k">Último faturamento</div><div class="v">${esc(lastTxt)}</div><div class="n">${lastTxt==='—'?'sem histórico':brl2(d.lastV)}</div></div></div>
 ${tot?`  <section class="cd-sec"><div class="cd-head"><h3>Por dimensão <small>${plb}</small></h3><div class="cd-tabs" role="group" aria-label="Modo"><button type="button" data-view="atual" class="${CD.view==='atual'?'on':''}" aria-pressed="${CD.view==='atual'}">Visão atual</button><button type="button" data-view="variacao" class="${CD.view==='variacao'?'on':''}" aria-pressed="${CD.view==='variacao'}">Variação</button><span style="width:8px"></span><button type="button" data-mode="valor" class="${CD.mode==='valor'?'on':''}" aria-pressed="${CD.mode==='valor'}">Valor (R$)</button><button type="button" data-mode="quantidade" class="${CD.mode==='quantidade'?'on':''}" aria-pressed="${CD.mode==='quantidade'}">Quantidade</button></div></div>
