@@ -1816,12 +1816,7 @@ render();
     ['.tag:not(.ol .tag)',e=>TAGS[e.textContent.trim()],1],
     ['.sp',stOf,1],
     ['#mleg span',stOf,1],
-    ['.pills .pill',e=>'Filtrar por situação: '+e.textContent.trim().toLowerCase()],
-    ['#chips .chip',e=>'Ordenar as cidades por: '+e.textContent.trim()],
-    ['td.num',e=>{const m=e.textContent.match(/\d\d\/\d\d\/\d{4}/);return m?'Última compra em '+m[0]:''}],
     ['.cd-st',stOf,1],
-    ['.cd-pill',e=>exp(e.textContent.trim())],
-    ['.cd-kpi',e=>{const k=e.querySelector('.k'),v=e.querySelector('.v');return k&&v?k.textContent.trim()+': '+v.textContent.trim():''}]
   ];
   const auto=el=>{for(const [sel,fn] of AUTO){if(el.matches(sel)){const t=fn(el);if(t)return t}}return''};
   const find=t=>{if(!t.closest)return null;const el=t.closest(SEL);if(el&&(el.matches('[title],[data-tip]')||!el.textContent.trim()))return el;
