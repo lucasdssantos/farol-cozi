@@ -2799,8 +2799,40 @@ document.addEventListener('mouseleave',e=>{if(e.target.classList&&e.target.class
     (d.querySelector('[aria-checked=true]')||d.querySelector('button')).focus();
   };
   $a('adSort').addEventListener('click',e=>{e.stopPropagation();pop($a('adSort'),SORTS[S.tab],S.sort[S.tab],k=>{S.sort[S.tab]=k;S.page=1;draw()})});
-  $a('adExp').addEventListener('click',()=>{const {r,t}=afExpRows();const tsv=t.map(l=>l.map(c=>String(c).replace(/[\t\n]/g,' ')).join('\t')).join('\n');
-    try{navigator.clipboard.writeText(tsv).then(()=>toast(r.length+' linhas copiadas. Cole no Excel ou Google Planilhas'),()=>toast('Não foi possível copiar'))}catch(_){toast('Não foi possível copiar')}});
+  /* gera o .xlsx no próprio navegador (zip sem compressão + XML da planilha), sem biblioteca externa */
+  const CRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return b=>{let c=~0;for(let i=0;i<b.length;i++)c=t[(c^b[i])&255]^(c>>>8);return ~c>>>0}})();
+  const zip=files=>{const te=new TextEncoder(),parts=[],cen=[];let off=0;
+    files.forEach(([name,txt])=>{const nm=te.encode(name),d=te.encode(txt),crc=CRC(d);
+      const h=new DataView(new ArrayBuffer(30));h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x0800,true);h.setUint16(10,0,true);h.setUint16(12,0x21,true);h.setUint32(14,crc,true);h.setUint32(18,d.length,true);h.setUint32(22,d.length,true);h.setUint16(26,nm.length,true);
+      parts.push(new Uint8Array(h.buffer),nm,d);
+      const c=new DataView(new ArrayBuffer(46));c.setUint32(0,0x02014b50,true);c.setUint16(4,20,true);c.setUint16(6,20,true);c.setUint16(8,0x0800,true);c.setUint16(14,0x21,true);c.setUint32(16,crc,true);c.setUint32(20,d.length,true);c.setUint32(24,d.length,true);c.setUint16(28,nm.length,true);c.setUint32(42,off,true);
+      cen.push(new Uint8Array(c.buffer),nm);off+=30+nm.length+d.length});
+    const cl=cen.reduce((n,x)=>n+x.length,0),e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,cl,true);e.setUint32(16,off,true);
+    return new Blob([...parts,...cen,new Uint8Array(e.buffer)],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})};
+  const xe=v=>String(v).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g,'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const colL=i=>String.fromCharCode(65+i);
+  const xlsx=(rows,widths,sheet)=>{
+    const sd=rows.map((r,ri)=>`<row r="${ri+1}">`+r.map((v,ci)=>{const ref=colL(ci)+(ri+1);return typeof v==='number'?`<c r="${ref}"><v>${v}</v></c>`:`<c r="${ref}" t="inlineStr"${ri?'':' s="1"'}><is><t xml:space="preserve">${xe(v)}</t></is></c>`}).join('')+'</row>').join('');
+    const last=colL(rows[0].length-1)+rows.length,X='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n';
+    return zip([
+      ['[Content_Types].xml',X+'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>'],
+      ['_rels/.rels',X+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>'],
+      ['xl/workbook.xml',X+`<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="${xe(sheet)}" sheetId="1" r:id="rId1"/></sheets></workbook>`],
+      ['xl/_rels/workbook.xml.rels',X+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>'],
+      ['xl/styles.xml',X+'<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FFF8EEE2"/></patternFill></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="2"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>'],
+      ['xl/worksheets/sheet1.xml',X+`<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>${widths.map((w,i)=>`<col min="${i+1}" max="${i+1}" width="${w}" customWidth="1"/>`).join('')}</cols><sheetData>${sd}</sheetData><autoFilter ref="A1:${last}"/></worksheet>`]
+    ])};
+  $a('adExp').addEventListener('click',()=>{
+    const {r,t}=afExpRows();
+    if(!r.length){toast('Não há registros para exportar');return}
+    const W={pend:[46,20,24,6,12,46,40,14],fila:[46,20,24,6,12,46,40,14,14],hist:[46,20,24,6,12,12,46,40,14]}[S.tab];
+    const nome={pend:'afastamentos-pendentes',fila:'afastamentos-fila-erp',hist:'afastamentos-historico'}[S.tab];
+    try{
+      const blob=xlsx(t,W,TABS.find(x=>x[0]===S.tab)[1].slice(0,31)),a=document.createElement('a'),f=`${nome}-${TODAY.getFullYear()}-${String(TODAY.getMonth()+1).padStart(2,'0')}-${String(TODAY.getDate()).padStart(2,'0')}.xlsx`;
+      a.href=URL.createObjectURL(blob);a.download=f;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+      toast(`${r.length} ${r.length===1?'linha exportada':'linhas exportadas'} para ${f}`);
+    }catch(_){toast('Não foi possível gerar o Excel')}
+  });
   window.afExpRows=()=>{const r=list(),h=S.tab==='hist'?['Cliente','CNPJ','Cidade','UF','Tipo','Status','Motivo','Observação','Data']:S.tab==='fila'?['Cliente','CNPJ','Cidade','UF','Tipo','Motivo','Observação','Aprovado em','Dias aguardando ERP']:['Cliente','CNPJ','Cidade','UF','Tipo','Motivo','Solicitante','Solicitado em'];
     return {r,t:[h].concat(r.map(x=>S.tab==='hist'?[x.n,x.cnpj,x.city,x.uf,x.tipo,x.res,x.mot,x.resp,dmy(x.d)]:S.tab==='fila'?[x.n,x.cnpj,x.city,x.uf,x.tipo,x.mot,x.resp,dmy(x.d),ago(x.d)]:[x.n,x.cnpj,x.city,x.uf,x.tipo,x.mot,x.sol,dmy(x.req)]))}};
 
