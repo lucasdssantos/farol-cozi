@@ -885,8 +885,15 @@ const DATA = [["MARCOS DANIEL TORRES", "39588", "Botucatu", "SP", "Frio", "2a 6m
 const CONSULTORES = ['Todos os consultores','ADELINO REPRESENTACOES LTDA','A C SANTOS BILAQUE','ALFA NORDESTE REPR. LTDA','AUDACIA REPRESENTACOES LTDA','62.394.885 DIOGO EDSON MOREIRA','BRUNO TAVARES MOREIRA ME','CAMILA DUARTE REPRESENTACOES','DELTA COMERCIAL REPRES. LTDA','EDUARDO LACERDA E CIA LTDA','FERNANDA ALBUQUERQUE REPR.','GP REPRESENTACOES COMERCIAIS','H V VASCONCELOS LTDA','IGOR MATSUDA EIRELI','J R CASTRO REPRESENTACOES','NORTE SUL REPRESENTACOES LTDA'];
 const CONS_COD = ['','1026','1803','2417','3590','1512','8590','4471','5203','26839','6118','7342','2908','3376','4825','5937'];
 const DEBITO=new Set([3,9,17,26,41]); // exemplos de clientes com débito vencido
-const rows = DATA.map(([n,cod,city,uf,st,stSub,opp0,l1,l2,l3,last,v,g],i)=>{
+const rows = DATA.map(([n,cod,city,uf,st,stSub,opp0,l1,l2_,l3,last,v,g],i)=>{let l2=l2_;
   const opp=DEBITO.has(i)?'Débito vencido':opp0;
+  // variedade de exemplos em "Ação agora": atraso grande, leve, no prazo ("hoje", "amanhã", "em N dias")
+  const cm=String(l3).match(/compra a cada (\d+) dias/);
+  if(cm&&(opp==='Priorizar'||opp==='Retomada provável')){
+    const c=+cm[1],f=[3.8,1,1.05,2.1,1.4,2.6,0.93,1.15][i%8];
+    const d=f===1?c:f<1?Math.max(c-3,1):Math.round(c*f);
+    l2=`${d} ${d===1?'dia':'dias'} parado`;
+  }
   const [lastDate,lastNote='']=last.split('|');const ld=lastDate.split('/');
   return {id:i,n,cod,city,uf,st,stSub,opp,l1,l2,l3,last:lastDate,lastNote,
     lastD:new Date(+ld[2],+ld[1]-1,+ld[0]).getTime(),v,g,cons:1+(i%15),
