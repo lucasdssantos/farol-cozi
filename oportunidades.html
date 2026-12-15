@@ -1309,7 +1309,7 @@ body.inadm .top .search,body.inadm #rotaTop{display:none}
     <main class="scroll" id="admMain" tabindex="-1" hidden><div class="wrap adm" id="adm">
       <div class="bar">
         <div class="tabs" id="adTabs" role="group" aria-label="Etapa do afastamento"></div>
-        <div class="acts"><button class="btn kebab" id="adExp" type="button" aria-haspopup="menu" aria-expanded="false"><i class="ph ph-export" aria-hidden="true"></i>Exportar<i class="ph ph-caret-down" aria-hidden="true"></i></button></div>
+        <div class="acts"><button class="btn" id="adExp" type="button"><i class="ph ph-table" aria-hidden="true"></i>Exportar Excel</button></div>
       </div>
       <p class="ad-sub" id="adSub"></p>
       <section class="tbl ad-card" aria-label="Solicitações">
@@ -1719,7 +1719,7 @@ function openMenu(btn){
 $('#dlClr').onclick=()=>{S.route.clear();render();$('#dlg').close();toast('Rota limpa')};
 function openRoute(){rOpenView()}
 $('#rotaTop').onclick=openRoute;$('#dlX').onclick=$('#dlXx').onclick=()=>$('#dlg').close();
-function expRows(){if(document.body.classList.contains('inadm'))return afExpRows();const r=filtered();const h=['Empresa','Código','Cidade','UF','Status','Oportunidade','Última compra','Compras 180d (R$)'];return {r,t:[h].concat(r.map(x=>[x.n,x.cod,x.city,x.uf,stLabel(x),x.opp||'',x.last,x.v]))}}
+function expRows(){const r=filtered();const h=['Empresa','Código','Cidade','UF','Status','Oportunidade','Última compra','Compras 180d (R$)'];return {r,t:[h].concat(r.map(x=>[x.n,x.cod,x.city,x.uf,stLabel(x),x.opp||'',x.last,x.v]))}}
 function openExp(btn,kb){
   const had=btn.getAttribute('aria-expanded')==='true';closeMenu();btn.setAttribute('aria-expanded','false');if(had)return;
   const d=document.createElement('div');d.className='menu';d.setAttribute('role','menu');d.setAttribute('aria-label','Exportar lista');d.classList.add('mx');
@@ -2799,7 +2799,8 @@ document.addEventListener('mouseleave',e=>{if(e.target.classList&&e.target.class
     (d.querySelector('[aria-checked=true]')||d.querySelector('button')).focus();
   };
   $a('adSort').addEventListener('click',e=>{e.stopPropagation();pop($a('adSort'),SORTS[S.tab],S.sort[S.tab],k=>{S.sort[S.tab]=k;S.page=1;draw()})});
-  $a('adExp').addEventListener('click',e=>{e.stopPropagation();openExp($a('adExp'),e.detail===0)});
+  $a('adExp').addEventListener('click',()=>{const {r,t}=afExpRows();const tsv=t.map(l=>l.map(c=>String(c).replace(/[\t\n]/g,' ')).join('\t')).join('\n');
+    try{navigator.clipboard.writeText(tsv).then(()=>toast(r.length+' linhas copiadas. Cole no Excel ou Google Planilhas'),()=>toast('Não foi possível copiar'))}catch(_){toast('Não foi possível copiar')}});
   window.afExpRows=()=>{const r=list(),h=S.tab==='hist'?['Cliente','CNPJ','Cidade','UF','Tipo','Status','Motivo','Observação','Data']:S.tab==='fila'?['Cliente','CNPJ','Cidade','UF','Tipo','Motivo','Observação','Aprovado em','Dias aguardando ERP']:['Cliente','CNPJ','Cidade','UF','Tipo','Motivo','Solicitante','Solicitado em'];
     return {r,t:[h].concat(r.map(x=>S.tab==='hist'?[x.n,x.cnpj,x.city,x.uf,x.tipo,x.res,x.mot,x.resp,dmy(x.d)]:S.tab==='fila'?[x.n,x.cnpj,x.city,x.uf,x.tipo,x.mot,x.resp,dmy(x.d),ago(x.d)]:[x.n,x.cnpj,x.city,x.uf,x.tipo,x.mot,x.sol,dmy(x.req)]))}};
 
