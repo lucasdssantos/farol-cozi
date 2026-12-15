@@ -1612,17 +1612,20 @@ document.fonts.load('16px Phosphor').then(f=>{if(!f.length)document.documentElem
     return el.dataset.tip||'';
   };
   const SEL='[title],[data-tip],button[aria-label],a[aria-label],[role=button][aria-label]';
-  const TAGS={'Reativar':'Relacionamento esfriou e a chance de recompra é baixa — esforço de reconquista.','Comprou recentemente':'Já comprou depois da data prevista. Previsão cumprida, sem urgência.','Acompanhar':'Cliente ativo que ainda não chegou ao ponto de recompra, ou que passou do ritmo com chance menor de comprar.','Priorizar':'Cliente ativo no ponto de recompra, ou que passou do ritmo e tem boa chance de voltar. Momento ideal de contato.','Retomada provável':'Cliente inativo com boa chance de voltar a comprar. Vale insistir.','Débito vencido':'O grupo tem títulos vencidos há mais de 30 dias. Fica fora das listas de ação até quitar.'};
-  const STS={'Ativo':'Comprou recentemente, ainda dentro da janela de atividade.','Quente':'Inativo há pouco tempo, o relacionamento ainda está quente.','Morno':'Inativo há algum tempo, o relacionamento começa a esfriar.','Frio':'Inativo há bastante tempo, o relacionamento esfriou.','Prospect':'Empresa da região que ainda não comprou.'};
+  const TAGS={'Reativar':'Relacionamento esfriou e a chance de recompra é baixa — esforço de reconquista.','Comprou recentemente':'O cliente comprou depois da data que o modelo previa — previsão já cumprida. Sem ação de urgência.','Acompanhar':'Vai comprar, mas ainda é cedo pela cadência dele — acompanhamento normal.','Priorizar':'Cliente no ponto de recompra — momento ideal de contato. Priorize.','Retomada provável':'Inativo, mas o modelo aponta boa chance de voltar a comprar — vale insistir no contato.','Débito vencido':'O grupo tem títulos vencidos há mais de 30 dias. Fica fora das listas de ação até quitar.'};
+  const G=' A data é a do grupo econômico.';
+  const STS={'Ativo':'Ativo — comprou nos últimos 3 meses.'+G,'Quente':'Quente — sem comprar há 3 a 6 meses.'+G,'Morno':'Morno — sem comprar há 6 a 12 meses.'+G,'Frio':'Frio — sem comprar há mais de 12 meses.'+G,'Prospect':'Prospect — empresa da região que ainda não comprou.'};
+  const stOf=e=>STS[((e.textContent.match(/Ativo|Quente|Morno|Frio|Prospect/i)||[''])[0]||'').replace(/^./,c=>c.toUpperCase()).toLowerCase().replace(/^./,c=>c.toUpperCase())];
   const exp=t=>t.replace(/(\d+)\s*a\b/g,(m,n)=>n+(n==1?' ano':' anos')).replace(/(\d+)\s*m\b/g,(m,n)=>n+(n==1?' mês':' meses')).replace(/(\d+)\s*d\b/g,(m,n)=>n+(n==1?' dia':' dias'));
   const AUTO=[ // [seletor, função que devolve o texto]
     ['th button[data-s]',e=>'Ordenar por '+e.textContent.trim().toLowerCase()],
-    ['.tag',e=>TAGS[e.textContent.trim()],1],
-    ['.stc .sp',e=>STS[(e.textContent.match(/Ativo|Quente|Morno|Frio|Prospect/)||[''])[0]],1],
+    ['.tag:not(.ol .tag)',e=>TAGS[e.textContent.trim()],1],
+    ['.sp',stOf,1],
+    ['#mleg span',stOf,1],
     ['.pills .pill',e=>'Filtrar por situação: '+e.textContent.trim().toLowerCase()],
     ['#chips .chip',e=>'Ordenar as cidades por: '+e.textContent.trim()],
     ['td.num',e=>{const m=e.textContent.match(/\d\d\/\d\d\/\d{4}/);return m?'Última compra em '+m[0]:''}],
-    ['.cd-st',e=>STS[(e.textContent.match(/Ativo|Quente|Morno|Frio|Prospect/)||[''])[0]],1],
+    ['.cd-st',stOf,1],
     ['.cd-pill',e=>exp(e.textContent.trim())],
     ['.cd-kpi',e=>{const k=e.querySelector('.k'),v=e.querySelector('.v');return k&&v?k.textContent.trim()+': '+v.textContent.trim():''}]
   ];
