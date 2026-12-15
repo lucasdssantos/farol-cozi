@@ -799,6 +799,40 @@ dialog.cd.pk{width:min(1000px,calc(100% - 32px));max-height:min(92vh,760px)}
 .pk-grid span{border-left:1px dashed var(--line)}
 .pk-ax{display:flex;justify-content:space-between;margin:2px 0 0 160px;font-size:11px;color:var(--mute);font-variant-numeric:tabular-nums}
 @media(max-width:700px){.pk .cd-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.pk-row{grid-template-columns:96px minmax(0,1fr)}.pk-grid{left:106px}.pk-ax{margin-left:106px}}
+
+/* solicitar afastamento */
+dialog.af{width:min(520px,calc(100% - 32px));max-height:min(90vh,720px);background:var(--card);color:var(--ink);display:none;flex-direction:column;overflow:hidden}
+dialog.af[open]{display:flex}
+.af .dh{align-items:flex-start;padding:var(--s-4) var(--s-3) var(--s-3) var(--s-4);border-bottom:0}
+.af .dh h2{font-size:17px}
+.af .afn{margin-top:2px;font-size:12px;font-weight:600;color:var(--mute);text-transform:uppercase;letter-spacing:.01em;overflow-wrap:anywhere}
+.af .afb{padding:0 var(--s-4) var(--s-4);overflow:auto;display:grid;gap:var(--s-3);font-size:13px;color:var(--ink-2)}
+.af .afb p{margin:0}
+.af .afm{border:1px solid var(--line);border-radius:var(--r-sm);padding:var(--s-3);display:grid;gap:var(--s-3);background:var(--paper)}
+.af .afm h3{margin:0;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--mute)}
+.af .afw{display:flex;gap:8px;align-items:flex-start;padding:10px 12px;border-radius:var(--r-sm);background:#fef3c7;border:1px solid #fde68a;color:#7c4a03;line-height:1.4}
+.af .afw .ph{font-size:16px;margin-top:1px;flex:none}
+.af .afs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s-3)}
+.af .afs>div{display:flex;flex-direction:column;justify-content:space-between}
+.af .afs div>span{display:block;font-size:11px;color:var(--mute);line-height:1.3}
+.af .afs div>b{display:block;margin-top:2px;font-size:14px;color:var(--ink);font-variant-numeric:tabular-nums}
+.af .afc{display:flex;align-items:center;gap:6px;color:var(--wine);font-weight:600}
+.af .afc .ph{font-size:15px}
+.af label.afl{display:flex;justify-content:space-between;align-items:baseline;font-weight:600;color:var(--ink)}
+.af label.afl small{font-weight:400;color:var(--mute);font-size:12px}
+.af .afq{display:flex;flex-wrap:wrap;gap:6px}
+.af .afq button{border:1px solid var(--line);background:var(--card);border-radius:99px;height:28px;padding:0 12px;font-size:12px;font-weight:500;color:var(--ink-2)}
+.af .afq button:hover{background:var(--muted-bg)}
+.af .afq button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--on-accent)}
+.af textarea{width:100%;min-height:96px;resize:vertical;border:1px solid var(--line-strong);border-radius:var(--r-ctl);padding:10px 12px;background:var(--card);font-size:13px;line-height:1.45}
+.af textarea:focus-visible{outline:2px solid var(--red);outline-offset:1px;border-color:var(--red)}
+.af textarea[aria-invalid=true]{border-color:var(--red)}
+.af .afh{font-size:12px;color:var(--mute);min-height:16px}
+.af .afh.err{color:var(--red)}
+.btn.go{background:var(--red);border-color:var(--red);color:var(--on-accent)}
+.btn.go:hover:not(:disabled){filter:brightness(.94)}
+.btn.go:disabled{opacity:.45;cursor:not-allowed}
+@media(max-width:520px){.af .afs{grid-template-columns:1fr 1fr}}
 /* ajuste fino de proporção dos ícones Lucide */
 .info{display:inline-flex;align-items:center;justify-content:center;line-height:1}.info .ph{font-size:15px;vertical-align:0;display:block}
 th .ar .ph,th button .ph{font-size:14px;vertical-align:-.2em}
@@ -960,6 +994,7 @@ th .ar .ph,th button .ph{font-size:14px;vertical-align:-.2em}
 <div class="scrim" id="scrim" hidden></div>
 
 <dialog id="dlg" aria-labelledby="dlT"><div class="dh dhx"><h2 id="dlT">Rota de visitas</h2><button type="button" class="ico-btn " id="dlXx" aria-label="Fechar" data-fb="Fechar" title="Fechar"><i class="ph ph-x" aria-hidden="true"></i></button></div><ol class="dl" id="dl"></ol><div class="df"><button class="btn" id="dlClr">Limpar rota</button><button class="btn" id="dlCopy">Copiar roteiro</button><button class="btn" id="dlX">Fechar</button></div></dialog>
+<dialog id="afdlg" class="af" aria-labelledby="afT"><div class="dh dhx"><div style="min-width:0"><h2 id="afT">Solicitar afastamento</h2><div class="afn" id="afN"></div></div><button type="button" class="ico-btn" id="afX" aria-label="Fechar" data-fb="Fechar" title="Fechar"><i class="ph ph-x" aria-hidden="true"></i></button></div><div class="afb" id="afB"></div><div class="df"><button type="button" class="btn" id="afC">Cancelar</button><button type="button" class="btn go" id="afOk" disabled>Solicitar afastamento</button></div></dialog>
 <dialog id="idlg" class="idlg" aria-labelledby="idT"><div class="dh"><h2 id="idT">Sobre as oportunidades</h2><button type="button" class="ico-btn" id="idC" aria-label="Fechar" data-fb="Fechar" title="Fechar"><i class="ph ph-x" aria-hidden="true"></i></button></div><div class="ib">
 <p>A oportunidade é a <strong>ação comercial</strong> sugerida para o cliente, de acordo com a chance de ele comprar de novo. É diferente da <strong>Situação</strong> (Ativo ou Inativo), que só olha há quanto tempo ele não compra.</p>
 <ul class="ol">
@@ -1295,7 +1330,7 @@ function openMenu(btn){
   const had=btn.getAttribute('aria-expanded')==='true';closeMenu();if(had)return;
   const id=+btn.dataset.m,x=ALL.find(a=>a.id===id);
   const d=document.createElement('div');d.className='menu';d.setAttribute('role','menu');d.setAttribute('aria-label','Ações de '+x.n);
-  d.innerHTML='<button type="button" role="menuitem" data-a="ver">Ver cliente</button>'+(x.cod==='novo'?'':'<button type="button" role="menuitem" data-a="copiar">Copiar código</button>')+'<button type="button" role="menuitem" data-a="cnpj">Copiar CNPJ</button><button type="button" role="menuitem" data-a="razao">Copiar razão social</button><button type="button" role="menuitem" data-a="afastar">Solicitar afastamento</button>';
+  d.innerHTML='<button type="button" role="menuitem" data-a="ver">Ver cliente</button>'+(x.cod==='novo'?'':'<button type="button" role="menuitem" data-a="copiar">Copiar código</button>')+'<button type="button" role="menuitem" data-a="cnpj">Copiar CNPJ</button><button type="button" role="menuitem" data-a="razao">Copiar razão social</button>'+(REQ.has(x.id)?'<button type="button" role="menuitem" disabled aria-disabled="true">Afastamento solicitado</button>':'<button type="button" role="menuitem" data-a="afastar">Solicitar afastamento</button>')+'';
   d.addEventListener('keydown',ev=>{
     const items=[...d.querySelectorAll('button')],i=items.indexOf(document.activeElement);
     if(ev.key==='ArrowDown'){ev.preventDefault();items[(i+1)%items.length].focus()}
@@ -1310,7 +1345,7 @@ function openMenu(btn){
     if(a==='razao'){const c=x.n;try{navigator.clipboard.writeText(c).then(()=>toast('Razão social copiada'),()=>toast('Não foi possível copiar'))}catch(_){toast('Não foi possível copiar')}}
     if(a==='cnpj'){const c=grpData(x)[0].cnpj;try{navigator.clipboard.writeText(c).then(()=>toast('CNPJ '+c+' copiado'),()=>toast('Não foi possível copiar'))}catch(_){toast('Não foi possível copiar')}}
     if(a==='copiar'){try{navigator.clipboard.writeText(x.cod).then(()=>toast('Código '+x.cod+' copiado'),()=>toast('Código: '+x.cod))}catch(_){toast('Código: '+x.cod)}}
-    if(a==='afastar'){closeMenu(true);toast('Afastamento solicitado para '+x.n.toLowerCase());return}
+    if(a==='afastar'){closeMenu(true);afOpen(x);return}
     closeMenu(true);
   });
   btn.parentElement.appendChild(d);
@@ -1522,11 +1557,16 @@ function cdOpen(id){
   cdRender();$('#cdlg').showModal();
 }
 
-function cdRenderProspect(){
-  const x=CD.x,r=rngf(x.id*131+7),gl='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(x.n+' '+x.city+' '+x.uf);
+function mkData(x){ // dados de mercado ilustrativos, estáveis por cliente
+  const r=rngf(x.id*131+7);
   const vol=Math.round((80000+r()*800000)*100)/100,ind=6+Math.floor(r()*26),yr=1988+Math.floor(r()*24),dt=new Date(yr,Math.floor(r()*12),1+Math.floor(r()*28));
   const lastD=new Date(REF.getFullYear(),Math.max(0,REF.getMonth()-Math.floor(r()*4)),1+Math.floor(r()*20));
   const f=.35+r()*.3,seg=[['Indústrias de acabamento',Math.round(vol*f),'#22c55e'],['Indústrias de básico',Math.round(vol*(1-f)),'#3b82f6']];
+  return {vol,ind,dt,lastD,seg,dias:Math.max(0,Math.round((REF-lastD)/86400000))};
+}
+function cdRenderProspect(){
+  const x=CD.x,gl='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(x.n+' '+x.city+' '+x.uf);
+  const {vol,ind,dt,lastD,seg}=mkData(x);
   const mx=Math.max(...seg.map(g=>g[1])),stp=Math.max(5000,Math.ceil(mx/4/5000)*5000),top=stp*4;
   const k=v=>Math.round(v/1000)+'k';
   const cn=grpData(x)[0].cnpj,d2=d=>d.toLocaleDateString('pt-BR');
@@ -1828,6 +1868,51 @@ let tt;function toast(m,undo){
 }
 new ResizeObserver(es=>{const w=es[0].contentRect.width;const nr=w<1120;$('#tbl').classList.toggle('narrow',nr);$('#wrap').classList.toggle('narrow',nr)}).observe($('#tbl'));
 render();
+
+/* ---------- solicitar afastamento ---------- */
+const REQ=new Set();
+(()=>{
+  const dlg=$('#afdlg'),B=$('#afB'),ok=$('#afOk');let X=null;
+  const MOT=['Empresa encerrada','Fora do perfil','Já é nosso cliente','Cadastro duplicado','Sem interesse'];
+  const valid=()=>$('#afM').value.trim().length>=5;
+  const sync=()=>{ok.disabled=!valid()};
+  window.afOpen=x=>{
+    X=x;const pr=x.st==='Prospect';
+    $('#afN').textContent=x.n;
+    let m='';
+    if(pr){const d=mkData(x);
+      m=`<div class="afm"><h3>Dados de mercado</h3>${d.dias<=90?`<div class="afw" role="alert"><i class="ph ph-warning" aria-hidden="true"></i><span>Este cliente segue comprando no mercado (última compra há ${d.dias} ${d.dias===1?'dia':'dias'}). Confirme o motivo antes de afastar.</span></div>`:''}
+      <div class="afs"><div><span>Compras nos últimos 12 meses</span><b>${d.vol.toLocaleString('pt-BR',{style:'currency',currency:'BRL'})}</b></div><div><span>Indústrias fornecedoras</span><b>${d.ind}</b></div><div><span>Última compra no mercado</span><b>${d.lastD.toLocaleDateString('pt-BR')}</b></div></div>
+      ${x.conc?'<div class="afc"><i class="ph ph-warning" aria-hidden="true"></i>Compra de concorrentes diretos</div>':''}</div>`}
+    B.innerHTML=`<p>Ao aprovar, ${pr?'o cliente sai das listagens de prospect.':'o cliente sai das listas de ação.'}</p>${m}
+    <label class="afl" for="afM">Motivo <small>obrigatório</small></label>
+    <div class="afq" role="group" aria-label="Motivos mais comuns">${MOT.map(t=>`<button type="button" aria-pressed="false">${t}</button>`).join('')}</div>
+    <textarea id="afM" rows="3" maxlength="400" placeholder="Descreva o motivo do afastamento" aria-describedby="afH"></textarea>
+    <div class="afh" id="afH">Escolha um motivo acima ou escreva o seu.</div>`;
+    ok.disabled=true;dlg.showModal();$('#afM').focus();
+  };
+  B.addEventListener('click',e=>{
+    const b=e.target.closest('.afq button');if(!b)return;
+    const t=$('#afM'),on=b.getAttribute('aria-pressed')==='true';
+    B.querySelectorAll('.afq button').forEach(o=>o.setAttribute('aria-pressed','false'));
+    if(on){t.value=''}else{b.setAttribute('aria-pressed','true');t.value=b.textContent}
+    t.removeAttribute('aria-invalid');$('#afH').className='afh';sync();t.focus();
+  });
+  B.addEventListener('input',e=>{
+    if(e.target.id!=='afM')return;
+    const v=e.target.value.trim();B.querySelectorAll('.afq button').forEach(o=>o.setAttribute('aria-pressed',String(o.textContent===v)));
+    if(valid()){e.target.removeAttribute('aria-invalid');$('#afH').className='afh'}sync();
+  });
+  B.addEventListener('focusout',e=>{
+    if(e.target.id==='afM'&&!valid()&&e.target.value.length){e.target.setAttribute('aria-invalid','true');const h=$('#afH');h.className='afh err';h.textContent='Descreva o motivo com pelo menos 5 caracteres.'}
+  });
+  ok.onclick=()=>{
+    if(!valid()||!X)return;REQ.add(X.id);dlg.close();toast('Afastamento solicitado para '+X.n.toLowerCase());
+    if(typeof render==='function')render();
+  };
+  $('#afC').onclick=$('#afX').onclick=()=>dlg.close();
+  dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+})();
 
 /* ---------- popover de informação (abre com clique) ---------- */
 (()=>{
