@@ -1536,7 +1536,10 @@ function perPop(btn){
     if(e.target===dlg){dlg.close();return}
     const t=e.target.closest('button');if(!t)return;
     if(t.id==='cdX'){dlg.close();return}
-    if(t.id==='cdCopy'){const x=CD.x,tot=CD.tot;const txt=`${x.n}\n${x.city}/${x.uf}${x.cod!=='novo'?', cód. '+x.cod:''}\nSituação: ${stLabel(x)} (${stLong(x)})\nFaturado ${(CD.e===23?'nos ':'de ')+perLbl()}: ${brl(tot)}\nÚltimo faturamento: ${x.last}`;try{navigator.clipboard.writeText(txt).then(()=>toast('Resumo copiado'),()=>toast('Não foi possível copiar'))}catch(_){toast('Não foi possível copiar')}return}
+    if(t.id==='cdCopy'){const x=CD.x,d0=CD.d,tot=CD.tot,rev=d0.m.slice(12).reduce((a,b)=>a+b,0),cl=rev>180000?'S':rev>=120000?'A':rev>=60000?'B':'C';
+      const cr=d0.lim&&d0.used>d0.lim?`limite de ${brl(d0.lim)} estourado em ${brl(d0.used)}`:d0.lim&&d0.used>=d0.lim?`limite de ${brl(d0.lim)} atingido`:d0.cred;
+      const L=[x.n,fantasia(x),x.g?`Rede: ${grpBase(x)}`:null,`Consultor: ${CONSULTORES[x.cons]||'—'}`,`Cód.: ${x.cod!=='novo'?x.cod:'—'}`,`CNPJ: ${grpData(x)[0].cnpj}`,`Cidade/UF: ${x.city}/${x.uf}`,x.st!=='Prospect'?`Classe: ${cl}`:null,`Situação: ${stLabel(x)} (${stLong(x)})`,`Crédito: ${cr}`,`Faturado ${(CD.e===23?'nos ':'de ')+perLbl()}: ${brl(tot)}`,`Último faturamento: ${x.last}`].filter(v=>v!==null);
+      const txt=L.join('\n');try{navigator.clipboard.writeText(txt).then(()=>toast('Resumo copiado'),()=>toast('Não foi possível copiar'))}catch(_){toast('Não foi possível copiar')}return}
     if(t.id==='cdPdf'){closeCls();dlg.close();dlg.show();document.body.classList.add('pcd');const done=()=>{document.body.classList.remove('pcd');removeEventListener('afterprint',done);if(dlg.open)dlg.close();dlg.showModal()};addEventListener('afterprint',done);try{print()}catch(_){done();toast('Não foi possível abrir a impressão')}return}
     if(t.dataset.cnpj){const c=t.dataset.cnpj;try{navigator.clipboard.writeText(c).then(()=>toast('CNPJ '+c+' copiado'),()=>toast('Não foi possível copiar'))}catch(_){toast('Não foi possível copiar')}return}
     if(t.id==='cdCls'){clsPop(t);return}
