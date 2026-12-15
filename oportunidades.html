@@ -613,7 +613,7 @@ td .tag,.rc .tag{cursor:default;user-select:text}
 .why .l1 .dt{font-variant-numeric:tabular-nums;flex:none}
 .why .l2{font-size:14px;font-weight:700;color:var(--ink-2);white-space:nowrap}
 .why .l2.sv-pr{color:#138061;display:flex;align-items:center;gap:6px}.why .l2.sv-pr{line-height:18px}.why .l2.sv-pr .ph{font-size:16px;margin-top:-1px;vertical-align:0}
-.why .l2.nil{color:var(--mute);font-weight:400}
+.why .l2.nil,td .nil{color:var(--mute);font-weight:400}
 .why .l2.sv-md{color:#d97706}
 .why .l2.sv-hi{color:#a32626}
 .why .l3{color:var(--mute);opacity:.8;font-size:11px;font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -955,7 +955,7 @@ const CONSULTORES = ['Todos os consultores','ADELINO REPRESENTACOES LTDA','A C S
 const CONS_COD = ['','1026','1803','2417','3590','1512','8590','4471','5203','26839','6118','7342','2908','3376','4825','5937'];
 const DEBITO=new Set([3,9,17,26,41]); // exemplos de clientes com débito vencido
 const rows = DATA.map(([n,cod,city,uf,st,stSub,opp0,l1,l2_,l3,last,v,g],i)=>{let l2=l2_;
-  const opp=DEBITO.has(i)?'Débito vencido':opp0;
+  const opp=DEBITO.has(i)?'Débito vencido':((opp0==='Acompanhar'||opp0==='Comprou recentemente')&&i%3===0?null:opp0); // sem oportunidade: só aparece em Toda a carteira
   // variedade de exemplos em "Ação agora": atraso grande, leve, no prazo ("hoje", "amanhã", "em N dias")
   const cm=String(l3).match(/compra a cada (\d+) dias/);
   if(cm&&(opp==='Priorizar'||opp==='Retomada provável')){
@@ -967,7 +967,7 @@ const rows = DATA.map(([n,cod,city,uf,st,stSub,opp0,l1,l2_,l3,last,v,g],i)=>{let
   return {id:i,n,cod,city,uf,st,stSub,opp,l1,l2,l3,last:lastDate,lastNote,
     lastD:new Date(+ld[2],+ld[1]-1,+ld[0]).getTime(),v,g,cons:1+(i%15),
     days:whyDays(l2),
-    tab: opp==='Débito vencido' ? 'carteira' : opp==='Priorizar'||opp==='Retomada provável' ? 'acao' : 'hoje'};
+    tab: opp==='Débito vencido'||!opp ? 'carteira' : opp==='Priorizar'||opp==='Retomada provável' ? 'acao' : 'hoje'};
 });
 function whyDays(s){
   let d=0,m;
@@ -1067,6 +1067,7 @@ function whyA(x){
   return p.length>1?`<span class="tg">${esc(p[0])}</span><span class="vl">${esc(p[1])}</span>${p[2]?`<span class="dt">${esc(p[2])}</span>`:''}`:esc(x.l1);
 }
 function whyHtml(x){
+  if(!x.opp||(x.st==='Ativo'&&x.l3==='sem compra'))return `<div class="why"><div class="l2 nil">—</div></div>`;
   const p=String(x.l1).split(' · ');
   const l1=p.length>1?`<span class="tg">${esc(p[0])}</span><span class="vl">${esc(p[1])}</span>${p[2]?`<span class="dt">${esc(p[2])}</span>`:''}`:`<span class="tg">${esc(x.l1)}</span>`;
   const head=S.tab==='hoje'?`<div class="l1">${l1}</div>`:''; // o orçamento em aberto só aparece em "Para hoje"
@@ -1090,7 +1091,7 @@ function rowCells(x){
   return {
     emp:`<div class="emp${x.g?' hasg':''}"><button type="button" class="en" data-open="${x.id}" title="Ver detalhes de ${esc(x.n)}">${esc(x.n)}</button>${x.g?grpBtn(x):''}<small><span class="cod">cód. ${esc(x.cod)}</span><span>${esc(x.city)} <span class="uf">${x.uf}</span></span></small></div>`,
     st:x.st==='Prospect'?`<div class="ptags"><span class="tag t-Acompanhar">Prospect</span>${x.conc?'<span class="tag t-Conc">Concorrência</span>':''}</div>`:`<div class="stc"><span class="sp sp-${x.st}"><span class="dot" aria-hidden="true"></span>${x.st}</span><small>${esc(stLine(x))}</small></div>`,
-    opp:`<span class="tag t-${OPPC[x.opp]}">${x.opp}</span>`,
+    opp:x.opp?`<span class="tag t-${OPPC[x.opp]}">${x.opp}</span>`:'<span class="nil" aria-label="Sem oportunidade">—</span>',
     why:whyHtml(x),
     btn:`<button type="button" class="rota ${on?'on':''}" data-r="${x.id}" aria-pressed="${on}" aria-label="Rota: ${esc(x.n)}"><i class="ph ph-${on?'check-circle':'path'}" aria-hidden="true"></i>Rota</button>`,
     kb:`<div class="kebab"><button type="button" class="ico-btn" data-fb="Mais" data-m="${x.id}" aria-label="Mais ações: ${esc(x.n)}" aria-haspopup="menu" aria-expanded="false"><i class="ph ph-dots-three-vertical" aria-hidden="true"></i></button></div>`
@@ -1295,12 +1296,12 @@ function openRoute(){
   const list=[...S.route].map(id=>ALL.find(a=>a.id===id)).filter(Boolean);
   if(!list.length){toast('Marque clientes com o botão Rota para montar a rota.');return}
   list.sort((a,b)=>a.uf.localeCompare(b.uf)||a.city.localeCompare(b.city));
-  $('#dl').innerHTML=list.map((x,i)=>`<li><div><strong>${esc(x.n)}</strong><small><span>${esc(x.city)} ${x.uf}</span><span>${esc(x.opp)}</span></small></div></li>`).join('');
+  $('#dl').innerHTML=list.map((x,i)=>`<li><div><strong>${esc(x.n)}</strong><small><span>${esc(x.city)} ${x.uf}</span><span>${esc(x.opp||'Sem oportunidade')}</span></small></div></li>`).join('');
   $('#dlCopy').onclick=()=>{const t=list.map((x,i)=>`${i+1}. ${x.n} (${x.city}/${x.uf})`).join('\n');try{navigator.clipboard.writeText(t).then(()=>toast('Roteiro copiado'),()=>toast('Não foi possível copiar'))}catch(_){toast('Não foi possível copiar')}};
   $('#dlg').showModal();
 }
 $('#rotaTop').onclick=openRoute;$('#dlX').onclick=$('#dlXx').onclick=()=>$('#dlg').close();
-function expRows(){const r=filtered();const h=['Empresa','Código','Cidade','UF','Status','Oportunidade','Última compra','Compras 180d (R$)'];return {r,t:[h].concat(r.map(x=>[x.n,x.cod,x.city,x.uf,stLabel(x),x.opp,x.last,x.v]))}}
+function expRows(){const r=filtered();const h=['Empresa','Código','Cidade','UF','Status','Oportunidade','Última compra','Compras 180d (R$)'];return {r,t:[h].concat(r.map(x=>[x.n,x.cod,x.city,x.uf,stLabel(x),x.opp||'',x.last,x.v]))}}
 function openExp(btn,kb){
   const had=btn.getAttribute('aria-expanded')==='true';closeMenu();btn.setAttribute('aria-expanded','false');if(had)return;
   const d=document.createElement('div');d.className='menu';d.setAttribute('role','menu');d.setAttribute('aria-label','Exportar lista');d.classList.add('mx');
@@ -1420,7 +1421,7 @@ function renderPop(pts){
   const x=p.x,v=mapView();
   let sx,sy;if(LM&&p.lat!=null){const q=LM.latLngToContainerPoint([p.lat,p.lon]);sx=q.x;sy=q.y-18}else{sx=(p.px-v.x0)/v.k;sy=(p.py-v.y0)/v.k}
   const on=S.route.has(x.id);
-  pop.innerHTML=`<button type="button" class="ico-btn mpx" id="mpx" aria-label="Fechar" data-fb="Fechar" title="Fechar"><i class="ph ph-x" aria-hidden="true"></i></button><h3>${esc(x.n)}</h3><div class="sub sep"><span>${esc(x.city)} <span class="uf">${x.uf}</span></span>${x.cod!=='novo'&&x.cod!=='—'?'<span>cód. '+esc(x.cod)+'</span>':''}</div><div class="row"><span class="sp sp-${x.st}"><span class="dot" aria-hidden="true"></span>${stHtml(x)}</span><span style="color:var(--mute)">${esc(stLong(x))}</span></div><div class="row"><span class="tag t-${x.opp.split(' ')[0]}">${esc(x.opp)}</span></div><div class="why" style="margin-bottom:10px"><div class="a">${whyA(x)}</div></div><button type="button" class="rota" id="mpr" aria-pressed="${on}">${on?'Remover da rota':'Adicionar à rota'}</button>`;
+  pop.innerHTML=`<button type="button" class="ico-btn mpx" id="mpx" aria-label="Fechar" data-fb="Fechar" title="Fechar"><i class="ph ph-x" aria-hidden="true"></i></button><h3>${esc(x.n)}</h3><div class="sub sep"><span>${esc(x.city)} <span class="uf">${x.uf}</span></span>${x.cod!=='novo'&&x.cod!=='—'?'<span>cód. '+esc(x.cod)+'</span>':''}</div><div class="row"><span class="sp sp-${x.st}"><span class="dot" aria-hidden="true"></span>${stHtml(x)}</span><span style="color:var(--mute)">${esc(stLong(x))}</span></div><div class="row">${x.opp?`<span class="tag t-${x.opp.split(' ')[0]}">${esc(x.opp)}</span>`:'<span class="nil">Sem oportunidade</span>'}</div><div class="why" style="margin-bottom:10px"><div class="a">${whyA(x)}</div></div><button type="button" class="rota" id="mpr" aria-pressed="${on}">${on?'Remover da rota':'Adicionar à rota'}</button>`;
   pop.hidden=false;
   const W=240,H=pop.offsetHeight,bw=v.cw,bh=v.ch;
   let l=sx+16,t=sy-H/2;if(l+W>bw-8)l=sx-W-16;if(l<8)l=8;t=Math.max(8,Math.min(t,bh-H-8));
