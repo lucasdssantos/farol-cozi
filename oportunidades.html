@@ -788,10 +788,7 @@ dialog.cd.pk{width:min(1000px,calc(100% - 32px));max-height:min(92vh,760px)}
 .pk .cd-kpis{grid-template-columns:repeat(4,minmax(0,1fr))}
 .pk .cd-kpi{padding:var(--s-2) var(--s-3)}
 .pk .cd-kpi .v{font-size:17px;letter-spacing:0}
-.pk-al{display:flex;align-items:flex-start;gap:12px;padding:14px 16px;border-radius:var(--r-md);background:var(--red-soft);color:var(--wine)}
-.pk-al .ph{font-size:20px;flex:none;color:var(--red)}
-.pk-al strong{display:block;font-size:14px;line-height:20px;font-weight:700;letter-spacing:-.1px}
-.pk-al span{display:block;margin-top:2px;font-size:13px;line-height:1.45;font-weight:400;color:var(--ink-2)}
+.pk-al{display:flex;align-items:center;gap:8px;padding:10px 14px;border:1px solid var(--red-line);border-radius:var(--r-sm);background:var(--red-soft);color:var(--wine);font-weight:600;font-size:14px}
 .pk-card{border:1px solid var(--line);border-radius:var(--r-sm);padding:var(--s-3) var(--s-4);background:var(--card)}
 .pk-card .hd{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
 .pk-card h3{margin:0;font-size:14px;font-weight:700}
@@ -1690,7 +1687,7 @@ function cdRenderProspect(){
     <div class="cd-kpi"><div class="k">Indústrias fornecedoras</div><div class="v">${ind}</div><div class="n">Distintas nos últimos 12m</div></div>
     <div class="cd-kpi"><div class="k">Relacionamento desde</div><div class="v">${d2(dt)}</div><div class="n">No mercado</div></div>
     <div class="cd-kpi"><div class="k">Última compra no mercado</div><div class="v">${d2(lastD)}</div><div class="n">Data mais recente</div></div></div>
-  ${x.conc?'<div class="pk-al" role="status"><i class="ph ph-circle-alert" aria-hidden="true"></i><div><strong>Compras de concorrentes diretos</strong><span>Este prospect já tem compras registradas em concorrentes diretos.</span></div></div>':''}
+  ${x.conc?'<div class="pk-al" role="status"><i class="ph ph-warning" aria-hidden="true"></i>Compras de concorrentes diretos</div>':''}
   <section class="pk-card"><div class="hd"><h3>Perfil de compra por segmento</h3><span class="tt">Total: ${brl(vol)}</span></div>
     <div class="pk-ch"><div class="pk-grid">${[0,1,2,3,4].map(()=>'<span></span>').join('')}</div>
     ${seg.map(g=>`<div class="pk-row"><div class="lb">${g[0]}</div><div class="tr"><i style="width:${(g[1]/top*100).toFixed(1)}%;--c:${g[2]}" title="${brl(g[1])}"></i></div></div>`).join('')}
