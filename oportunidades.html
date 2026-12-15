@@ -773,7 +773,7 @@ body.pcd .cd-sec,body.pcd .cd-kpi{break-inside:avoid}}
           <div class="sortc"><span class="lbl" id="chipsL">Ordenar por</span><div class="chips" id="chips" role="group" aria-labelledby="chipsL"></div></div>
         </div>
         <div id="ondeBody"><div class="cities" id="cities"></div>
-        <div class="cap">Mostrando as 8 cidades com mais clientes pedindo ação. Passe o mouse sobre os indicadores para ver os valores completos.</div></div>
+        <div class="cap" id="cap">Mostrando as cidades com mais clientes pedindo ação. Use o filtro de consultor ou a busca por cidade para estreitar.</div></div>
       </section>
 
       <section class="tbl" id="tbl">
@@ -922,6 +922,7 @@ function tabsHtml(){
   $('#tabs').innerHTML=t.map(([k,l])=>`<button type="button" class="tab ${S.tab===k?'on':''}" aria-pressed="${S.tab===k}" data-t="${k}">${l}${k==='hoje'?'':` <small>${TAB_COUNTS[k]}</small>`}</button>`).join('');
 }
 function citiesHtml(){
+  $('#cap').textContent=`Mostrando as ${CITIES.length} cidades com mais clientes pedindo ação. Use o filtro de consultor ou a busca por cidade para estreitar.`;
   const order={'Mais clientes':(a,b)=>b.c-a.c,'Maior R$':(a,b)=>parseFloat(b.v.replace(/\D/g,''))-parseFloat(a.v.replace(/\D/g,'')),'% da carteira local':(a,b)=>b.c/b.t-a.c/a.t,'Mais prospects':(a,b)=>b.p-a.p};
   $('#chips').innerHTML=Object.keys(order).map(k=>`<button type="button" class="chip ${S.chip===k?'on':''}" aria-pressed="${S.chip===k}" data-c="${k}">${k}</button>`).join('');
   const cmp=n=>n>=1000?new Intl.NumberFormat('pt-BR',{notation:'compact',maximumFractionDigits:n>=1e6?1:0}).format(n):n.toLocaleString('pt-BR');
