@@ -366,15 +366,17 @@ html.no-icons .cd-ib[data-fb]::after{content:attr(data-fb)}
 .cd-dh .pc{font-style:normal;font-size:12px;font-weight:600;color:var(--ink-2);background:var(--muted-bg);border-radius:99px;min-width:46px;text-align:center;padding:2px 8px;font-variant-numeric:tabular-nums}
 .cd-dh .nm{font-size:13px;font-weight:500}
 .cd-dh .d.up{color:var(--green)}.cd-dh .d.dn{color:var(--t-reativar-fg)}
-.cd-dp{padding:2px 14px 12px 44px}
+.cd-dp{padding:4px 16px 10px 16px;background:var(--bg);border-top:1px solid var(--line-soft)}
 @media(max-width:700px){.cd-dh{grid-template-columns:16px 1fr auto;row-gap:6px}.cd-dh .t{grid-column:2/-1;order:3}}
 .cd-it{width:100%;min-width:0;border-collapse:collapse;font-size:12px;table-layout:fixed}
 .cd-it thead,.cd-it thead tr,.cd-it tbody tr,.cd-it tbody tr:hover,.cd-it tbody tr:nth-child(even){background:none}
 .cd-it td,.cd-it th{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.cd-it th:nth-child(1){width:84px}.cd-it th:nth-child(3){width:90px}.cd-it th:nth-child(4){width:130px}
-.cd-it tbody tr+tr td{border-top:1px solid var(--line-soft)}
-.cd-it th{text-align:left;font-size:10.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--mute);font-weight:600;padding:6px 10px 6px 0;border-bottom:1px solid var(--line-soft);background:none;position:static;box-shadow:none}
-.cd-it td{padding:6px 10px 6px 0;color:var(--ink-2)}
+.cd-it th:nth-child(1){width:72px}.cd-it th:nth-child(3){width:84px}.cd-it th:nth-child(4){width:110px}
+.cd-it tbody tr:first-child td{padding-top:8px}
+.cd-it td,.cd-it tbody tr{border:0}
+.cd-it th{text-align:left;font-size:10.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--mute);font-weight:600;padding:8px 10px 6px 0;border-bottom:1px solid var(--line);background:none;position:static;box-shadow:none}
+.cd-it td{padding:3px 10px 3px 0;color:var(--ink-2);line-height:1.4}
+.cd-it td.r:nth-child(3){color:var(--mute)}
 .cd-it .r{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.cd-it th.r{padding-right:10px}.cd-it th.r:last-child{padding-right:0}.cd-it td.r:last-child{padding-right:0;color:var(--ink);font-weight:600}
 .cd-it .cod{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;color:var(--mute);font-size:11px}
 .cd-bars{display:grid;gap:10px}
