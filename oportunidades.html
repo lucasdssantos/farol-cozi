@@ -613,7 +613,7 @@ td .tag,.rc .tag{cursor:default;user-select:text}
 .why .l1 .vl{font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
 .why .l1 .dt{font-variant-numeric:tabular-nums;flex:none}
 .why .l2{font-size:14px;font-weight:700;color:var(--ink-2);white-space:nowrap}
-.why .l2.sv-pr{color:#138061;display:flex;align-items:center;gap:6px}.why .l2.sv-pr .lu{flex:none}
+.why .l2.sv-pr{color:#138061;display:flex;align-items:center;gap:6px}.why .l2.sv-pr{line-height:18px}.why .l2.sv-pr .lu{flex:none;display:block;margin-top:-1px}
 .why .l2.nil{color:var(--mute);font-weight:400}
 .why .l2.sv-md{color:#d97706}
 .why .l2.sv-hi{color:#a32626}
@@ -1006,7 +1006,7 @@ function whyHtml(x){
     const cad=+(String(x.l3).match(/(\d+)/)||[])[1],r=cad?dn/cad:0;
     if(S.tab==='carteira'||S.tab==='acao'){
       if(!cad&&S.tab==='carteira')return `<div class="why"><div class="l2 nil">—</div></div>`;
-      if(cad&&dn<=cad){const f=cad-dn,t=f<=0?'hoje':f===1?'amanhã':`em ${f} dias`;return `<div class="why"><div class="l2 sv-pr"><svg class="lu" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="m9 16 2 2 4-4"/></svg>${t}</div><div class="l3">compra prevista</div></div>`}
+      if(cad&&dn<=cad){const f=cad-dn,t=f<=0?'hoje':f===1?'amanhã':`em ${f} dias`;return `<div class="why"><div class="l2 sv-pr"><svg class="lu" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 14v2.2l1.6 1"/><path d="M16 2v4"/><path d="M21 7.5V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.5"/><path d="M3 10h5"/><path d="M8 2v4"/><circle cx="16" cy="16" r="6"/></svg>${t}</div><div class="l3">compra prevista</div></div>`}
     }
     sev=r>=3?'hi':(r>=1.2||S.tab==='acao')?'md':'ok';l2=esc(x.l2);
     if(cad)l3=raw?`compra a cada ${cad} dias`:`Ritmo habitual: a cada ${cad} dias`;
