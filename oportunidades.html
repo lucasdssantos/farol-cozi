@@ -1531,7 +1531,7 @@ function cdRenderProspect(){
   const cn=grpData(x)[0].cnpj,d2=d=>d.toLocaleDateString('pt-BR');
   $('#cdlg').classList.add('pk');
   $('#cdBody').innerHTML=`<div class="cd-top"><div style="min-width:0"><h2 id="cdT">${esc(x.n)}</h2>
-  <div class="pk-id"><button type="button" class="cnpj" data-cnpj="${cn}" title="Copiar CNPJ" aria-label="Copiar CNPJ ${cn}">${cn}</button><span class="cd-pill">Prospect</span><span class="cd-pill mk">Dados de Mercado</span><span>${esc(x.city)} — ${x.uf}</span></div>
+  <div class="pk-id"><button type="button" class="cnpj" data-cnpj="${cn}" title="Copiar CNPJ" aria-label="Copiar CNPJ ${cn}">${cn}</button><span class="cd-pill">Prospect</span><span class="cd-pill mk">Dados de Mercado</span><span>${esc(x.city)}, ${x.uf}</span></div>
   <div class="cd-act"><a class="btn" href="${gl}" target="_blank" rel="noopener"><i class="ph ph-map-pin" aria-hidden="true"></i>Ver no Google</a></div></div>
   <button type="button" class="ico-btn cdx" id="cdX" aria-label="Fechar" data-fb="Fechar" title="Fechar"><i class="ph ph-x" aria-hidden="true"></i></button></div>
   <div class="cd-scroll"><div class="cd-kpis">
