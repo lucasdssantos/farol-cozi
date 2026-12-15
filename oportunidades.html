@@ -801,39 +801,47 @@ dialog.cd.pk{width:min(1000px,calc(100% - 32px));max-height:min(92vh,760px)}
 @media(max-width:700px){.pk .cd-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.pk-row{grid-template-columns:96px minmax(0,1fr)}.pk-grid{left:106px}.pk-ax{margin-left:106px}}
 
 /* solicitar afastamento */
-dialog.af{width:min(520px,calc(100% - 32px));max-height:min(90vh,720px);background:var(--card);color:var(--ink);display:none;flex-direction:column;overflow:hidden}
+dialog.af{width:min(520px,calc(100% - 32px));max-height:min(90vh,740px);background:var(--card);color:var(--ink);display:none;flex-direction:column;overflow:hidden}
 dialog.af[open]{display:flex}
-.af .dh{align-items:flex-start;padding:var(--s-4) var(--s-3) var(--s-3) var(--s-4);border-bottom:0}
-.af .dh h2{font-size:17px}
-.af .afn{margin-top:2px;font-size:12px;font-weight:600;color:var(--mute);text-transform:uppercase;letter-spacing:.01em;overflow-wrap:anywhere}
-.af .afb{padding:0 var(--s-4) var(--s-4);overflow:auto;display:grid;gap:var(--s-3);font-size:13px;color:var(--ink-2)}
-.af .afb p{margin:0}
-.af .afm{border:1px solid var(--line);border-radius:var(--r-sm);padding:var(--s-3);display:grid;gap:var(--s-3);background:var(--paper)}
-.af .afe{display:flex;align-items:center;gap:8px;padding:10px 12px;color:var(--ink-2)}.af .afe .ph{font-size:16px;color:var(--mute)}
-.af .afm h3{margin:0;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--mute)}
-.af .afw{display:flex;gap:8px;align-items:flex-start;padding:10px 12px;border-radius:var(--r-sm);background:#fef3c7;border:1px solid #fde68a;color:#7c4a03;line-height:1.4}
+.af .dh{align-items:flex-start;padding:var(--s-5) var(--s-4) 0 var(--s-5);border-bottom:0}
+.af .dh h2{font-size:18px;line-height:1.25}
+.af .afn{margin-top:4px;font-size:13px;font-weight:600;color:var(--ink-2);overflow-wrap:anywhere}
+.af .afb{padding:var(--s-3) var(--s-5) var(--s-4);overflow:auto;display:grid;gap:var(--s-4);font-size:13px;color:var(--ink-2)}
+.af .afb p{margin:0;color:var(--mute);line-height:1.45}
+.af .afm{display:grid;gap:var(--s-3)}
+.af .afm h3,.af .afl{margin:0;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--mute)}
+.af .afw{display:flex;gap:8px;align-items:flex-start;padding:10px 12px;border-radius:var(--r-sm);background:#fef6d8;color:#7c4a03;line-height:1.4}
 .af .afw .ph{font-size:16px;margin-top:1px;flex:none}
-.af .afs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s-3)}
-.af .afs>div{display:flex;flex-direction:column;justify-content:space-between}
-.af .afs div>span{display:block;font-size:11px;color:var(--mute);line-height:1.3}
-.af .afs div>b{display:block;margin-top:2px;font-size:14px;color:var(--ink);font-variant-numeric:tabular-nums}
+.af .afs{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:var(--s-4);align-items:end}
+.af .afs span{display:block;font-size:12px;color:var(--mute);line-height:1.3;min-height:31px}
+.af .afs b{display:block;margin-top:2px;font-size:15px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
 .af .afc{display:flex;align-items:center;gap:6px;color:var(--wine);font-weight:600}
 .af .afc .ph{font-size:15px}
-.af label.afl{display:flex;justify-content:space-between;align-items:baseline;font-weight:600;color:var(--ink)}
-.af label.afl small{font-weight:400;color:var(--mute);font-size:12px}
-.af .afq{display:flex;flex-wrap:wrap;gap:6px}
-.af .afq button{border:1px solid var(--line);background:var(--card);border-radius:99px;height:28px;padding:0 12px;font-size:12px;font-weight:500;color:var(--ink-2)}
-.af .afq button:hover{background:var(--muted-bg)}
-.af .afq button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--on-accent)}
-.af textarea{width:100%;min-height:96px;resize:vertical;border:1px solid var(--line-strong);border-radius:var(--r-ctl);padding:10px 12px;background:var(--card);font-size:13px;line-height:1.45;transition:border-color .12s,box-shadow .12s}
+.af .afe{display:flex;align-items:center;gap:8px;color:var(--mute)}
+.af .afe .ph{font-size:16px}
+.af .afsec{display:grid;gap:10px}
+.af .afl{display:flex;justify-content:space-between;align-items:baseline}
+.af .afl small{font-size:11px;font-weight:600;letter-spacing:.05em;color:var(--red)}
+.af .afq{display:flex;flex-wrap:wrap;gap:8px}
+.af .afq button{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line-strong);background:var(--card);border-radius:99px;height:32px;padding:0 14px;font-size:13px;font-weight:500;color:var(--ink-2);transition:background .12s,border-color .12s,color .12s}
+.af .afq button:hover{background:var(--muted-bg);color:var(--ink)}
+.af .afq button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--on-accent);font-weight:600}
+.af .afq button .ph{font-size:14px}
+.af .aft{display:grid;gap:6px}
+.af textarea{width:100%;min-height:84px;resize:none;border:1px solid var(--line-strong);border-radius:var(--r-ctl);padding:10px 12px;background:var(--card);font-size:13px;line-height:1.45;transition:border-color .12s,box-shadow .12s}
 .af textarea:focus,.af textarea:focus-visible{outline:none;border-color:var(--ink-2);box-shadow:0 0 0 3px rgba(42,31,27,.07)}
 .af textarea::placeholder{color:var(--mute);opacity:.75}
-.af textarea[aria-invalid=true],.af textarea[aria-invalid=true]:focus{border-color:var(--red);box-shadow:0 0 0 3px rgba(220,38,38,.10)}
-.af .afh{font-size:12px;line-height:16px;color:var(--mute);min-height:16px;margin-top:-4px;padding-left:2px}
+.af textarea[aria-invalid=true]{border-color:var(--red)}
+.af .afh{display:flex;justify-content:space-between;gap:12px;font-size:12px;line-height:16px;color:var(--mute)}
 .af .afh.err{color:var(--red)}
+.af .afh .ct{font-variant-numeric:tabular-nums;white-space:nowrap}
+.af .df{border-top:1px solid var(--line);padding:var(--s-3) var(--s-5)}
+.af .df .btn{height:38px;padding:0 18px}
+.af #afC{background:var(--card);border-color:var(--line-strong);color:var(--ink)}
+.af #afC:hover{background:var(--muted-bg)}
 .btn.go{background:var(--red);border-color:var(--red);color:var(--on-accent)}
 .btn.go:hover:not(:disabled){filter:brightness(.94)}
-.btn.go:disabled{opacity:.45;cursor:not-allowed}
+.btn.go:disabled{background:var(--muted-bg);border-color:var(--line);color:var(--mute);cursor:not-allowed;opacity:1}
 @media(max-width:520px){.af .afs{grid-template-columns:1fr 1fr}}
 /* ajuste fino de proporção dos ícones Lucide */
 .info{display:inline-flex;align-items:center;justify-content:center;line-height:1}.info .ph{font-size:15px;vertical-align:0;display:block}
@@ -1874,42 +1882,47 @@ render();
 /* ---------- solicitar afastamento ---------- */
 const REQ=new Set();
 (()=>{
-  const dlg=$('#afdlg'),B=$('#afB'),ok=$('#afOk');let X=null;
-  const MOT=['Empresa encerrada','Fora do perfil','Já é nosso cliente','Cadastro duplicado','Sem interesse'];
-  const valid=()=>$('#afM').value.trim().length>=5;
-  const sync=()=>{ok.disabled=!valid()};
+  const dlg=$('#afdlg'),B=$('#afB'),ok=$('#afOk');let X=null,SEL=null;
+  const MOT=['Loja fechou / encerrou','Sem perfil / giro','Problemas financeiros / crédito','Outro CNPJ / grupo','Fora da área / carteira','Sem interesse / concorrência','Outro motivo'];
+  const OUT='Outro motivo',MIN=10;
+  const txt=()=>$('#afM').value.trim();
+  const need=()=>SEL===null||SEL===OUT; // detalhe obrigatório
+  const valid=()=>need()?txt().length>=MIN:true;
+  const sync=(touched)=>{
+    const t=$('#afM'),h=$('#afH'),n=txt().length;
+    ok.disabled=!valid();
+    t.placeholder=need()?(SEL===OUT?'Descreva o motivo (mínimo 10 caracteres)':'Ou escreva o motivo aqui (mínimo 10 caracteres)'):'Acrescente detalhes (opcional)';
+    const bad=touched&&need()&&n>0&&n<MIN;
+    t.toggleAttribute('aria-invalid',bad);if(!bad)t.removeAttribute('aria-invalid');
+    h.className='afh'+(bad?' err':'');
+    const msg=SEL===OUT?'Obrigatório: descreva o motivo com pelo menos 10 caracteres.':SEL?'Opcional: complemente o motivo se ajudar na aprovação.':'Escolha um motivo acima. “Outro motivo” exige escrever o detalhe.';
+    h.innerHTML=`<span>${msg}</span>${need()?`<span class="ct">${Math.min(n,MIN)}/${MIN}</span>`:''}`;
+  };
   window.afOpen=x=>{
-    X=x;const pr=x.st==='Prospect';
+    X=x;SEL=null;const pr=x.st==='Prospect';
     $('#afN').textContent=x.n;
-    let m='';
-    const has=pr||x.id%3===0; // clientes que já compram: parte deles tem dados de mercado
-    if(!has)m='<div class="afm afe"><i class="ph ph-info" aria-hidden="true"></i>Sem dados de mercado para este cliente.</div>';
-    if(has){const d=mkData(x);
+    const has=pr||x.id%3===0;let m='';
+    if(!has)m='<div class="afm"><div class="afe"><i class="ph ph-info" aria-hidden="true"></i>Sem dados de mercado para este cliente.</div></div>';
+    else{const d=mkData(x);
       m=`<div class="afm"><h3>Dados de mercado</h3>${d.dias<=90?`<div class="afw" role="alert"><i class="ph ph-warning" aria-hidden="true"></i><span>Este cliente segue comprando no mercado (última compra há ${d.dias} ${d.dias===1?'dia':'dias'}). Confirme o motivo antes de afastar.</span></div>`:''}
       <div class="afs"><div><span>Compras nos últimos 12 meses</span><b>${d.vol.toLocaleString('pt-BR',{style:'currency',currency:'BRL'})}</b></div><div><span>Indústrias fornecedoras</span><b>${d.ind}</b></div><div><span>Última compra no mercado</span><b>${d.lastD.toLocaleDateString('pt-BR')}</b></div></div>
       ${x.conc?'<div class="afc"><i class="ph ph-warning" aria-hidden="true"></i>Compra de concorrentes diretos</div>':''}</div>`}
     B.innerHTML=`<p>Ao aprovar, ${pr?'o cliente sai das listagens de prospect.':'o cliente entra na fila de afastamento no ERP (continua visível até o ERP refletir).'}</p>${m}
-    <label class="afl" for="afM">Motivo <small>obrigatório</small></label>
-    <div class="afq" role="group" aria-label="Motivos mais comuns">${MOT.map(t=>`<button type="button" aria-pressed="false">${t}</button>`).join('')}</div>
-    <textarea id="afM" rows="3" maxlength="400" placeholder="Descreva o motivo do afastamento" aria-describedby="afH"></textarea>
-    <div class="afh" id="afH">Escolha um motivo acima ou escreva o seu.</div>`;
-    ok.disabled=true;dlg.showModal();$('#afM').focus();
+    <div class="afsec"><div class="afl" id="afLb">Motivo <small>OBRIGATÓRIO</small></div>
+    <div class="afq" role="group" aria-labelledby="afLb">${MOT.map(t=>`<button type="button" aria-pressed="false">${t}</button>`).join('')}</div></div>
+    <div class="aft"><textarea id="afM" rows="3" maxlength="400" aria-label="Detalhe do motivo" aria-describedby="afH"></textarea><div class="afh" id="afH"></div></div>`;
+    sync();dlg.showModal();B.querySelector('.afq button').focus();
   };
   B.addEventListener('click',e=>{
     const b=e.target.closest('.afq button');if(!b)return;
-    const t=$('#afM'),on=b.getAttribute('aria-pressed')==='true';
-    B.querySelectorAll('.afq button').forEach(o=>o.setAttribute('aria-pressed','false'));
-    if(on){t.value=''}else{b.setAttribute('aria-pressed','true');t.value=b.textContent}
-    t.removeAttribute('aria-invalid');$('#afH').className='afh';sync();t.focus();
+    const on=b.getAttribute('aria-pressed')==='true';
+    B.querySelectorAll('.afq button').forEach(o=>{o.setAttribute('aria-pressed','false');o.querySelector('.ph')?.remove()});
+    SEL=on?null:b.textContent;
+    if(!on){b.setAttribute('aria-pressed','true');b.insertAdjacentHTML('afterbegin','<i class="ph ph-check" aria-hidden="true"></i>');if(SEL===OUT)$('#afM').focus()}
+    sync();
   });
-  B.addEventListener('input',e=>{
-    if(e.target.id!=='afM')return;
-    const v=e.target.value.trim();B.querySelectorAll('.afq button').forEach(o=>o.setAttribute('aria-pressed',String(o.textContent===v)));
-    if(valid()){e.target.removeAttribute('aria-invalid');$('#afH').className='afh'}sync();
-  });
-  B.addEventListener('focusout',e=>{
-    if(e.target.id==='afM'&&!valid()&&e.target.value.length){e.target.setAttribute('aria-invalid','true');const h=$('#afH');h.className='afh err';h.textContent='Descreva o motivo com pelo menos 5 caracteres.'}
-  });
+  B.addEventListener('input',e=>{if(e.target.id==='afM')sync(false)});
+  B.addEventListener('focusout',e=>{if(e.target.id==='afM')sync(true)});
   ok.onclick=()=>{
     if(!valid()||!X)return;REQ.add(X.id);dlg.close();toast('Afastamento solicitado para '+X.n.toLowerCase());
     if(typeof render==='function')render();
