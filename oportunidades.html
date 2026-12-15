@@ -101,7 +101,9 @@ button{cursor:pointer;touch-action:manipulation}
 .nav .lb{opacity:1;transition:opacity .22s ease .12s}
 .side.rail .lb{opacity:0;pointer-events:none;transition:opacity .1s ease}
 .nav .badge{position:absolute;right:12px;top:50%;margin:-9px 0 0;padding:0 5px;box-shadow:0 0 0 0 transparent;transition:all var(--t-side) var(--ease-side)}
-.side.rail .badge{top:-5px;margin:0;right:-6px;box-shadow:0 0 0 2px var(--wine)}
+.nav .badge{line-height:1;font-variant-numeric:tabular-nums;padding-top:1px}
+.side.rail .badge{top:-4px;margin:0;right:-5px;min-width:16px;height:16px;padding:1px 0 0;font-size:10px;box-shadow:0 0 0 2px var(--wine)}
+.side.rail .badge[data-w="3"]{padding:1px 4px 0}
 .side.rail .nav a.on .badge{box-shadow:0 0 0 2px var(--wine-2)}
 .navfoot{transition:margin var(--t-side) var(--ease-side)}
 .navfoot a,.navfoot button{transition:width var(--t-side) var(--ease-side),margin var(--t-side) var(--ease-side),padding var(--t-side) var(--ease-side),border-radius var(--t-side) var(--ease-side),background-color .15s}
@@ -2748,7 +2750,7 @@ document.addEventListener('mouseleave',e=>{if(e.target.classList&&e.target.class
     const c=cnt(),tb=document.getElementById('adTabs');
     tb.innerHTML=TABS.map(([k,l])=>`<button type="button" class="tab ${S.tab===k?'on':''}" aria-pressed="${S.tab===k}" data-t="${k}">${l} <small>${c[k]}</small></button>`).join('');
     const nb=document.getElementById('navAfB');
-    if(nb){nb.textContent=c.pend;nb.hidden=!c.pend;const a=nb.closest('[data-view]');if(a)a.setAttribute('aria-label','Afastamentos'+(c.pend?`, ${c.pend} pendente${c.pend>1?'s':''}`:''))}
+    if(nb){nb.textContent=c.pend;nb.dataset.w=String(c.pend).length>2?'3':'';nb.hidden=!c.pend;const a=nb.closest('[data-view]');if(a)a.setAttribute('aria-label','Afastamentos'+(c.pend?`, ${c.pend} pendente${c.pend>1?'s':''}`:''))}
     document.getElementById('adSub').innerHTML=SUB[S.tab]();
     document.getElementById('adm').classList.toggle('p',S.tab==='pend');
     /* filtros do topo */
