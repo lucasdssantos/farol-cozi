@@ -878,15 +878,18 @@ dialog.af[open]{display:flex}
 .rac .btn{height:34px;font-size:13px}
 .rac .ghost{border-color:transparent;background:none;color:var(--ink-2)}
 .rac .ghost:hover{background:var(--muted-bg)}
-.rmore{display:none;margin-left:auto;width:36px;padding:0;justify-content:center}
+.rmore{display:inline-flex;width:36px;padding:0;justify-content:center;height:34px}
 .rmore .ph{font-size:18px}
 .rmenu{position:absolute;right:12px;top:calc(100% + 4px);z-index:900;min-width:200px;background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);box-shadow:0 10px 30px rgba(42,31,27,.16);padding:6px;display:grid}
 .rmenu[hidden]{display:none}
-.rmenu button{border:0;background:none;height:44px;border-radius:var(--r-sm);display:flex;align-items:center;gap:10px;padding:0 12px;font-size:14px;font-weight:600;color:var(--ink);text-align:left}
-.rmenu button:hover{background:var(--muted-bg)}
+.rmenu button,.rmenu a{text-decoration:none;border:0;background:none;height:44px;border-radius:var(--r-sm);display:flex;align-items:center;gap:10px;padding:0 12px;font-size:14px;font-weight:600;color:var(--ink);text-align:left;background:none}
+.rmenu button:hover,.rmenu a:hover{background:var(--muted-bg)}
+.rmenu button:disabled{opacity:.45;cursor:default}
+.rmenu a[hidden]{display:none}
+.rmenu .mo{display:none}
 .rmenu .ph{font-size:17px;color:var(--ink-2)}
 .rprog{display:flex;align-items:center;gap:var(--s-4);padding:var(--s-3) clamp(12px,1.6vw,24px);background:var(--card);border-bottom:1px solid var(--line);font-size:13px;color:var(--ink-2)}
-.rbar{flex:1;height:6px;border-radius:99px;background:var(--muted-bg);overflow:hidden;min-width:60px}
+.rbar{flex:1;height:4px;border-radius:99px;background:var(--muted-bg);overflow:hidden;min-width:60px}
 .rbar i{display:block;height:100%;width:0;border-radius:99px;background:var(--green);transition:width .25s}
 .rcnt{font-weight:600;color:var(--ink);white-space:nowrap}
 .reta{white-space:nowrap;color:var(--mute)}
@@ -895,48 +898,43 @@ dialog.af[open]{display:flex}
 .ropt[hidden]{display:none}
 .ropt>.ph{font-size:17px;color:var(--ink-2)}
 .ropt .ropa{margin-left:auto;display:flex;gap:8px}
-.rbody{flex:1;min-height:0;display:grid;grid-template-columns:minmax(300px,340px) minmax(0,1fr)}
-.rbody.col{grid-template-columns:0 minmax(0,1fr)}
-.rbody.col .rside{visibility:hidden;border-right:0}
+.rbody{flex:1;min-height:0;display:grid;grid-template-columns:300px minmax(0,1fr)}
 .rside{display:flex;flex-direction:column;min-height:0;background:var(--paper);border-right:1px solid var(--line);overflow:hidden}
-.rtool{display:flex;gap:8px;padding:var(--s-3);border-bottom:1px solid var(--line-soft);flex-wrap:wrap}
 .btn.sm{height:30px;font-size:12px;padding:0 10px;text-decoration:none;color:var(--ink)}
 .btn.sm.go{color:var(--on-accent)}
-.rscroll{flex:1;min-height:0;overflow:auto;padding:var(--s-3);display:grid;gap:var(--s-3);align-content:start}
+.rscroll{flex:1;min-height:0;overflow:auto;padding:var(--s-3);display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s-3);align-content:start}
 .rscroll[inert]{opacity:.55}
-.rlist{list-style:none;margin:0;padding:0;display:grid;gap:6px;align-content:start}
+.rlist{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:6px;align-content:start}
 .rfin{border:1px solid var(--green);border-radius:var(--r-md);background:#f0fdf4;padding:12px 14px;display:grid;grid-template-columns:auto 1fr;gap:2px 10px;align-items:center}
 .rfin>.ph{font-size:22px;color:var(--green);grid-row:span 2}
 .rfin h3{margin:0;font-size:14px}
 .rfin p{margin:0;color:var(--ink-2);font-size:13px;line-height:1.4}
-.rs{border:1px solid var(--line);border-radius:var(--r-sm);background:var(--card);padding:8px 8px 8px 4px;cursor:pointer;transition:border-color .12s,box-shadow .12s;touch-action:pan-y;display:grid;gap:8px}
+.rs{border:1px solid var(--line);border-radius:var(--r-sm);background:var(--card);padding:8px 8px 8px 4px;cursor:pointer;transition:border-color .12s,box-shadow .12s;touch-action:pan-y;display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
 .rs:hover{border-color:var(--line-strong)}
-.rs.open{border-color:var(--ink-2);box-shadow:0 0 0 3px rgba(42,31,27,.07)}
+.rs.open{border-color:var(--red);box-shadow:0 0 0 3px var(--red-soft)}
 .rs.drag{position:relative;z-index:5;box-shadow:0 10px 24px rgba(42,31,27,.22);border-color:var(--ink-2);cursor:grabbing;transition:none}
-.rs .rr{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;gap:8px;align-items:center}
-.rs .grip{border:0;background:none;color:var(--mute);width:22px;height:32px;display:grid;place-items:center;border-radius:6px;cursor:grab;touch-action:none;opacity:.5}
+.rs .rr{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;gap:6px;align-items:center}
+.rs .grip{border:0;background:none;color:var(--mute);width:18px;height:32px;display:grid;place-items:center;border-radius:6px;cursor:grab;touch-action:none;opacity:.5}
 .rs:hover .grip,.rs .grip:focus-visible,.rs.open .grip{opacity:1}
 @media(hover:none){.rs .grip{opacity:.8}}
 .rs .grip .ph{font-size:17px}
 .rs .grip:hover{color:var(--ink);background:var(--muted-bg)}
-.rs .n{width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--on-accent);display:grid;place-items:center;font-size:12px;font-weight:700}
+.rs .n{width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--on-accent);display:grid;place-items:center;font-size:12px;font-weight:700}
 .rs.done .n{background:var(--green)}
-.rs.open .n{background:var(--red)}
 .rs .n .ph{font-size:14px}
 .rs .nmr{display:flex;align-items:center;gap:6px;min-width:0}
 .rs .nm{font-size:13px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
 .rs.done .nm{color:var(--mute);font-weight:600}
-.rs .nxp{flex:none;height:18px;padding:0 7px;border-radius:99px;background:var(--muted-bg);border:1px solid var(--line-strong);color:var(--ink-2);font-size:10.5px;font-weight:700;display:inline-flex;align-items:center}
 .rs .ad{font-size:12px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .rs.open .nm,.rs.open .ad{white-space:normal;overflow:visible}
-.rs .lg{display:grid;justify-items:end;font-size:12px;color:var(--mute);white-space:nowrap;line-height:1.35}
+.rs .lg{display:grid;justify-items:end;font-size:11px;color:var(--mute);white-space:nowrap;line-height:1.35}
 .rs .lg b{color:var(--ink-2);font-weight:700}
-.rs .acts{display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding-left:4px}
-.rs .acts .btn{height:34px;font-size:13px;text-decoration:none;color:var(--ink)}
+.rs .acts{display:flex;gap:6px;flex-wrap:nowrap;align-items:center;padding-left:2px}
+.rs .acts .btn{height:34px;font-size:13px;white-space:nowrap;text-decoration:none;color:var(--ink)}
 .rs .acts .btn .ph{font-size:16px}
 .rs .acts .ok{background:var(--green);border-color:var(--green);color:var(--on-accent)}
 .rs .acts .ok:hover{background:#166534}
-.rs .acts .ter{border-color:transparent;background:none;color:var(--ink-2)}
+.rs .acts .ter{color:var(--ink-2)}
 .rs .acts .ter:hover{background:var(--muted-bg)}
 .rs .acts .ic{width:34px;padding:0;justify-content:center}
 .rs .pa{display:contents}
@@ -965,21 +963,19 @@ dialog.af[open]{display:flex}
 .rbtn{position:absolute;z-index:500;width:36px;height:36px;border-radius:10px;border:1px solid var(--line-strong);background:var(--card);color:var(--ink);display:grid;place-items:center;box-shadow:0 4px 14px rgba(42,31,27,.14)}
 .rbtn:hover{background:var(--muted-bg)}
 .rbtn .ph{font-size:18px}
-.rtog{left:12px;top:12px}
 .rall{right:10px;top:100px}
-.rcalc{position:absolute;left:56px;top:12px;z-index:500;display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 12px;border-radius:99px;border:1px solid var(--line-strong);background:var(--card);color:var(--ink-2);font-size:13px;font-weight:600;box-shadow:0 4px 14px rgba(42,31,27,.14)}
+.rcalc{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);z-index:500;display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 20px;border-radius:99px;border:1px solid var(--red);background:var(--red);color:var(--on-accent);font-size:14px;font-weight:600;box-shadow:0 6px 18px rgba(42,31,27,.28)}
 .rcalc[hidden]{display:none}
-.rcalc .ph{font-size:15px}
+.rcalc .ph{font-size:16px}
+.rcalc:hover:not(:disabled){background:#b91c1c}
+.rcalc.load{background:var(--card);border-color:var(--line-strong);color:var(--ink-2)}
 .rcalc.load .ph{animation:rspin 1s linear infinite}
-button.rcalc.est{cursor:pointer;color:#92400e;background:#fffbeb;border-color:#fcd34d}
-button.rcalc.est:hover{background:#fef3c7}
 @keyframes rspin{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.rcalc.load .ph{animation:none}}
 .rnomap{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);background:var(--muted-bg);z-index:400;padding:20px;text-align:center}
-.rpin{width:28px;height:28px;border-radius:50%;background:var(--ink);color:#fff;border:2.5px solid #fff;box-shadow:0 2px 6px rgba(42,31,27,.4);display:grid;place-items:center;font-size:12px;font-weight:700}
+.rpin{width:24px;height:24px;border-radius:50%;background:var(--ink);color:#fff;border:2.5px solid #fff;box-shadow:0 2px 6px rgba(42,31,27,.4);display:grid;place-items:center;font-size:11px;font-weight:700}
 .rpin.ok{background:var(--green)}
-.rpin.cur{background:var(--red);transform:scale(1.18)}
-.rpin.sel{background:var(--red);transform:scale(1.18);box-shadow:0 0 0 3px #fff,0 0 0 5px var(--red),0 4px 10px rgba(42,31,27,.35)}
+.rpin.sel{transform:scale(1.25);box-shadow:0 0 0 3px #fff,0 0 0 5px var(--red),0 4px 10px rgba(42,31,27,.35)}
 .rpin .ph{font-size:14px}
 .leaflet-tooltip.rlbl{background:var(--card);color:var(--ink);border:1px solid var(--line-strong);border-radius:8px;box-shadow:0 3px 10px rgba(42,31,27,.18);font:600 12px/1.2 inherit;padding:4px 8px}
 .leaflet-tooltip.rlbl::before{display:none}
@@ -997,10 +993,9 @@ dialog.cf[open]{display:flex}
 .cf p{margin:0;color:var(--mute);line-height:1.45;font-size:13px}
 .cf .df{border-top:0;padding:var(--s-3) var(--s-5) var(--s-4)}
 @media(max-width:900px){
-  .rac{display:none}.rmore{display:inline-flex}
-  .rbody,.rbody.col{grid-template-columns:1fr;grid-template-rows:minmax(200px,44%) minmax(0,1fr)}.rbody.col .rside{visibility:visible}
+  .rac{display:none}.rmore{margin-left:auto}.rmenu .mo{display:flex}
+  .rbody{grid-template-columns:1fr;grid-template-rows:minmax(200px,44%) minmax(0,1fr)}
   .rmapw{order:1}.rside{order:2;border-right:0;border-top:1px solid var(--line)}
-  .rtool{display:none}
   .rs .pa{display:none}
   .rprog{flex-wrap:wrap;gap:6px 12px}
   .rprog .rbar{flex:1 1 100%;order:3}
@@ -1010,7 +1005,6 @@ dialog.cf[open]{display:flex}
   .rmob .btn .ph{font-size:18px}
   .rmob .ok{background:var(--green);border-color:var(--green);color:var(--on-accent)}
   .rmob .go{color:var(--on-accent)}
-  .rtog{display:none}
   .rall{top:100px}
   .ropt{flex-wrap:wrap}.ropt .ropa{margin-left:0;width:100%}.ropt .ropa .btn{flex:1;height:40px}
   body.inrota #toast.toast{bottom:88px}
@@ -1198,14 +1192,14 @@ th .ar .ph,th button .ph{font-size:14px;vertical-align:-.2em}
         <div class="rtt"><h2 id="rT">Rota ativa</h2><span id="rSub"></span></div>
         <div class="rac" id="rAc"><button type="button" class="btn" data-ra="save"><i class="ph ph-save" aria-hidden="true"></i>Salvar rota</button><button type="button" class="btn ghost" data-ra="clr"><i class="ph ph-trash" aria-hidden="true"></i>Limpar</button><button type="button" class="btn go" data-ra="end"><i class="ph ph-flag-check" aria-hidden="true"></i>Encerrar rota</button></div>
         <button type="button" class="btn rmore" id="rMore" aria-label="Mais ações" aria-haspopup="menu" aria-expanded="false"><i class="ph ph-ellipsis" aria-hidden="true"></i></button>
-        <div class="rmenu" id="rMenu" role="menu" hidden><button type="button" role="menuitem" data-ra="save"><i class="ph ph-save" aria-hidden="true"></i>Salvar rota</button><button type="button" role="menuitem" data-ra="clr"><i class="ph ph-trash" aria-hidden="true"></i>Limpar rota</button><button type="button" role="menuitem" data-ra="end"><i class="ph ph-flag-check" aria-hidden="true"></i>Encerrar rota</button></div>
+        <div class="rmenu" id="rMenu" role="menu" hidden><button type="button" role="menuitem" id="rOpt"><i class="ph ph-sparkles" aria-hidden="true"></i>Otimizar ordem</button><a role="menuitem" id="rGm" target="_blank" rel="noopener"><i class="ph ph-map" aria-hidden="true"></i>Abrir no Google Maps</a><button type="button" role="menuitem" class="mo" data-ra="save"><i class="ph ph-save" aria-hidden="true"></i>Salvar rota</button><button type="button" role="menuitem" class="mo" data-ra="clr"><i class="ph ph-trash" aria-hidden="true"></i>Limpar rota</button><button type="button" role="menuitem" class="mo" data-ra="end"><i class="ph ph-flag-check" aria-hidden="true"></i>Encerrar rota</button></div>
       </header>
-      <div class="rprog"><div class="rbar" role="progressbar" aria-label="Progresso da rota" aria-valuemin="0" aria-valuemax="100" id="rBarA"><i id="rFill"></i></div><span class="rcnt" id="rCnt"></span><span class="reta" id="rEta"></span></div>
+      <div class="rprog"><span class="rcnt" id="rCnt"></span><div class="rbar" role="progressbar" aria-label="Progresso da rota" aria-valuemin="0" aria-valuemax="100" id="rBarA"><i id="rFill"></i></div><span class="reta" id="rEta"></span></div>
       <div class="ropt" id="rOptBar" role="status" hidden><i class="ph ph-sparkles" aria-hidden="true"></i><span id="rOptT"></span><span class="ropa"><button type="button" class="btn sm go" id="rOptOk">Aplicar</button><button type="button" class="btn sm" id="rOptNo">Descartar</button></span></div>
       <div class="rbody" id="rBody">
-        <div class="rside"><div class="rtool"><button type="button" class="btn sm" id="rOpt"><i class="ph ph-sparkles" aria-hidden="true"></i>Otimizar ordem</button><a class="btn sm" id="rGm" target="_blank" rel="noopener"><i class="ph ph-map" aria-hidden="true"></i>Abrir no Google Maps</a></div>
+        <div class="rside">
           <div class="rscroll" id="rScroll"><div id="rNext"></div><ol class="rlist" id="rList"></ol><details class="rdn" id="rDn" hidden><summary id="rDnT"></summary><ol class="rlist" id="rDnL"></ol></details></div></div>
-        <div class="rmapw"><div id="rmap" role="region" aria-label="Mapa da rota"></div><button type="button" class="rbtn rtog" id="rTog" aria-label="Recolher a lista" aria-expanded="true"><i class="ph ph-panel-left-close" aria-hidden="true"></i></button><button type="button" class="rcalc" id="rCalc" hidden></button><button type="button" class="rbtn rall" id="rAll" aria-label="Ver rota inteira" title="Ver rota inteira"><i class="ph ph-maximize" aria-hidden="true"></i></button><div class="rnomap" id="rNoMap" hidden>O mapa não carregou. A lista de paradas continua funcionando.</div></div>
+        <div class="rmapw"><div id="rmap" role="region" aria-label="Mapa da rota"></div><button type="button" class="rcalc" id="rCalc" hidden></button><button type="button" class="rbtn rall" id="rAll" aria-label="Ver rota inteira" title="Ver rota inteira"><i class="ph ph-maximize" aria-hidden="true"></i></button><div class="rnomap" id="rNoMap" hidden>O mapa não carregou. A lista de paradas continua funcionando.</div></div>
       </div>
       <div class="rmob" id="rMob"></div>
     </section>
@@ -2186,10 +2180,10 @@ function rMapDraw(fit){
   Object.entries(RT.city||{}).forEach(([k,mk])=>{const on=!stopCity.has(k);mk.setStyle({opacity:on?1:0,fillOpacity:on?1:0});const t=mk.getTooltip();if(t&&t.getElement)t.getElement()&&(t.getElement().style.visibility=on?'':'hidden')});
   const seg=(lg,w,c,o)=>{L.polyline(lg.geo,{color:'#fff',weight:w+4,opacity:.95,lineJoin:'round',lineCap:'round',interactive:false}).addTo(RT.layer);L.polyline(lg.geo,{color:c,weight:w,opacity:o,lineJoin:'round',lineCap:'round',interactive:false}).addTo(RT.layer)};
   legs.forEach((lg,j)=>{if(RT.done.has(it[j+1].id))seg(lg,4,'#a8a29e',1)});
-  legs.forEach((lg,j)=>{if(!RT.done.has(it[j+1].id)&&j+1!==cu)seg(lg,4,'#dc2626',.7)});
-  if(cu>0&&legs[cu-1])seg(legs[cu-1],6,'#dc2626',1);
+  legs.forEach((lg,j)=>{if(!RT.done.has(it[j+1].id)&&j+1!==cu)seg(lg,4,'#5b5bd6',.75)});
+  if(cu>0&&legs[cu-1])seg(legs[cu-1],6,'#5b5bd6',1);
   it.forEach((x,i)=>{const pt=rPt(x);if(!pt)return;const dn=RT.done.has(x.id),on=i===cu;
-    const m=L.marker(pt,{icon:L.divIcon({className:'',html:`<div class="rpin${dn?' ok':''}${on?' sel':i===nx?' cur':''}">${dn?'<i class="ph ph-check" aria-hidden="true"></i>':i+1}</div>`,iconSize:[28,28],iconAnchor:[14,14]}),title:`${i+1}. ${x.n}`,keyboard:false,zIndexOffset:on?1000:i===nx?500:0});
+    const m=L.marker(pt,{icon:L.divIcon({className:'',html:`<div class="rpin${dn?' ok':''}${on?' sel':''}">${dn?'<i class="ph ph-check" aria-hidden="true"></i>':i+1}</div>`,iconSize:[24,24],iconAnchor:[12,12]}),title:`${i+1}. ${x.n}`,keyboard:false,zIndexOffset:on?1000:i===nx?500:0});
     if(on)m.bindTooltip(rShort(x.n),{permanent:true,direction:'right',offset:[16,0],className:'rlbl'});
     m.on('click',()=>{if(!dn)RT.sel=x.id;rRender('keep');const li=$('#rview').querySelector(`.rs[data-id="${x.id}"]`);if(li)li.scrollIntoView({block:'nearest'})});m.addTo(RT.layer)});
   if(fit==='all')rFit();else if(fit==='cur')rFitCur();
@@ -2202,8 +2196,8 @@ function rRender(fit){
   const remain=pend.reduce((a,x)=>{const l=lgOf(x);return l?{km:a.km+l.km,min:a.min+l.min}:a},{km:0,min:0});
   const total=legs.reduce((a,l)=>({km:a.km+l.km,min:a.min+l.min}),{km:0,min:0});
   const pc=n?Math.round(dn/n*100):0;$('#rFill').style.width=pc+'%';$('#rBarA').setAttribute('aria-valuenow',pc);
-  $('#rSub').textContent=n?`${n} ${n===1?'parada':'paradas'}`:'Nenhuma parada';
-  $('#rCnt').textContent=n?`${dn} de ${n} ${n===1?'visitado':'visitados'}`:'';
+  $('#rSub').textContent=n?`${dn}/${n} visitados`:'Nenhuma parada';
+  $('#rCnt').textContent=n?`${n} ${n===1?'parada':'paradas'}`:'';
   $('#rEta').innerHTML=!n?'':!nx?'Rota concluída':n<2?'':`${est?'cerca de ':''}<b>${fmtKm(remain.km)}</b> e <b>${fmtMin(remain.min)}</b> restantes`;
   const mv=pend.length-(dn?0:1);
   $('#rOpt').disabled=mv<2||!!RT.prev;$('#rGm').hidden=!n;
@@ -2212,14 +2206,14 @@ function rRender(fit){
   $('#rMenu').querySelectorAll('[data-ra="clr"]').forEach(b=>b.disabled=!n);
   const c=$('#rCalc');c.hidden=!(n>1&&(RT.st==='load'||RT.st==='est'));
   if(RT.st==='load'){c.className='rcalc load';c.disabled=true;c.innerHTML='<i class="ph ph-loader" aria-hidden="true"></i>Calculando rota…'}
-  else if(RT.st==='est'){c.className='rcalc est';c.disabled=false;c.innerHTML='<i class="ph ph-circle-alert" aria-hidden="true"></i>Trajeto estimado. Tentar ruas reais'}
+  else if(RT.st==='est'){c.className='rcalc est';c.disabled=false;c.innerHTML='<i class="ph ph-navigation" aria-hidden="true"></i>Recalcular rota'}
   const top=$('#rNext'),mob=$('#rMob'),selId=rSelId(),sx=it.find(x=>x.id===selId);
   if(!n){top.innerHTML='<div class="rempty"><i class="ph ph-route" aria-hidden="true"></i><strong>Nenhuma parada na rota</strong><span>Marque clientes com o botão Rota na lista, ou veja como funciona com um exemplo.</span><button type="button" class="btn go" id="rEx"><i class="ph ph-sparkles" aria-hidden="true"></i>Montar rota de exemplo</button><button type="button" class="btn" id="rBack2"><i class="ph ph-arrow-left" aria-hidden="true"></i>Voltar à lista</button></div>';mob.innerHTML='';mob.hidden=true}
   else if(!nx){top.innerHTML=`<div class="rfin" role="status"><i class="ph ph-flag-check" aria-hidden="true"></i><h3>Rota concluída</h3><p>${n} ${n===1?'visita':'visitas'}${n>1?`, ${est?'cerca de ':''}${fmtKm(total.km)} e ${fmtMin(total.min)} de deslocamento`:''}.</p></div>`;
     mob.hidden=false;mob.innerHTML='<button type="button" class="btn go" data-ra="end"><i class="ph ph-flag-check" aria-hidden="true"></i>Encerrar rota</button>'}
   else{top.innerHTML='';mob.hidden=false;mob.innerHTML=`<button type="button" class="btn ok" data-ci="${sx.id}"><i class="ph ph-map-pin" aria-hidden="true"></i>Check-in</button><a class="btn" href="${rNavUrl(sx)}" target="_blank" rel="noopener"><i class="ph ph-navigation" aria-hidden="true"></i>Navegar</a>`}
   $('#rList').innerHTML=pend.map(x=>{const i=it.indexOf(x),l=lgOf(x),open=x.id===selId;
-    return `<li class="rs${open?' open':''}" data-id="${x.id}"><div class="rr"><button type="button" class="grip" aria-label="Reordenar ${esc(x.n)}. Arraste, ou use Alt com as setas." aria-keyshortcuts="Alt+ArrowUp Alt+ArrowDown"><i class="ph ph-grip-vertical" aria-hidden="true"></i></button><span class="n">${i+1}</span><div style="min-width:0"><div class="nmr"><span class="nm" title="${esc(x.n)}">${esc(x.n)}</span>${x===nx&&pend.length>1?'<span class="nxp">Próxima</span>':''}</div><div class="ad">${esc(rAddr(x))}</div></div><span class="lg">${l?`<b>${fmtKm(l.km)}</b><span>${fmtMin(l.min)}</span>`:''}</span></div>${open?`<div class="acts"><span class="pa"><button type="button" class="btn ok" data-ci="${x.id}"><i class="ph ph-map-pin" aria-hidden="true"></i>Check-in</button><a class="btn" href="${rNavUrl(x)}" target="_blank" rel="noopener"><i class="ph ph-navigation" aria-hidden="true"></i>Navegar</a></span><button type="button" class="btn ter ic" data-en="${x.id}" aria-label="Enriquecer" title="Enriquecer"><i class="ph ph-sparkles" aria-hidden="true"></i></button><button type="button" class="rx" data-rm="${x.id}" aria-label="Remover da rota" title="Remover da rota"><i class="ph ph-trash" aria-hidden="true"></i></button></div>`:''}</li>`}).join('');
+    return `<li class="rs${open?' open':''}" data-id="${x.id}"><div class="rr"><button type="button" class="grip" aria-label="Reordenar ${esc(x.n)}. Arraste, ou use Alt com as setas." aria-keyshortcuts="Alt+ArrowUp Alt+ArrowDown"><i class="ph ph-grip-vertical" aria-hidden="true"></i></button><span class="n">${i+1}</span><div style="min-width:0"><div class="nmr"><span class="nm" title="${esc(x.n)}">${esc(x.n)}</span></div><div class="ad">${esc(rAddr(x))}</div></div><span class="lg">${l?`<b>${fmtKm(l.km)}</b><span>${fmtMin(l.min)}</span>`:''}</span></div>${open?`<div class="acts"><span class="pa"><button type="button" class="btn ok" data-ci="${x.id}"><i class="ph ph-map-pin" aria-hidden="true"></i>Check-in</button><a class="btn ic" href="${rNavUrl(x)}" target="_blank" rel="noopener" aria-label="Navegar até a parada" title="Navegar até a parada"><i class="ph ph-navigation" aria-hidden="true"></i></a></span><button type="button" class="btn ter ic" data-en="${x.id}" aria-label="Enriquecer" title="Enriquecer"><i class="ph ph-sparkles" aria-hidden="true"></i></button><button type="button" class="rx" data-rm="${x.id}" aria-label="Remover da rota" title="Remover da rota"><i class="ph ph-trash" aria-hidden="true"></i></button></div>`:''}</li>`}).join('');
   const dl=it.filter(x=>RT.done.has(x.id));$('#rDn').hidden=!dl.length;$('#rDnT').textContent=`Concluídas (${dl.length})`;
   $('#rDnL').innerHTML=dl.map(x=>`<li class="rs done" data-id="${x.id}"><div class="rr"><span class="n"><i class="ph ph-check" aria-hidden="true"></i></span><div style="min-width:0"><div class="nmr"><span class="nm" title="${esc(x.n)}">${esc(x.n)}</span></div><div class="ad">${esc(rAddr(x))}</div></div><button type="button" class="un" data-un="${x.id}">Desfazer</button></div></li>`).join('');
   const ob=$('#rOptBar'),pv=RT.prev;ob.hidden=!pv;$('#rScroll').toggleAttribute('inert',!!pv);$('#rMob').toggleAttribute('inert',!!pv);
@@ -2247,7 +2241,7 @@ function rRender(fit){
   };
   V.addEventListener('click',async e=>{
     const t=e.target;let b;
-    if(!t.closest('#rMore,#rMenu'))$('#rMenu').hidden=true,$('#rMore').setAttribute('aria-expanded','false');
+    if(!t.closest('#rMore')){$('#rMenu').hidden=true;$('#rMore').setAttribute('aria-expanded','false')}
     if(b=t.closest('[data-ci]')){ci(+b.dataset.ci);return}
     if(b=t.closest('[data-un]')){RT.done.delete(+b.dataset.un);rRender('cur');return}
     if(b=t.closest('[data-en]')){toast('Enriquecimento solicitado para '+ALL.find(a=>a.id===+b.dataset.en).n.toLowerCase());return}
@@ -2261,7 +2255,6 @@ function rRender(fit){
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#rMenu').hidden){$('#rMenu').hidden=true;$('#rMore').setAttribute('aria-expanded','false');$('#rMore').focus()}});
   $('#rBack').onclick=rCloseView;
   $('#rAll').onclick=()=>rFit();
-  $('#rTog').onclick=()=>{const c=$('#rBody').classList.toggle('col');const b=$('#rTog');b.setAttribute('aria-expanded',String(!c));b.setAttribute('aria-label',c?'Mostrar a lista':'Recolher a lista');b.innerHTML=`<i class="ph ph-panel-left-${c?'open':'close'}" aria-hidden="true"></i>`;setTimeout(()=>{RT.map&&RT.map.invalidateSize()},50)};
   function rExample(){
     const ref=GEO['Botucatu|SP'];
     const c=ALL.map(x=>({x,p:rPt(x)})).filter(a=>a.p).map(a=>({...a,d:rKm(ref,a.p)})).sort((a,b)=>a.d-b.d).filter(a=>a.d<260).slice(0,6);
