@@ -1403,7 +1403,7 @@ function credPill(d,x){
   const sh=x.g?'<span class="cd-note">Limite compartilhado com o grupo, posição do último diário.</span>':'';
   if(d.lim&&d.used>d.lim)return `<span class="cd-pill bad"><i class="ph ph-warning-circle" aria-hidden="true"></i>Limite de ${brl(d.lim)} estourado em ${brl(d.used)}</span>${sh}`;
   if(d.lim&&d.used>=d.lim)return `<span class="cd-pill warn"><i class="ph ph-warning" aria-hidden="true"></i>Limite de ${brl(d.lim)} atingido</span>${sh}`;
-  return `<span class="cd-pill">Crédito desta loja: ${esc(d.cred)}</span>`}
+  return `<span class="cd-pill">Crédito: ${esc(d.cred)}</span>`}
 const fantasia=x=>x.id%3===0?grpBase(x).split(' ').slice(0,2).join(' '):'Sem nome fantasia na RFB';
 const grpBase=x=>x.n.replace(/\s+(LTDA|ME|EIRELI|S\.?A\.?|CIA).*$/,'');
 function netData(x,d){const g=grpData(x).slice(1),m=d.m.slice(),orders=d.orders.slice();
