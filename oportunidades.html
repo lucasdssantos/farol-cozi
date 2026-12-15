@@ -1188,6 +1188,7 @@ body.inadm .top .search,body.inadm #rotaTop{display:none}
 .ad-sk i+i{margin-top:8px;width:60%;height:10px}
 @keyframes adsk{to{background-position:-200% 0}}
 @media(prefers-reduced-motion:reduce){.ad-sk i{animation:none}}
+dialog.ad-dlg{width:min(520px,calc(100% - 32px))}
 .ad-dlg .afb>p{margin:0 0 var(--s-3)}
 .ad-who{padding:12px 14px;border-radius:var(--r-sm);background:var(--muted-bg);display:grid;gap:2px}
 .ad-who b{font-size:13px;font-weight:600;color:var(--ink);text-transform:uppercase;overflow-wrap:anywhere}
@@ -2822,16 +2823,20 @@ document.addEventListener('mouseleave',e=>{if(e.target.classList&&e.target.class
       ['xl/styles.xml',X+'<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FFF8EEE2"/></patternFill></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="2"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>'],
       ['xl/worksheets/sheet1.xml',X+`<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>${widths.map((w,i)=>`<col min="${i+1}" max="${i+1}" width="${w}" customWidth="1"/>`).join('')}</cols><sheetData>${sd}</sheetData><autoFilter ref="A1:${last}"/></worksheet>`]
     ])};
+  let DL=null;try{window.claude&&claude.use&&claude.use('downloads').then(d=>{DL=d||null},()=>{})}catch(_){}
   $a('adExp').addEventListener('click',()=>{
     const {r,t}=afExpRows();
     if(!r.length){toast('Não há registros para exportar');return}
     const W={pend:[46,20,24,6,12,46,40,14],fila:[46,20,24,6,12,46,40,14,14],hist:[46,20,24,6,12,12,46,40,14]}[S.tab];
     const nome={pend:'afastamentos-pendentes',fila:'afastamentos-fila-erp',hist:'afastamentos-historico'}[S.tab];
-    try{
-      const blob=xlsx(t,W,TABS.find(x=>x[0]===S.tab)[1].slice(0,31)),a=document.createElement('a'),f=`${nome}-${TODAY.getFullYear()}-${String(TODAY.getMonth()+1).padStart(2,'0')}-${String(TODAY.getDate()).padStart(2,'0')}.xlsx`;
-      a.href=URL.createObjectURL(blob);a.download=f;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
-      toast(`${r.length} ${r.length===1?'linha exportada':'linhas exportadas'} para ${f}`);
-    }catch(_){toast('Não foi possível gerar o Excel')}
+    let blob,f;
+    try{blob=xlsx(t,W,TABS.find(x=>x[0]===S.tab)[1].slice(0,31));f=`${nome}-${TODAY.getFullYear()}-${String(TODAY.getMonth()+1).padStart(2,'0')}-${String(TODAY.getDate()).padStart(2,'0')}.xlsx`}catch(_){toast('Não foi possível gerar o Excel');return}
+    const ok=()=>toast(`${r.length} ${r.length===1?'linha exportada':'linhas exportadas'} para ${f}`);
+    if(DL){ /* dentro do artefato: o visualizador pede a confirmação e salva o arquivo */
+      DL.save({filename:f,data:blob}).then(ok,e=>{if(e&&e.code==='declined')return;toast('Não foi possível salvar o Excel')});
+    }else{ /* arquivo aberto localmente: download direto */
+      try{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=f;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);ok()}catch(_){toast('Não foi possível salvar o Excel')}
+    }
   });
   window.afExpRows=()=>{const r=list(),h=S.tab==='hist'?['Cliente','CNPJ','Cidade','UF','Tipo','Status','Motivo','Observação','Data']:S.tab==='fila'?['Cliente','CNPJ','Cidade','UF','Tipo','Motivo','Observação','Aprovado em','Dias aguardando ERP']:['Cliente','CNPJ','Cidade','UF','Tipo','Motivo','Solicitante','Solicitado em'];
     return {r,t:[h].concat(r.map(x=>S.tab==='hist'?[x.n,x.cnpj,x.city,x.uf,x.tipo,x.res,x.mot,x.resp,dmy(x.d)]:S.tab==='fila'?[x.n,x.cnpj,x.city,x.uf,x.tipo,x.mot,x.resp,dmy(x.d),ago(x.d)]:[x.n,x.cnpj,x.city,x.uf,x.tipo,x.mot,x.sol,dmy(x.req)]))}};
