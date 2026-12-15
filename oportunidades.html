@@ -1158,7 +1158,7 @@ function whyDays(s){
 const PROSPECTS = [
   ['AUTO CENTER SERRA AZUL','—','Campinas','SP'],['DEPOSITO NOVA ERA','—','Goiânia','GO'],['CASA DO PEDREIRO RIBEIRO','—','Cuiabá','MT'],
   ['TELHAS & CIA BELO HORIZONTE','—','Belo Horizonte','MG'],['PONTO DA OBRA LTDA','—','São Paulo','SP'],['MULTIOBRAS RIBEIRÃO','—','Ribeirão Preto','SP']
-].map((p,i)=>({id:1000+i,n:p[0],cod:i%4===1?String(40000+i*137):'novo',city:p[2],uf:p[3],st:'Prospect',stSub:'—',opp:'Priorizar',l1:'Sem orçamento',l2:'Sem histórico',l3:'prospect na região',last:'—',lastD:0,v:0,g:0,cons:1+(i%15),days:0,tab:'prospect',conc:i%3===0,fan:["SERRA AZUL AUTO CENTER","","CASA DO PEDREIRO MATERIAIS","","","MULTIOBRAS MATERIAIS PARA CONSTRUCAO"][i]||''}));
+].map((p,i)=>({id:1000+i,n:p[0],cod:i%4===1?String(40000+i*137):'novo',city:p[2],uf:p[3],st:'Prospect',stSub:'—',opp:'Priorizar',l1:'Sem orçamento',l2:'Sem histórico',l3:'prospect na região',last:'—',lastD:0,v:0,g:0,cons:1+(i%15),days:0,tab:'prospect',conc:i%3===0,fan:["SERRA AZUL PNEUS E AUTOPECAS","","PEDREIRAO MATERIAIS","","","MULTIOBRAS"][i]||''}));
 const ALL = rows.concat(PROSPECTS);
 
 const CITIES = [{"n": "São Paulo · SP", "c": 36, "t": 348, "v": "R$ 364.513,08", "d": 508, "p": 169, "k": "São Paulo"}, {"n": "São José do Rio Preto · SP", "c": 17, "t": 71, "v": "R$ 124.421,17", "d": 148, "p": 9, "k": "São José do Rio Preto"}, {"n": "Campinas · SP", "c": 16, "t": 84, "v": "R$ 304.032,01", "d": 161, "p": 23, "k": "Campinas"}, {"n": "Belo Horizonte · MG", "c": 11, "t": 160, "v": "R$ 162.419,53", "d": 179, "p": 62, "k": "Belo Horizonte"}, {"n": "Ribeirão Preto · SP", "c": 11, "t": 73, "v": "R$ 145.123,75", "d": 158, "p": 8, "k": "Ribeirão Preto"}, {"n": "Goiânia · GO", "c": 9, "t": 89, "v": "R$ 158.882,19", "d": 140, "p": 30, "k": "Goiânia"}, {"n": "Cuiabá · MT", "c": 9, "t": 67, "v": "R$ 116.357,27", "d": 262, "p": 17, "k": "Cuiabá"}, {"n": "Rio de Janeiro · RJ", "c": 8, "t": 144, "v": "R$ 140.467,81", "d": 183, "p": 107, "k": "Rio de Janeiro"}];
@@ -1679,7 +1679,7 @@ function cdRenderProspect(){
   const k=v=>Math.round(v/1000)+'k';
   const cn=grpData(x)[0].cnpj,d2=d=>d.toLocaleDateString('pt-BR');
   $('#cdlg').classList.add('pk');
-  $('#cdBody').innerHTML=`<div class="cd-top"><div style="min-width:0"><h2 id="cdT">${esc(x.n)}</h2>${x.fan?`<div class="fan">${esc(x.fan)}</div>`:''}
+  $('#cdBody').innerHTML=`<div class="cd-top"><div style="min-width:0"><h2 id="cdT">${esc(x.n)}</h2>${x.fan&&x.fan.trim().toUpperCase()!==x.n.trim().toUpperCase()?`<div class="fan">${esc(x.fan)}</div>`:''}
   <div class="pk-hd"><div class="pk-id"><button type="button" class="cnpj" data-cnpj="${cn}" title="Copiar CNPJ" aria-label="Copiar CNPJ ${cn}"><span>CNPJ:</span> <b>${cn}</b></button><span class="cd-pill">Prospect</span><span class="cd-pill mk">Dados de Mercado</span><span>${esc(x.city)}, ${x.uf}</span></div>
   <div class="cd-act"><a class="btn" href="${gl}" target="_blank" rel="noopener"><i class="ph ph-map-pin" aria-hidden="true"></i>Ver no Google</a></div></div></div>
   <button type="button" class="ico-btn cdx" id="cdX" aria-label="Fechar" data-fb="Fechar" title="Fechar"><i class="ph ph-x" aria-hidden="true"></i></button></div>
