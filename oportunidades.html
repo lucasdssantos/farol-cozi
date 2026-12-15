@@ -804,51 +804,65 @@ dialog.cd.pk{width:min(1000px,calc(100% - 32px));max-height:min(92vh,760px)}
 @media(max-width:700px){.pk .cd-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.pk-row{grid-template-columns:96px minmax(0,1fr)}.pk-grid{left:106px}.pk-ax{margin-left:106px}}
 
 /* solicitar afastamento */
-dialog.af{width:min(600px,calc(100% - 32px));max-height:min(90vh,740px);background:var(--card);color:var(--ink);display:none;flex-direction:column;overflow:hidden}
+dialog.af{width:min(632px,calc(100% - 32px));max-height:min(90vh,740px);background:var(--card);color:var(--ink);display:none;flex-direction:column;overflow:hidden}
 dialog.af[open]{display:flex}
 .af .dh{align-items:flex-start;padding:var(--s-5) var(--s-4) 0 var(--s-5);border-bottom:0}
-.af .dh h2{font-size:18px;line-height:1.25}
+.af .dh h2{font-size:20px;line-height:1.25;letter-spacing:-.4px}
 .af .dh .ico-btn{margin:-5px 0 0 auto;flex:none}
 .af .dh{padding-right:calc(var(--s-5) - 6px)}
 .af .afn{margin-top:4px;font-size:13px;font-weight:600;color:var(--ink-2);overflow-wrap:anywhere}
 .af .afb{padding:var(--s-3) var(--s-5) var(--s-4);overflow:auto;display:grid;gap:var(--s-4);font-size:13px;color:var(--ink-2)}
 .af .afb p{margin:0;color:var(--mute);line-height:1.45}
-.af .afm{display:grid;gap:var(--s-3)}
-.af .afm h3,.af .afl{margin:0;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--mute)}
-.af .afw{display:flex;gap:8px;align-items:flex-start;padding:10px 12px;border-radius:var(--r-sm);background:#fef6d8;color:#7c4a03;line-height:1.4}
-.af .afw .ph{font-size:16px;margin-top:1px;flex:none}
-.af .afs{display:grid;grid-template-columns:1.25fr 1fr 1.1fr;gap:var(--s-4);align-items:start}
-.af .afs span{display:block;font-size:12px;color:var(--mute);line-height:1.3}
-.af .afs b{display:block;margin-top:2px;font-size:15px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
-.af .afc{display:flex;align-items:center;gap:6px;color:var(--wine);font-weight:600}
+.af .afb{gap:0;padding:var(--s-3) var(--s-5) var(--s-4)}
+.af .afb>p{margin:0 0 var(--s-4)}
+.af .afw{display:flex;gap:12px;align-items:center;padding:14px 16px;border-radius:var(--r-md);background:#fef6d8;color:#7c4a03}
+.af .afw .ph{font-size:22px;flex:none;color:#b05a00}
+.af .afw strong{display:block;font-size:15px;line-height:20px;margin-bottom:2px;letter-spacing:-.15px}
+.af .afw span{font-size:13px;line-height:1.45}
+.af .afm{padding:var(--s-4) 0;border-bottom:1px solid var(--line)}
+.af .afw+.afm{padding-top:var(--s-4)}
+.af .afmh{display:flex;align-items:center;justify-content:space-between;gap:4px 12px;flex-wrap:wrap;margin-bottom:12px}
+.af .afmh h3{margin:0;font-size:15px;font-weight:700;letter-spacing:-.2px;color:var(--ink)}
+.af .afc{display:flex;align-items:center;gap:5px;color:var(--wine);font-weight:600;font-size:12.5px}
 .af .afc .ph{font-size:15px}
+.af .afs{display:grid;grid-template-columns:1.18fr 1.09fr .9fr}
+.af .afs>div+div{border-left:1px solid var(--line);padding-left:18px}
+.af .afs span{display:block;font-size:12px;color:var(--mute);line-height:1.3}
+.af .afs b{display:block;margin-top:2px;font-size:17px;font-weight:700;letter-spacing:-.35px;color:var(--ink);font-variant-numeric:tabular-nums}
 .af .afe{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:var(--r-sm);background:var(--muted-bg);color:var(--ink-2);font-weight:500}
 .af .afe .ph{font-size:17px;color:var(--mute);flex:none}
-.af .afsec{display:grid;gap:10px}
-.af .afl{display:flex;justify-content:space-between;align-items:baseline}
-.af .afl{justify-content:flex-start;gap:0}.af .afl .req{color:inherit;font-size:inherit;font-weight:700;letter-spacing:0;margin-left:2px}
+.af .afsec{display:grid;gap:0;margin-top:var(--s-4)}
+.af .afl{margin:0 0 11px;font-size:15px;font-weight:700;letter-spacing:-.2px;color:var(--ink)}
+.af .afl .req{margin-left:3px;color:inherit}
 .af .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.af .afq{display:flex;flex-wrap:wrap;gap:8px}
-.af .afq button{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line-strong);background:var(--card);border-radius:99px;height:32px;padding:0 14px;font-size:13px;font-weight:500;color:var(--ink-2);transition:background .12s,border-color .12s,color .12s}
+.af .afq{display:grid;grid-template-columns:126fr 22fr 121fr 51fr 29fr 81fr 104fr;gap:7px;margin-bottom:15px}
+.af .afq button:nth-child(1){grid-column:1/3}
+.af .afq button:nth-child(2){grid-column:3/6}
+.af .afq button:nth-child(3){grid-column:6/8}
+.af .afq button:nth-child(5){grid-column:2/4}
+.af .afq button:nth-child(6){grid-column:4/7}
+.af .afq button{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-width:0;border:1px solid var(--line-strong);background:var(--card);border-radius:var(--r-sm);height:34px;padding:0 4px;font-size:12.5px;font-weight:500;color:var(--ink-2);white-space:nowrap;transition:background .12s,border-color .12s,color .12s}
 .af .afq button:hover{background:var(--muted-bg);color:var(--ink)}
 .af .afq button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--on-accent);font-weight:600}
-.af .afq button .ph{font-size:14px}
-.af .aft{display:grid;gap:6px}
-.af textarea{width:100%;min-height:84px;resize:none;border:1px solid var(--line-strong);border-radius:var(--r-ctl);padding:10px 12px;background:var(--card);font-size:13px;line-height:1.45;transition:border-color .12s,box-shadow .12s}
+.af .afq button .ph{font-size:13px}
+.af .aft{display:grid;gap:0}
+.af .aftl{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.af .aftl label{font-size:13px;font-weight:600;color:var(--ink)}
+.af .aftl label i{font-style:normal;font-weight:400;color:var(--mute)}
+.af .afh{font-size:12px;line-height:16px;color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
+.af .afh.err{color:var(--red)}
+.af textarea{width:100%;min-height:76px;resize:none;margin-top:6px;border:1px solid var(--line-strong);border-radius:var(--r-ctl);padding:10px 12px;background:var(--card);font-size:13px;line-height:1.45;transition:border-color .12s,box-shadow .12s}
 .af textarea:focus,.af textarea:focus-visible{outline:none;border-color:var(--ink-2);box-shadow:0 0 0 3px rgba(42,31,27,.07)}
 .af textarea::placeholder{color:var(--mute);opacity:.75}
 .af textarea[aria-invalid=true]{border-color:var(--red)}
-.af .afh{display:flex;justify-content:space-between;gap:12px;font-size:12px;line-height:16px;color:var(--mute)}
-.af .afh.err{color:var(--red)}
-.af .afh .ct{font-variant-numeric:tabular-nums;white-space:nowrap}
-.af .df{border-top:1px solid var(--line);padding:var(--s-3) var(--s-5)}
+@media(max-width:629px){.af .afq{grid-template-columns:1fr 1fr;gap:6px}.af .afq button{grid-column:auto!important;white-space:normal;line-height:1.25;min-height:36px;height:auto;padding:5px 6px}.af .afq button:last-child{grid-column:1/-1!important}.af .afs{display:block}.af .afs>div,.af .afs>div+div{display:flex;justify-content:space-between;align-items:center;border:0;padding:2px 0}.af .afs b{margin:0;font-size:14px}}
+.af .df{border-top:1px solid var(--line);padding:var(--s-3) var(--s-5);background:var(--paper)}
 .af .df .btn{height:38px;padding:0 18px}
 .af #afC{background:var(--card);border-color:var(--line-strong);color:var(--ink)}
 .af #afC:hover{background:var(--muted-bg)}
 .btn.go{background:var(--red);border-color:var(--red);color:var(--on-accent)}
 .btn.go:hover:not(:disabled){filter:brightness(.94)}
 .btn.go:disabled{background:var(--muted-bg);border-color:var(--line);color:var(--mute);cursor:not-allowed;opacity:1}
-@media(max-width:520px){.af .afs{grid-template-columns:1fr 1fr}}
 
 /* tela de rota */
 .main>header.top[hidden]{display:none}
@@ -921,6 +935,7 @@ dialog.cf[open]{display:flex}
 .ph-chevron-down{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round' %3E %3Cpath d='m6 9 6 6 6-6' /%3E %3C/svg%3E")}
 .ph-plus{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round' %3E %3Cpath d='M5 12h14' /%3E %3Cpath d='M12 5v14' /%3E %3C/svg%3E")}
 .ph-flag-check{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round' %3E %3Cpath d='M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528' /%3E %3C/svg%3E")}
+.ph-circle-alert{--i:url("data:image/svg+xml,%3Csvg%0A  xmlns='http://www.w3.org/2000/svg'%0A  viewBox='0 0 24 24'%0A  fill='none'%0A  stroke='currentColor'%0A  stroke-width='2.25'%0A  stroke-linecap='round'%0A  stroke-linejoin='round'%0A%3E%3Ccircle cx='12' cy='12' r='10' /%3E%3Cline x1='12' x2='12' y1='8' y2='12' /%3E%3Cline x1='12' x2='12.01' y1='16' y2='16' /%3E%3C/svg%3E")}
 /* ajuste fino de proporção dos ícones Lucide */
 .info{display:inline-flex;align-items:center;justify-content:center;line-height:1}.info .ph{font-size:15px;vertical-align:0;display:block}
 th .ar .ph,th button .ph{font-size:14px;vertical-align:-.2em}
@@ -2059,34 +2074,34 @@ function rRender(fit){
 const REQ=new Set();
 (()=>{
   const dlg=$('#afdlg'),B=$('#afB'),ok=$('#afOk');let X=null,SEL=null;
-  const MOT=['Loja fechou / encerrou','Sem perfil / giro','Problemas financeiros / crédito','Outro CNPJ / grupo','Fora da área / carteira','Sem interesse / concorrência','Outro motivo'];
+  const MOT=['Loja fechou / encerrou','Problemas financeiros / crédito','Sem interesse / concorrência','Sem perfil / giro','Outro CNPJ / grupo','Fora da área / carteira','Outro motivo'];
   const OUT='Outro motivo',MIN=10;
   const txt=()=>$('#afM').value.trim();
   const need=()=>SEL===null||SEL===OUT; // detalhe obrigatório
   const valid=()=>need()?txt().length>=MIN:true;
   const sync=(touched)=>{
-    const t=$('#afM'),h=$('#afH'),n=txt().length;
+    const t=$('#afM'),h=$('#afH'),n=Array.from(txt()).length,opt=!need();
     ok.disabled=!valid();
-    t.placeholder=need()?(SEL===OUT?'Descreva o motivo (mínimo 10 caracteres)':'Ou escreva o motivo aqui (mínimo 10 caracteres)'):'Acrescente detalhes (opcional)';
+    $('#afCap').innerHTML=opt?'Detalhes <i>(opcional)</i>':SEL?'Outro motivo<span class="req" aria-hidden="true"> *</span>':'Descrição do motivo';
+    t.placeholder=opt?'Acrescente informações, se necessário…':SEL?'Descreva o motivo do afastamento…':'Ou escreva o motivo aqui…';
     const bad=touched&&need()&&n>0&&n<MIN;
     t.toggleAttribute('aria-invalid',bad);if(!bad)t.removeAttribute('aria-invalid');
     h.className='afh'+(bad?' err':'');
-    const msg=SEL===OUT?'Obrigatório: descreva o motivo com pelo menos 10 caracteres.':SEL?'Opcional: complemente o motivo se ajudar na aprovação.':'Escolha um motivo acima. “Outro motivo” exige escrever o detalhe.';
-    h.innerHTML=`<span>${msg}</span>${need()?`<span class="ct">${Math.min(n,MIN)}/${MIN}</span>`:''}`;
+    h.textContent=opt?'':n>=MIN?'✓ '+n+' caracteres':n?n+'/'+MIN+' mín.':'Mín. '+MIN+' caracteres';
   };
   window.afOpen=x=>{
     X=x;SEL=null;const pr=x.st==='Prospect';
     $('#afN').textContent=x.n;
     const has=pr||x.id%3===0;let m='';
-    if(!has)m='<div class="afm"><h3>Dados de mercado</h3><div class="afe"><i class="ph ph-info" aria-hidden="true"></i>Sem dados de mercado para este cliente.</div></div>';
+    if(!has)m='<div class="afm"><div class="afmh"><h3>Dados de mercado</h3></div><div class="afe"><i class="ph ph-info" aria-hidden="true"></i>Sem dados de mercado para este cliente.</div></div>';
     else{const d=mkData(x);
-      m=`<div class="afm"><h3>Dados de mercado</h3>${d.dias<=90?`<div class="afw" role="alert"><i class="ph ph-warning" aria-hidden="true"></i><span>Este cliente segue comprando no mercado (última compra há ${d.dias} ${d.dias===1?'dia':'dias'}). Confirme o motivo antes de afastar.</span></div>`:''}
-      <div class="afs"><div><span>Compras nos últimos 12 meses</span><b>${d.vol.toLocaleString('pt-BR',{style:'currency',currency:'BRL'})}</b></div><div><span>Indústrias fornecedoras</span><b>${d.ind}</b></div><div><span>Última compra no mercado</span><b>${d.lastD.toLocaleDateString('pt-BR')}</b></div></div>
-      ${x.conc?'<div class="afc"><i class="ph ph-warning" aria-hidden="true"></i>Compra de concorrentes diretos</div>':''}</div>`}
-    B.innerHTML=`<p>Ao aprovar, ${pr?'o cliente sai das listagens de prospect.':'o cliente entra na fila de afastamento no ERP (continua visível até o ERP refletir).'}</p>${m}
-    <div class="afsec"><div class="afl" id="afLb">Motivo<span class="req" aria-hidden="true">*</span><span class="sr">(obrigatório)</span></div>
+      m=(d.dias<=90?`<div class="afw" role="alert"><i class="ph ph-warning" aria-hidden="true"></i><div><strong>O cliente continua comprando no mercado!</strong><span>A última compra foi há ${d.dias} ${d.dias===1?'dia':'dias'}. Confirme o motivo antes de solicitar o afastamento.</span></div></div>`:'')+
+      `<div class="afm"><div class="afmh"><h3>Dados de mercado</h3>${x.conc?'<div class="afc"><i class="ph ph-circle-alert" aria-hidden="true"></i>Compra de concorrentes diretos</div>':''}</div>
+      <div class="afs"><div><span>Compras nos últimos 12 meses</span><b>${d.vol.toLocaleString('pt-BR',{style:'currency',currency:'BRL'})}</b></div><div><span>Indústrias fornecedoras</span><b>${d.ind}</b></div><div><span>Última compra</span><b>${d.lastD.toLocaleDateString('pt-BR')}</b></div></div></div>`}
+    B.innerHTML=`<p>${pr?'Ao aprovar, o cliente sai das listagens de prospect.':'Após a aprovação, o cliente entra na fila e segue visível até a atualização do ERP.'}</p>${m}
+    <div class="afsec"><h3 class="afl" id="afLb">Motivo do afastamento<span class="req" aria-hidden="true">*</span><span class="sr">(obrigatório)</span></h3>
     <div class="afq" role="group" aria-labelledby="afLb">${MOT.map(t=>`<button type="button" aria-pressed="false">${t}</button>`).join('')}</div></div>
-    <div class="aft"><textarea id="afM" rows="3" maxlength="400" aria-label="Detalhe do motivo" aria-describedby="afH"></textarea><div class="afh" id="afH"></div></div>`;
+    <div class="aft"><div class="aftl"><label for="afM" id="afCap">Descrição do motivo</label><span class="afh" id="afH" aria-live="polite"></span></div><textarea id="afM" rows="3" maxlength="400" aria-describedby="afH"></textarea></div>`;
     sync();dlg.showModal();B.querySelector('.afq button').focus();
   };
   B.addEventListener('click',e=>{
