@@ -111,7 +111,7 @@ button{cursor:pointer;touch-action:manipulation}
   @container (min-width:1490px){.top{padding-left:12px}.top .search{margin-left:calc(var(--cl) - 56px)}}
 }
 .upd{font-size:12px;color:var(--mute);display:flex;align-items:center;gap:6px;white-space:nowrap}
-.scroll{flex:1;overflow-y:auto;padding:var(--s-4) clamp(12px,1.6vw,24px) var(--s-5)}
+.scroll{flex:1;overflow-y:auto;scrollbar-gutter:stable;padding:var(--s-4) clamp(12px,1.6vw,24px) var(--s-5)}
 .scroll{scroll-padding-top:72px;scroll-padding-bottom:72px}
 .wrap{width:100%;max-width:1360px;margin-inline:auto}
 
@@ -1018,7 +1018,7 @@ function draw(){
   const ini=r.length?(S.page-1)*S.per+1:0,fim=Math.min(r.length,S.page*S.per);
   $('#pag').innerHTML=`<span class="cnt">${r.length?`<strong>${ini} a ${fim}</strong> de <strong>${r.length}</strong> ${r.length===1?'cliente':'clientes'}`:'Nenhum cliente'}</span><button type="button" id="pp" ${S.page<=1?'disabled':''}><i class="ph ph-caret-left" aria-hidden="true"></i>Anterior</button><span>Página ${S.page} de ${pages}</span><button type="button" id="pn" ${S.page>=pages?'disabled':''}>Próximo<i class="ph ph-caret-right" aria-hidden="true"></i></button>`;
   const mp=S.view==='map';
-  $('#tbl').hidden=mp;$('#onde').hidden=mp;$('#mapv').hidden=!mp;$('#exp').hidden=mp;
+  $('#tbl').hidden=mp;$('#onde').hidden=mp;$('#mapv').hidden=!mp;
   $('#tbl').classList.toggle('cards',S.view==='card');
   $('#vList').classList.toggle('on',!mp);$('#vMap').classList.toggle('on',mp);
   $('#sortSel').value=S.sort.k?S.sort.k+':'+S.sort.dir:'';
