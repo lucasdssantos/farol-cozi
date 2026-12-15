@@ -100,8 +100,9 @@ button{cursor:pointer;touch-action:manipulation}
 .side.rail .nav a,.side.rail .nav button{width:calc(100% - 8px);margin:1px 4px;padding:10px 0 10px 11.5px}
 .nav .lb{opacity:1;transition:opacity .22s ease .12s}
 .side.rail .lb{opacity:0;pointer-events:none;transition:opacity .1s ease}
-.nav .badge{position:absolute;right:12px;top:50%;margin:-9px 0 0;transition:all var(--t-side) var(--ease-side)}
-.side.rail .badge{top:5px;margin:0;right:11px;min-width:8px;width:8px;height:8px;padding:0;font-size:0}
+.nav .badge{position:absolute;right:12px;top:50%;margin:-9px 0 0;padding:0 5px;box-shadow:0 0 0 0 transparent;transition:all var(--t-side) var(--ease-side)}
+.side.rail .badge{top:-4px;margin:0;right:-3px;box-shadow:0 0 0 2px var(--wine)}
+.side.rail .nav a.on .badge{box-shadow:0 0 0 2px var(--wine-2)}
 .navfoot{transition:margin var(--t-side) var(--ease-side)}
 .navfoot a,.navfoot button{transition:width var(--t-side) var(--ease-side),margin var(--t-side) var(--ease-side),padding var(--t-side) var(--ease-side),background-color .15s}
 .ver{height:24px;overflow:hidden;white-space:nowrap;opacity:1;transition:height var(--t-side) var(--ease-side),padding var(--t-side) var(--ease-side),opacity .2s ease .12s}
