@@ -175,7 +175,8 @@ h1,h2{font-size:17px;line-height:1.3}
 .scroll::-webkit-scrollbar-button,.tw::-webkit-scrollbar-button,.cd-scroll::-webkit-scrollbar-button{display:none}
 .nw{white-space:nowrap}
 .city.on{border-color:var(--red);background:var(--red-soft)}
-.city.on::after{content:'✓';position:absolute;top:12px;right:14px;font-size:13px;font-weight:700;color:var(--red)}
+.city.on::after{content:'\e182';font-family:'Phosphor';position:absolute;top:12px;right:14px;font-size:14px;color:var(--red)}
+html.no-icons .city.on::after{content:'✓';font-family:inherit;font-weight:700}
 .city .cn{display:flex;align-items:baseline;gap:6px;font-size:14px;font-weight:700;color:var(--ink);margin-bottom:10px}
 .city.on .cn{padding-right:20px}
 .city .cn b{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
@@ -370,7 +371,8 @@ html.no-icons .cd-ib[data-fb]::after{content:attr(data-fb)}
 .cd-it .cod{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;color:var(--mute);font-size:11px}
 .cd-bars{display:grid;gap:10px}
 .cd-chart .mk{font-size:10px;font-weight:700}
-.cd-chart .mk .g{font-size:7px;baseline-shift:1px}
+.cd-chart .mk .g{font-family:'Phosphor';font-size:9px;font-weight:400;baseline-shift:0}
+html.no-icons .cd-chart .mk .g{display:none}
 .cd-chart .mk.up{fill:#16a34a}.cd-chart .mk.dn{fill:#ef4444}
 .cd-chart .avg{stroke:var(--ink-2);stroke-width:1.2;stroke-dasharray:5 4;opacity:.85}
 .cd-chart .avgt{fill:var(--ink-2);font-size:10.5px;paint-order:stroke;stroke:var(--card);stroke-width:3px;stroke-linejoin:round}
@@ -425,6 +427,8 @@ html.no-icons .cd-dh>.ph,html.no-icons .cd-oh>.ph{display:block;visibility:hidde
 .cd-ct b{display:block;font-size:13px;font-weight:600;color:var(--ink);margin-bottom:3px}
 .cd-ct .v{display:block;font-size:14px;font-weight:600;color:var(--dv-1);font-variant-numeric:tabular-nums}
 .cd-ct .d{display:block;margin-top:2px;font-weight:500;color:var(--mute)}
+.cd-ct .d i{font-size:12px;vertical-align:-1px}
+.cd-ml small i{font-size:10px;vertical-align:-1px;color:var(--mute)}
 .cd-ct .d.up{color:#16a34a}.cd-ct .d.dn{color:#dc2626}
 @media(prefers-reduced-motion:reduce){.cd-ct,.cd-chart .hb{transition:none}}
 .cd-chart .bar{fill:var(--dv-1);transition:opacity .15s}
@@ -1351,7 +1355,7 @@ function cdRender(keep){
     for(let t=0;t<4&&placed.some(q=>Math.abs(q.y-y)<13&&q.x0<cx+wd/2&&q.x1>cx-wd/2);t++)y-=14;
     placed.push({y,x0:cx-wd/2,x1:cx+wd/2});mkY[o.k]=y;mkX[o.k]=cx;mkT[o.k]=[o.dv>0,txt]});
   const chart=`<svg class="cd-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${tot?`Faturamento mensal de ${esc(x.n)}: total ${brl(tot)} ${pln}`:`Sem faturamento ${pln}`}">`+Array.from({length:ng+1},(_,g)=>g).map(g=>{const y=T+(H-T-B)*(1-g/ng);const tv=stp*g;return `<line class="${g===0?'axis':'gl'}" x1="${L}" x2="${W-RR}" y1="${y}" y2="${y}"/><text x="${L-6}" y="${y+4}" text-anchor="end">${(tv/1000).toLocaleString('pt-BR')}k</text>`}).join('')+idx.map((i,k)=>{const v=M[i],pv=M[i-1]||0,h=top?(H-T-B)*v/top:0,bx=L+k*cw+cw*.16,bw=cw*.68,cx=bx+bw/2;const lab=MES[i%12];
-    const mk=mkT[k]?`<text class="mk ${mkT[k][0]?'up':'dn'}" x="${mkX[k]}" y="${mkY[k]}" text-anchor="middle"><tspan class="g">${mkT[k][1].slice(0,1)}</tspan>${mkT[k][1].slice(1)}</text>`:'';
+    const mk=mkT[k]?`<text class="mk ${mkT[k][0]?'up':'dn'}" x="${mkX[k]}" y="${mkY[k]}" text-anchor="middle"><tspan class="g">${mkT[k][1].slice(0,1)==='▲'?'\ue08e':'\ue03e'}</tspan>${mkT[k][1].slice(1)}</text>`:'';
     const bd=L+k*cw,dvm=v-pv;return `<rect class="hb" data-k="${k}" x="${bd}" y="${T}" width="${cw}" height="${H-T-B}"/>${v?`<path class="bar" d="${barPath(bx,H-B-h,bw,h,6)}"/>`:''}${mk}<rect class="hz" data-k="${k}" data-l="${MES[i%12]}/${2025+Math.floor(i/12)}" data-v="${v}" data-d="${i>0?dvm:''}" data-pv="${pv}" data-cx="${cx}" data-top="${H-B-h}" x="${bd}" y="${T}" width="${cw}" height="${H-T}"/><text x="${cx}" y="${H-6}" text-anchor="middle">${lab}</text>`}).join('')+(tot?`<line class="avg" x1="${L}" x2="${W-RR}" y1="${ay}" y2="${ay}"/><text class="avgt" x="${W-RR}" y="${ay+13}" text-anchor="end">Média ${brl(avg)}</text>`:'')+`</svg>`;
   // yoy
   const cm=REF.getMonth(); // meses completos
@@ -1374,7 +1378,7 @@ function cdRender(keep){
   const bw=v=>v>0?Math.max(2,v/mxm*100):0;
   const yoy=!anyYoy?`<div class="cd-rows">${rYoy}</div>`:
   `<div class="cd-yoy"><div class="cmp"><div class="cd-sub">Acumulado jan–${MES[cm-1].toLowerCase()}</div><div class="cd-cc"><div class="cd-kpi"><div class="k">${REF.getFullYear()}</div><div class="v">${brl(a26)}</div></div><div class="cd-kpi mut"><div class="k">${REF.getFullYear()-1} · mesmo período</div><div class="v">${brl(a25)}</div></div></div><div class="cd-sum">${sumTxt}</div>${line}</div>
-  <div class="mm"><div class="cd-leg"><span>Mês a mês</span><span><i class="y25"></i>${REF.getFullYear()-1}</span><span><i class="y26"></i>${REF.getFullYear()}</span></div><ul class="cd-ml">${MES.map((mn,i)=>{const a=d.m[i],b=i>cm?null:d.m[12+i];return `<li><span class="mn">${mn}</span><span class="bb">${a?`<span class="b25" style="width:${bw(a)}%"></span>`:''}${b?`<span class="b26" style="width:${bw(b)}%"></span>`:''}<small>${fkm(a)} → ${b===null?'—':fkm(b)}${i===cm?' (parcial)':''}</small></span><span class="vr">${i<cm?fv(b,a):'<span class="nu">—</span>'}</span></li>`}).join('')}</ul></div></div>`;
+  <div class="mm"><div class="cd-leg"><span>Mês a mês</span><span><i class="y25"></i>${REF.getFullYear()-1}</span><span><i class="y26"></i>${REF.getFullYear()}</span></div><ul class="cd-ml">${MES.map((mn,i)=>{const a=d.m[i],b=i>cm?null:d.m[12+i];return `<li><span class="mn">${mn}</span><span class="bb">${a?`<span class="b25" style="width:${bw(a)}%"></span>`:''}${b?`<span class="b26" style="width:${bw(b)}%"></span>`:''}<small>${fkm(a)} <i class="ph ph-arrow-right" aria-hidden="true"></i> ${b===null?'—':fkm(b)}${i===cm?' (parcial)':''}</small></span><span class="vr">${i<cm?fv(b,a):'<span class="nu">—</span>'}</span></li>`}).join('')}</ul></div></div>`;
   // pedidos
   const shown=ords.slice(0,8);
   const DSC=['3,0','3,0','5,0','2,0'];
@@ -1389,7 +1393,7 @@ function cdRender(keep){
   <div class="cd-kpis"><div class="cd-kpi"><div class="k">Total faturado ${pln}</div><div class="v">${brl(tot)}</div><div class="n">${prevTot?`vs ${brl(prevTot)} no período anterior`:'sem base de comparação'}</div>${netLine}</div><div class="cd-kpi"><div class="k">Pedidos faturados ${pln}</div><div class="v">${ords.length}</div><div class="n">${ords.length?'ticket médio '+brl(tot/ords.length):'sem pedidos no período'}</div>${netOrd}</div><div class="cd-kpi"><div class="k">Último faturamento</div><div class="v">${esc(lastTxt)}</div><div class="n">${lastTxt==='—'?'sem histórico':brl2(d.lastV)}</div>${netLast}</div></div>
 ${tot?`  <section class="cd-sec"><div class="cd-head"><h3>Por dimensão <small>${plb}</small><button type="button" class="info cdinfo" aria-label="Faturamento do período agrupado por material, segmento, tipo, linha ou produto. Clique numa linha para ver os itens." title="Faturamento do período agrupado por material, segmento, tipo, linha ou produto. Clique numa linha para ver os itens."><i class="ph ph-info" aria-hidden="true"></i></button></h3><div class="cd-tabs" role="group" aria-label="Modo"><button type="button" data-view="atual" class="${CD.view==='atual'?'on':''}" aria-pressed="${CD.view==='atual'}">Visão atual</button><button type="button" data-view="variacao" class="${CD.view==='variacao'?'on':''}" aria-pressed="${CD.view==='variacao'}">Variação</button><span style="width:8px"></span><button type="button" data-mode="valor" class="${CD.mode==='valor'?'on':''}" aria-pressed="${CD.mode==='valor'}">Valor (R$)</button><button type="button" data-mode="quantidade" class="${CD.mode==='quantidade'?'on':''}" aria-pressed="${CD.mode==='quantidade'}">Quantidade</button></div></div>
   <div class="cd-tabs" role="group" aria-label="Dimensão" style="margin-bottom:var(--s-3)">${Object.keys(DIMS).map(k=>`<button type="button" data-tab="${k}" class="${CD.tab===k?'on':''}" aria-pressed="${CD.tab===k}">${k}</button>`).join('')}</div>${dimHtml}</section>
-  <section class="cd-sec"><h3>Evolução mensal <small>${plb}</small><button type="button" class="info cdinfo" aria-label="Faturamento mês a mês no período. A linha tracejada é a média; ▲ e ▼ marcam as maiores variações contra o mês anterior." title="Faturamento mês a mês no período. A linha tracejada é a média; ▲ e ▼ marcam as maiores variações contra o mês anterior."><i class="ph ph-info" aria-hidden="true"></i></button></h3>${tot?insEvo+'<div class="cd-cw">'+chart+'<div class="cd-ct" id="cdCt" role="tooltip"></div></div>':'<div class="cd-empty">Sem faturamento no período</div>'}</section>
+  <section class="cd-sec"><h3>Evolução mensal <small>${plb}</small><button type="button" class="info cdinfo" aria-label="Faturamento mês a mês no período. A linha tracejada é a média; as setas verdes e vermelhas marcam as maiores variações contra o mês anterior." title="Faturamento mês a mês no período. A linha tracejada é a média; as setas verdes e vermelhas marcam as maiores variações contra o mês anterior."><i class="ph ph-info" aria-hidden="true"></i></button></h3>${tot?insEvo+'<div class="cd-cw">'+chart+'<div class="cd-ct" id="cdCt" role="tooltip"></div></div>':'<div class="cd-empty">Sem faturamento no período</div>'}</section>
 `:`<div class="cd-rows">${rDim}${rEvo}${emptyAll?rYoy+rOrd:''}</div>`}
   ${emptyAll?'':!anyYoy?`<div class="cd-rows">${rYoy}</div>`:`<section class="cd-sec"><h3>Comparativo temporal — Ano × Ano <small>sempre ${REF.getFullYear()-1} × ${REF.getFullYear()}, não acompanha o período selecionado</small></h3>${yoy}</section>`}
   ${emptyAll?'':ords.length?`<section class="cd-sec"><div class="cd-head"><h3>Pedidos <small>${plb}, ${ords.length} no total</small></h3><div class="cd-tabs" role="group" aria-label="Agrupar por"><button type="button" data-ord="pedido" class="${CD.ord==='pedido'?'on':''}" aria-pressed="${CD.ord==='pedido'}">Por pedido</button><button type="button" data-ord="nota" class="${CD.ord==='nota'?'on':''}" aria-pressed="${CD.ord==='nota'}">Por nota</button></div></div>${ordHtml}</section>`:`<div class="cd-rows">${rOrd}</div>`}
@@ -1626,7 +1630,7 @@ document.addEventListener('mousemove',e=>{const z=e.target.closest&&e.target.clo
   else if(dv===null)d='';
   else if(!pv)d='<span class="d">Sem faturamento no mês anterior</span>';
   else if(dv===0)d='<span class="d">Igual ao mês anterior</span>';
-  else d='<span class="d '+(dv>0?'up':'dn')+'">'+(dv>0?'▲ +':'▼ −')+fk(Math.abs(dv))+' vs mês anterior</span>';
+  else d='<span class="d '+(dv>0?'up':'dn')+'">'+'<i class="ph ph-arrow-'+(dv>0?'up':'down')+'" aria-hidden="true"></i> '+(dv>0?'+':'−')+fk(Math.abs(dv))+' vs mês anterior</span>';
   t.innerHTML='<b>'+z.dataset.l+'</b>'+(v?'<span class="v">'+brl(v)+'</span>':'')+d;t.classList.add('on')}
  const cx=(r.left-wr.left)+(+z.dataset.cx)*sc,ty=(r.top-wr.top)+(+z.dataset.top)*sc,tw=t.offsetWidth,th=t.offsetHeight;
  let x=cx+16,y=Math.max(4,ty-th/2);if(x+tw>wr.width-4)x=cx-16-tw;if(x<4)x=4;y=Math.min(y,wr.height-th-4);
