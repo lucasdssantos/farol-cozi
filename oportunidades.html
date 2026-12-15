@@ -112,7 +112,7 @@ button{cursor:pointer;touch-action:manipulation}
 .acct[aria-expanded=true]{background:var(--side-hover)}
 .nav .acrow{display:flex;align-items:center;gap:2px;margin:1px 8px}
 .nav .acrow .acct{flex:1;min-width:0;width:auto;margin:0}
-.nav .acrow .sair{flex:none;width:36px;height:36px;margin:0;padding:0;display:grid;place-items:center;border-radius:10px;color:var(--side-label)}
+.nav .acrow .sair{flex:none;width:36px;height:36px;margin:0;padding:0;display:grid;place-items:center;justify-content:center;border-radius:10px;color:var(--side-label)}
 .nav .acrow .sair:hover{background:var(--side-hover);color:var(--on-accent)}
 .nav .acrow .sair .ph{font-size:18px}
 .nav .acrow .sair:active{background:var(--side-press);color:var(--on-accent)}
@@ -120,7 +120,8 @@ button{cursor:pointer;touch-action:manipulation}
 .nav .acrow .acct:focus-visible,.nav .acrow .sair:focus-visible{outline-offset:0}
 .side.rail .nav .acrow{flex-direction:column;gap:2px;margin:1px 7px}
 .side.rail .nav .acrow .acct{width:100%;flex:none;padding:3px;margin:0}
-.side.rail .nav .acrow .sair{width:34px;height:34px;border-radius:12px}
+.side.rail .nav .acrow .sair{width:34px;height:34px;margin:0;padding:0;border-radius:12px}
+.side.rail .nav .acrow .acct{height:34px;justify-content:center}
 .side.rail .nav .acct{border-radius:12px}
 .side.rail .acct .av{width:28px;height:28px}
 .menu.acm{width:248px;padding:6px;border-radius:14px;box-shadow:0 14px 45px rgba(32,32,32,.2);animation:acm-in .16s ease both;z-index:80}
