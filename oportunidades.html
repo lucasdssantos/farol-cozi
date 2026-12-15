@@ -75,7 +75,7 @@ button{cursor:pointer;touch-action:manipulation}
 .navmain{scrollbar-gutter:stable}.side.rail .navmain{scrollbar-gutter:auto}
 .navfoot{flex:none;border-top:1px solid var(--side-rule);padding-top:8px;margin:0 24px 0 12px}
 .navfoot a,.navfoot button{width:calc(100% + 8px);margin-left:-4px;margin-right:-4px}
-.side.rail .navfoot{margin:0 4px}#side.rail .navfoot a,#side.rail .navfoot button{width:100%;margin:1px 0}
+.side.rail .navfoot{margin:0 7px}#side.rail .navfoot a,#side.rail .navfoot button{width:100%;margin:1px 0}
 .scrim{position:fixed;inset:0;background:rgba(30,10,10,.45);z-index:45;opacity:0;transition:opacity .3s ease}
 .scrim.show{opacity:1}
 .sidetip{display:none}
@@ -96,15 +96,15 @@ button{cursor:pointer;touch-action:manipulation}
 .side.rail .brand .sbtn{right:8px;top:66px}
 .sec{height:29px;border-top:1px solid transparent;white-space:nowrap;overflow:hidden;transition:height var(--t-side) var(--ease-side),padding var(--t-side) var(--ease-side),margin var(--t-side) var(--ease-side),border-color var(--t-side) ease,font-size var(--t-side) var(--ease-side),line-height var(--t-side) var(--ease-side)}
 .side.rail .sec{height:1px;font-size:0;line-height:0;padding:0;margin:8px 12px;border-top-color:var(--side-rule)}
-.nav a,.nav button{position:relative;justify-content:flex-start;transition:width var(--t-side) var(--ease-side),margin var(--t-side) var(--ease-side),padding var(--t-side) var(--ease-side),background-color .15s}
-.side.rail .nav a,.side.rail .nav button{width:calc(100% - 8px);margin:1px 4px;padding:10px 0 10px 11.5px}
+.nav a,.nav button{position:relative;justify-content:flex-start;transition:width var(--t-side) var(--ease-side),margin var(--t-side) var(--ease-side),padding var(--t-side) var(--ease-side),border-radius var(--t-side) var(--ease-side),background-color .15s}
+.side.rail .nav a,.side.rail .nav button{width:calc(100% - 14px);margin:1px 7px;padding:8px 0 8px 8.5px;border-radius:12px}
 .nav .lb{opacity:1;transition:opacity .22s ease .12s}
 .side.rail .lb{opacity:0;pointer-events:none;transition:opacity .1s ease}
 .nav .badge{position:absolute;right:12px;top:50%;margin:-9px 0 0;padding:0 5px;box-shadow:0 0 0 0 transparent;transition:all var(--t-side) var(--ease-side)}
-.side.rail .badge{top:-4px;margin:0;right:-3px;box-shadow:0 0 0 2px var(--wine)}
+.side.rail .badge{top:-5px;margin:0;right:-6px;box-shadow:0 0 0 2px var(--wine)}
 .side.rail .nav a.on .badge{box-shadow:0 0 0 2px var(--wine-2)}
 .navfoot{transition:margin var(--t-side) var(--ease-side)}
-.navfoot a,.navfoot button{transition:width var(--t-side) var(--ease-side),margin var(--t-side) var(--ease-side),padding var(--t-side) var(--ease-side),background-color .15s}
+.navfoot a,.navfoot button{transition:width var(--t-side) var(--ease-side),margin var(--t-side) var(--ease-side),padding var(--t-side) var(--ease-side),border-radius var(--t-side) var(--ease-side),background-color .15s}
 .ver{height:24px;overflow:hidden;white-space:nowrap;opacity:1;transition:height var(--t-side) var(--ease-side),padding var(--t-side) var(--ease-side),opacity .2s ease .12s}
 .side.rail .ver{height:0;padding-top:0;opacity:0;transition:height var(--t-side) var(--ease-side),padding var(--t-side) var(--ease-side),opacity .1s ease}
 @media(prefers-reduced-motion:reduce){.side,.side *,.scrim{transition:none!important}}
