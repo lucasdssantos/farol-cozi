@@ -940,8 +940,8 @@ dialog.af[open]{display:flex}
 .rs .acts .ter:hover{background:var(--muted-bg)}
 .rs .acts .ic{width:34px;padding:0;justify-content:center}
 .rs .pa{display:contents}
-.rs .rx{margin-left:auto;border:0;background:none;color:var(--mute);width:28px;height:30px;border-radius:6px;display:grid;place-items:center}
-.rs .rx:hover{background:var(--muted-bg);color:var(--ink)}
+.rs .rx{margin-left:auto;border:0;background:none;color:var(--mute);width:34px;height:34px;border-radius:6px;display:grid;place-items:center}
+.rs .rx:hover{background:var(--red-soft);color:var(--red)}
 .rs .un{border:0;background:none;color:var(--ink-2);height:30px;padding:0 8px;border-radius:6px;font-size:12px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
 .rs .un:hover{background:var(--muted-bg)}
 .rs.done .rr{grid-template-columns:auto minmax(0,1fr) auto}
@@ -2219,7 +2219,7 @@ function rRender(fit){
     mob.hidden=false;mob.innerHTML='<button type="button" class="btn go" data-ra="end"><i class="ph ph-flag-check" aria-hidden="true"></i>Encerrar rota</button>'}
   else{top.innerHTML='';mob.hidden=false;mob.innerHTML=`<button type="button" class="btn ok" data-ci="${sx.id}"><i class="ph ph-map-pin" aria-hidden="true"></i>Check-in</button><a class="btn" href="${rNavUrl(sx)}" target="_blank" rel="noopener"><i class="ph ph-navigation" aria-hidden="true"></i>Navegar</a>`}
   $('#rList').innerHTML=pend.map(x=>{const i=it.indexOf(x),l=lgOf(x),open=x.id===selId;
-    return `<li class="rs${open?' open':''}" data-id="${x.id}"><div class="rr"><button type="button" class="grip" aria-label="Reordenar ${esc(x.n)}. Arraste, ou use Alt com as setas." aria-keyshortcuts="Alt+ArrowUp Alt+ArrowDown"><i class="ph ph-grip-vertical" aria-hidden="true"></i></button><span class="n">${i+1}</span><div style="min-width:0"><div class="nmr"><span class="nm" title="${esc(x.n)}">${esc(x.n)}</span>${x===nx&&pend.length>1?'<span class="nxp">Próxima</span>':''}</div><div class="ad">${esc(rAddr(x))}</div></div><span class="lg">${l?`<b>${fmtKm(l.km)}</b><span>${fmtMin(l.min)}</span>`:''}</span></div>${open?`<div class="acts"><span class="pa"><button type="button" class="btn ok" data-ci="${x.id}"><i class="ph ph-map-pin" aria-hidden="true"></i>Check-in</button><a class="btn" href="${rNavUrl(x)}" target="_blank" rel="noopener"><i class="ph ph-navigation" aria-hidden="true"></i>Navegar</a></span><button type="button" class="btn ter ic" data-en="${x.id}" aria-label="Enriquecer" title="Enriquecer"><i class="ph ph-sparkles" aria-hidden="true"></i></button><button type="button" class="rx" data-rm="${x.id}" aria-label="Remover da rota"><i class="ph ph-x" aria-hidden="true"></i></button></div>`:''}</li>`}).join('');
+    return `<li class="rs${open?' open':''}" data-id="${x.id}"><div class="rr"><button type="button" class="grip" aria-label="Reordenar ${esc(x.n)}. Arraste, ou use Alt com as setas." aria-keyshortcuts="Alt+ArrowUp Alt+ArrowDown"><i class="ph ph-grip-vertical" aria-hidden="true"></i></button><span class="n">${i+1}</span><div style="min-width:0"><div class="nmr"><span class="nm" title="${esc(x.n)}">${esc(x.n)}</span>${x===nx&&pend.length>1?'<span class="nxp">Próxima</span>':''}</div><div class="ad">${esc(rAddr(x))}</div></div><span class="lg">${l?`<b>${fmtKm(l.km)}</b><span>${fmtMin(l.min)}</span>`:''}</span></div>${open?`<div class="acts"><span class="pa"><button type="button" class="btn ok" data-ci="${x.id}"><i class="ph ph-map-pin" aria-hidden="true"></i>Check-in</button><a class="btn" href="${rNavUrl(x)}" target="_blank" rel="noopener"><i class="ph ph-navigation" aria-hidden="true"></i>Navegar</a></span><button type="button" class="btn ter ic" data-en="${x.id}" aria-label="Enriquecer" title="Enriquecer"><i class="ph ph-sparkles" aria-hidden="true"></i></button><button type="button" class="rx" data-rm="${x.id}" aria-label="Remover da rota" title="Remover da rota"><i class="ph ph-trash" aria-hidden="true"></i></button></div>`:''}</li>`}).join('');
   const dl=it.filter(x=>RT.done.has(x.id));$('#rDn').hidden=!dl.length;$('#rDnT').textContent=`Concluídas (${dl.length})`;
   $('#rDnL').innerHTML=dl.map(x=>`<li class="rs done" data-id="${x.id}"><div class="rr"><span class="n"><i class="ph ph-check" aria-hidden="true"></i></span><div style="min-width:0"><div class="nmr"><span class="nm" title="${esc(x.n)}">${esc(x.n)}</span></div><div class="ad">${esc(rAddr(x))}</div></div><button type="button" class="un" data-un="${x.id}">Desfazer</button></div></li>`).join('');
   const ob=$('#rOptBar'),pv=RT.prev;ob.hidden=!pv;$('#rScroll').toggleAttribute('inert',!!pv);$('#rMob').toggleAttribute('inert',!!pv);
@@ -2251,7 +2251,7 @@ function rRender(fit){
     if(b=t.closest('[data-ci]')){ci(+b.dataset.ci);return}
     if(b=t.closest('[data-un]')){RT.done.delete(+b.dataset.un);rRender('cur');return}
     if(b=t.closest('[data-en]')){toast('Enriquecimento solicitado para '+ALL.find(a=>a.id===+b.dataset.en).n.toLowerCase());return}
-    if(b=t.closest('[data-rm]')){const id=+b.dataset.rm;S.route.delete(id);RT.sel=null;rRender('keep');render();return}
+    if(b=t.closest('[data-rm]')){const id=+b.dataset.rm,x=ALL.find(a=>a.id===id),ord=[...RT.order];S.route.delete(id);RT.sel=null;rRender('keep');render();toast('Parada removida: '+x.n.toLowerCase(),()=>{S.route.add(id);RT.order=ord;rRender('all');render()});return}
     if(b=t.closest('[data-ra]')){$('#rMenu').hidden=true;$('#rMore').setAttribute('aria-expanded','false');rAct(b.dataset.ra);return}
     if(t.closest('#rBack2')){rCloseView();return}
     if(t.closest('#rEx')){rExample();return}
