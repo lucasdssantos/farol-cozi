@@ -848,6 +848,7 @@ dialog.af[open]{display:flex}
 @media(max-width:520px){.af .afs{grid-template-columns:1fr 1fr}}
 
 /* tela de rota */
+.main>header.top[hidden]{display:none}
 .rview{flex:1;min-height:0;display:none;flex-direction:column;background:var(--bg)}
 .rview:not([hidden]){display:flex}
 .rh{display:flex;align-items:center;gap:var(--s-4);padding:var(--s-3) clamp(12px,1.6vw,24px);background:var(--card);border-bottom:1px solid var(--line);flex-wrap:wrap}
@@ -1977,10 +1978,10 @@ function rSync(){
 const cf=(t,p,ok)=>new Promise(res=>{const d=$('#cfdlg');$('#cfT').textContent=t;$('#cfP').textContent=p;$('#cfYes').textContent=ok;const end=v=>{d.close();res(v)};$('#cfYes').onclick=()=>end(true);$('#cfNo').onclick=()=>end(false);d.addEventListener('close',()=>res(false),{once:true});d.showModal();$('#cfNo').focus()});
 function rOpenView(){
   if(!S.route.size){toast('Marque clientes com o botão Rota para montar a rota.');return}
-  rSync();$('#main').hidden=true;$('#rview').hidden=false;rRender(true);
+  rSync();$('#main').hidden=true;document.querySelector('.main > header.top').hidden=true;$('#rview').hidden=false;rRender(true);
   setTimeout(()=>{if(RT.map){RT.map.invalidateSize();rFit()}},60);$('#rBack').focus();
 }
-function rCloseView(){$('#rview').hidden=true;$('#main').hidden=false;render()}
+function rCloseView(){$('#rview').hidden=true;$('#main').hidden=false;document.querySelector('.main > header.top').hidden=false;render()}
 function rMapInit(){
   if(RT.map)return true;
   if(!LMok()){$('#rNoMap').hidden=false;return false}
