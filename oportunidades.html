@@ -549,6 +549,7 @@ th.c-emp{min-width:220px;width:24%}
 th.c-st{min-width:120px;width:130px}
 th.c-opp{min-width:160px;width:160px}
 th.c-why{min-width:280px;width:22%}
+.shortwhy th.c-why{min-width:170px;width:170px}
 th.c-last{min-width:120px;width:120px}
 th.c-v{min-width:110px;width:110px}
 th.c-rota{min-width:84px;width:84px}
@@ -1037,6 +1038,7 @@ function draw(){
   $('#opF').innerHTML=[['p','flag','Priorizar / Retomada provável'],['a','eye','Acompanhar / Reativar'],['c','check','Comprou recente']].map(([k,i,l])=>`<button type="button" class="pill ${S.opp===k?'on':''}" aria-pressed="${S.opp===k}" data-op="${k}"><i class="ph ph-${i}" aria-hidden="true"></i>${l}</button>`).join('');
   $('#rf').innerHTML=`<button type="button" class="pill ${S.conc?'on':''}" aria-pressed="${S.conc}" data-cc="1">Só quem compra da concorrência</button>`;
   $('#tbl').classList.toggle('pros',pr);
+  $('#tbl').classList.toggle('shortwhy',S.tab!=='hoje');
   const r=filtered(), pages=Math.max(1,Math.ceil(r.length/S.per));
   if(S.page>pages)S.page=pages;
   const slice=r.slice((S.page-1)*S.per,S.page*S.per);
