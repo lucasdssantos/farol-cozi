@@ -520,6 +520,11 @@ html.no-icons .cd-dh>.ph,html.no-icons .cd-oh>.ph{display:block;visibility:hidde
 .pills{display:flex;gap:4px}
 .pill{border:1px solid var(--line);background:var(--card);border-radius:var(--r-ctl);height:var(--ctl-sm);padding:0 14px;display:inline-flex;align-items:center;font-size:13px;font-weight:600}
 .pill:not(.on):hover{background:var(--muted-bg)}
+.pill i{margin-right:6px;font-size:14px}
+.ptags{display:flex;gap:6px;flex-wrap:wrap}
+.t-Conc{background:#f3e8ff;color:#6b21a8}
+.pros table{min-width:0}
+.pros th:nth-child(n+3):nth-child(-n+6),.pros td:nth-child(n+3):nth-child(-n+6){display:none}
 .pill.on{background:var(--red);border-color:var(--red);color:var(--on-accent)}
 #show{margin-left:auto;font-size:12px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
 .act{display:flex;align-items:center;flex-wrap:wrap;gap:var(--s-2);padding:var(--s-3) var(--s-4);border-bottom:1px solid var(--line);font-size:12px}
@@ -812,6 +817,8 @@ body.pcd .cd-sec,body.pcd .cd-kpi{break-inside:avoid}}
         <div class="filt">
           <span id="sitL" class="lbl">Situação:</span>
           <div class="pills" id="sit" role="group" aria-labelledby="sitL"></div>
+          <span id="opL" class="lbl" hidden>Mostrar só:</span><div class="pills" id="opF" role="group" aria-labelledby="opL" hidden></div>
+          <span id="rfL" class="lbl" hidden>Refinar:</span><div class="pills" id="rf" role="group" aria-labelledby="rfL" hidden></div>
           <label class="sortwrap" for="sortSel"><span class="sortlbl">Ordenar por</span> <select id="sortSel" name="ordem" class="btn"><option value="">Padrão</option><option value="n:1">Empresa (A–Z)</option><option value="why:-1">Mais parado</option><option value="last:-1">Última compra</option><option value="v:-1">Maior compra 180d</option></select></label>
           <div class="show" id="show" aria-live="polite" aria-atomic="true"></div>
         </div>
@@ -893,13 +900,13 @@ function whyDays(s){
 const PROSPECTS = [
   ['AUTO CENTER SERRA AZUL','—','Campinas','SP'],['DEPOSITO NOVA ERA','—','Goiânia','GO'],['CASA DO PEDREIRO RIBEIRO','—','Cuiabá','MT'],
   ['TELHAS & CIA BELO HORIZONTE','—','Belo Horizonte','MG'],['PONTO DA OBRA LTDA','—','São Paulo','SP'],['MULTIOBRAS RIBEIRÃO','—','Ribeirão Preto','SP']
-].map((p,i)=>({id:1000+i,n:p[0],cod:'novo',city:p[2],uf:p[3],st:'Prospect',stSub:'—',opp:'Priorizar',l1:'Sem orçamento',l2:'Sem histórico',l3:'prospect na região',last:'—',lastD:0,v:0,g:0,cons:1+(i%15),days:0,tab:'prospect'}));
+].map((p,i)=>({id:1000+i,n:p[0],cod:'novo',city:p[2],uf:p[3],st:'Prospect',stSub:'—',opp:'Priorizar',l1:'Sem orçamento',l2:'Sem histórico',l3:'prospect na região',last:'—',lastD:0,v:0,g:0,cons:1+(i%15),days:0,tab:'prospect',conc:i%3===0}));
 const ALL = rows.concat(PROSPECTS);
 
 const CITIES = [{"n": "São Paulo · SP", "c": 36, "t": 348, "v": "R$ 364.513,08", "d": 508, "p": 169, "k": "São Paulo"}, {"n": "São José do Rio Preto · SP", "c": 17, "t": 71, "v": "R$ 124.421,17", "d": 148, "p": 9, "k": "São José do Rio Preto"}, {"n": "Campinas · SP", "c": 16, "t": 84, "v": "R$ 304.032,01", "d": 161, "p": 23, "k": "Campinas"}, {"n": "Belo Horizonte · MG", "c": 11, "t": 160, "v": "R$ 162.419,53", "d": 179, "p": 62, "k": "Belo Horizonte"}, {"n": "Ribeirão Preto · SP", "c": 11, "t": 73, "v": "R$ 145.123,75", "d": 158, "p": 8, "k": "Ribeirão Preto"}, {"n": "Goiânia · GO", "c": 9, "t": 89, "v": "R$ 158.882,19", "d": 140, "p": 30, "k": "Goiânia"}, {"n": "Cuiabá · MT", "c": 9, "t": 67, "v": "R$ 116.357,27", "d": 262, "p": 17, "k": "Cuiabá"}, {"n": "Rio de Janeiro · RJ", "c": 8, "t": 144, "v": "R$ 140.467,81", "d": 183, "p": 107, "k": "Rio de Janeiro"}];
 
 /* ---------- estado ---------- */
-const S = {tab:'hoje',sit:'todos',cons:0,city:null,q:'',sort:{k:null,dir:1},page:1,per:25,view:'list',route:new Set(),chip:'Mais clientes'};
+const S = {tab:'hoje',sit:'todos',cons:0,city:null,q:'',sort:{k:null,dir:1},opp:null,conc:false,page:1,per:25,view:'list',route:new Set(),chip:'Mais clientes'};
 const $=s=>document.querySelector(s);
 const mq=matchMedia('(max-width:900px)');
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -928,6 +935,7 @@ $('#nav2').innerHTML = NAV2.map(([i,t])=>link(i,t)).join('') + '<div class="ver"
 document.querySelectorAll('.side [data-nav]').forEach(a=>a.addEventListener('click',()=>{toast('Esta é uma réplica: só a tela Oportunidades está ativa.');if(mq.matches&&sideOpen)setSide(false,true)}));
 
 /* ---------- filtros ---------- */
+const OPG={p:['Priorizar','Retomada provável'],a:['Acompanhar','Reativar'],c:['Comprou recentemente']};
 function filtered(){
   const q=norm(S.q.trim());
   let r=ALL.filter(x=>{
@@ -937,6 +945,8 @@ function filtered(){
     if(S.tab==='prospect' && x.tab!=='prospect') return false;
     if(S.sit==='ativos' && !['Ativo','Quente'].includes(x.st)) return false;
     if(S.sit==='inativos' && !['Frio','Morno'].includes(x.st)) return false;
+    if(S.opp&&!OPG[S.opp].includes(x.opp)) return false;
+    if(S.conc&&!x.conc) return false;
     if(S.cons && x.cons!==S.cons) return false;
     if(S.city && x.city!==S.city) return false;
     if(q && !norm([x.n,x.cod,x.city,x.uf].join(' ')).includes(q)) return false;
@@ -994,7 +1004,7 @@ function rowCells(x){
   const on=S.route.has(x.id);
   return {
     emp:`<div class="emp${x.g?' hasg':''}"><button type="button" class="en" data-open="${x.id}" title="Ver detalhes de ${esc(x.n)}">${esc(x.n)}</button>${x.g?grpBtn(x):''}<small><span class="cod">cód. ${esc(x.cod)}</span><span>${esc(x.city)} <span class="uf">${x.uf}</span></span></small></div>`,
-    st:`<div class="stc"><span class="sp sp-${x.st}"><span class="dot" aria-hidden="true"></span>${x.st}</span><small>${esc(stLine(x))}</small></div>`,
+    st:x.st==='Prospect'?`<div class="ptags"><span class="tag t-Acompanhar">Prospect</span>${x.conc?'<span class="tag t-Conc">Concorrência</span>':''}</div>`:`<div class="stc"><span class="sp sp-${x.st}"><span class="dot" aria-hidden="true"></span>${x.st}</span><small>${esc(stLine(x))}</small></div>`,
     opp:`<span class="tag t-${OPPC[x.opp]}">${x.opp}</span>`,
     why:whyHtml(x),
     btn:`<button type="button" class="rota ${on?'on':''}" data-r="${x.id}" aria-pressed="${on}" aria-label="Rota: ${esc(x.n)}"><i class="ph ph-${on?'check-circle':'path'}" aria-hidden="true"></i>Rota</button>`,
@@ -1014,11 +1024,16 @@ function render(){
 function draw(){
   tabsHtml();citiesHtml();
   $('#sit').innerHTML=[['todos','Todos'],['ativos','Ativos'],['inativos','Inativos']].map(([k,l])=>`<button type="button" class="pill ${S.sit===k?'on':''}" aria-pressed="${S.sit===k}" data-s="${k}">${l}</button>`).join('');
+  const pr=S.tab==='prospect',ca=S.tab==='carteira';
+  $('#sitL').hidden=pr;$('#sit').hidden=pr;$('#opL').hidden=!ca;$('#opF').hidden=!ca;$('#rfL').hidden=!pr;$('#rf').hidden=!pr;
+  $('#opF').innerHTML=[['p','flag','Priorizar / Retomada provável'],['a','eye','Acompanhar / Reativar'],['c','check','Comprou recente']].map(([k,i,l])=>`<button type="button" class="pill ${S.opp===k?'on':''}" aria-pressed="${S.opp===k}" data-op="${k}"><i class="ph ph-${i}" aria-hidden="true"></i>${l}</button>`).join('');
+  $('#rf').innerHTML=`<button type="button" class="pill ${S.conc?'on':''}" aria-pressed="${S.conc}" data-cc="1">Só quem compra da concorrência</button>`;
+  $('#tbl').classList.toggle('pros',pr);
   const r=filtered(), pages=Math.max(1,Math.ceil(r.length/S.per));
   if(S.page>pages)S.page=pages;
   const slice=r.slice((S.page-1)*S.per,S.page*S.per);
   const label={hoje:'Para hoje',acao:'Ação agora',carteira:'Toda a carteira',prospect:'Prospects'}[S.tab];
-  $('#show').innerHTML=`<strong>Mostrando</strong><span>${esc(label)}</span>`;
+  $('#show').innerHTML=`<strong>Mostrando ${r.length.toLocaleString('pt-BR')} ${r.length===1?'cliente':'clientes'}</strong><span>${esc(label)}</span>`;
   const fl=[];
   if(S.city){const c=CITIES.find(c=>c.k===S.city);fl.push(['city','Cidade',c?cityTxt(c):S.city])}
   if(S.q.trim())fl.push(['q','Busca','“'+S.q.trim()+'”']);
@@ -1029,11 +1044,11 @@ function draw(){
   document.querySelectorAll('.ar').forEach(a=>a.innerHTML=`<i class="ph ph-${S.sort.k===a.dataset.a?(S.sort.dir>0?'caret-up':'caret-down'):'caret-up-down'}" aria-hidden="true"></i>`);
   const none='<tr><td colspan="8"><div class="empty">Nenhum cliente com esses filtros. Limpe a busca ou escolha outra cidade.</div></td></tr>';
   $('#tb').innerHTML=slice.length?slice.map(x=>{const c=rowCells(x);return `<tr data-id="${x.id}"><td>${c.emp}</td><td>${c.st}</td><td>${c.opp}</td><td>${c.why}</td><td class="num">${x.last}${x.lastNote?`<div class="note">${esc(x.lastNote)}</div>`:''}</td><td class="num" title="${x.v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'})}">${fmtV(x.v)}</td><td class="r">${c.btn}</td><td>${c.kb}</td></tr>`}).join(''):none;
-  $('#grid').innerHTML=slice.map(x=>{const c=rowCells(x);return `<div class="rc"><div class="h">${c.emp}${c.kb}</div><div class="st">${c.st}${c.opp}</div>${c.why}<div class="f"><span>Última compra ${x.last}</span><span>${fmtV(x.v)}</span>${c.btn}</div></div>`}).join('')||'<div class="empty">Nenhum cliente com esses filtros.</div>';
+  $('#grid').innerHTML=slice.map(x=>{const c=rowCells(x);return `<div class="rc"><div class="h">${c.emp}${c.kb}</div><div class="st">${c.st}${pr?'':c.opp}</div>${pr?'':c.why}<div class="f">${pr?'':`<span>Última compra ${x.last}</span><span>${fmtV(x.v)}</span>`}${c.btn}</div></div>`}).join('')||'<div class="empty">Nenhum cliente com esses filtros.</div>';
   const ini=r.length?(S.page-1)*S.per+1:0,fim=Math.min(r.length,S.page*S.per);
   $('#pag').innerHTML=`<span class="cnt">${r.length?`<strong>${ini} a ${fim}</strong> de <strong>${r.length}</strong> ${r.length===1?'cliente':'clientes'}`:'Nenhum cliente'}</span><button type="button" id="pp" ${S.page<=1?'disabled':''}><i class="ph ph-caret-left" aria-hidden="true"></i>Anterior</button><span>Página ${S.page} de ${pages}</span><button type="button" id="pn" ${S.page>=pages?'disabled':''}>Próximo<i class="ph ph-caret-right" aria-hidden="true"></i></button>`;
   const mp=S.view==='map';
-  $('#tbl').hidden=mp;$('#onde').hidden=mp;$('#mapv').hidden=!mp;
+  $('#tbl').hidden=mp;$('#onde').hidden=mp||pr;$('#mapv').hidden=!mp;
   $('#tbl').classList.toggle('cards',S.view==='card');
   $('#vList').classList.toggle('on',!mp);$('#vMap').classList.toggle('on',mp);
   $('#sortSel').value=S.sort.k?S.sort.k+':'+S.sort.dir:'';
@@ -1093,7 +1108,9 @@ addEventListener('resize',()=>closeCons());
 let qt;const qSync=()=>{$('#qClr').hidden=!$('#q').value};
 $('#qClr').addEventListener('click',()=>{const i=$('#q');i.value='';qSync();clearTimeout(qt);S.q='';S.page=1;render();i.focus()});
 $('#q').addEventListener('input',e=>{qSync();clearTimeout(qt);const v=e.target.value;qt=setTimeout(()=>{S.q=v;S.page=1;render()},120)});
-$('#tabs').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;S.tab=b.dataset.t;S.page=1;render()});
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;S.tab=b.dataset.t;S.page=1;S.opp=null;S.conc=false;if(S.tab==='prospect')S.sit='todos';S.sort=S.tab==='carteira'?{k:'last',dir:-1}:{k:null,dir:1};render()});
+$('#opF').addEventListener('click',e=>{const b=e.target.closest('[data-op]');if(!b)return;S.opp=S.opp===b.dataset.op?null:b.dataset.op;S.page=1;render()});
+$('#rf').addEventListener('click',e=>{if(!e.target.closest('[data-cc]'))return;S.conc=!S.conc;S.page=1;render()});
 $('#sit').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;S.sit=b.dataset.s;S.page=1;render()});
 $('#chips').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;S.chip=b.dataset.c;render()});
 $('#cities').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;S.city=S.city===b.dataset.k?null:b.dataset.k;S.page=1;render()});
@@ -1681,7 +1698,7 @@ document.fonts.load('16px Phosphor').then(f=>{if(!f.length)document.documentElem
     return el.dataset.tip||'';
   };
   const SEL='[title],[data-tip],button[aria-label],a[aria-label],[role=button][aria-label]';
-  const TAGS={'Reativar':'Relacionamento esfriou e a chance de recompra é baixa, exigindo esforço de reconquista.','Comprou recentemente':'O cliente comprou depois da data que o modelo previa, então a previsão já foi cumprida. Sem ação de urgência.','Acompanhar':'Vai comprar, mas ainda é cedo pela cadência dele. Acompanhamento normal.','Priorizar':'Cliente no ponto de recompra, momento ideal de contato. Priorize.','Retomada provável':'Inativo, mas o modelo aponta boa chance de voltar a comprar. Vale insistir no contato.','Débito vencido':'O grupo tem títulos vencidos há mais de 30 dias. Fica fora das listas de ação até quitar.'};
+  const TAGS={'Reativar':'Relacionamento esfriou e a chance de recompra é baixa, exigindo esforço de reconquista.','Comprou recentemente':'O cliente comprou depois da data que o modelo previa, então a previsão já foi cumprida. Sem ação de urgência.','Acompanhar':'Vai comprar, mas ainda é cedo pela cadência dele. Acompanhamento normal.','Priorizar':'Cliente no ponto de recompra, momento ideal de contato. Priorize.','Retomada provável':'Inativo, mas o modelo aponta boa chance de voltar a comprar. Vale insistir no contato.','Prospect':'Empresa da região que ainda não comprou.','Concorrência':'Prospect que já compra de concorrentes.','Débito vencido':'O grupo tem títulos vencidos há mais de 30 dias. Fica fora das listas de ação até quitar.'};
   const G=' A data é a do grupo econômico.';
   const STS={'Ativo':'Ativo: comprou nos últimos 3 meses.'+G,'Quente':'Quente: sem comprar há 3 a 6 meses.'+G,'Morno':'Morno: sem comprar há 6 a 12 meses.'+G,'Frio':'Frio: sem comprar há mais de 12 meses.'+G,'Prospect':'Prospect: empresa da região que ainda não comprou.'};
   const stOf=e=>STS[((e.textContent.match(/Ativo|Quente|Morno|Frio|Prospect/i)||[''])[0]||'').replace(/^./,c=>c.toUpperCase()).toLowerCase().replace(/^./,c=>c.toUpperCase())];
