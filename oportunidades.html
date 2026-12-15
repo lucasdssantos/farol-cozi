@@ -804,7 +804,7 @@ dialog.cd.pk{width:min(1000px,calc(100% - 32px));max-height:min(92vh,760px)}
 @media(max-width:700px){.pk .cd-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.pk-row{grid-template-columns:96px minmax(0,1fr)}.pk-grid{left:106px}.pk-ax{margin-left:106px}}
 
 /* solicitar afastamento */
-dialog.af{width:min(632px,calc(100% - 32px));max-height:min(90vh,740px);background:var(--card);color:var(--ink);display:none;flex-direction:column;overflow:hidden}
+dialog.af{width:min(680px,calc(100% - 32px));max-height:min(90vh,740px);background:var(--card);color:var(--ink);display:none;flex-direction:column;overflow:hidden}
 dialog.af[open]{display:flex}
 .af .dh{align-items:flex-start;padding:var(--s-5) var(--s-4) 0 var(--s-5);border-bottom:0}
 .af .dh h2{font-size:20px;line-height:1.25;letter-spacing:-.4px}
@@ -835,13 +835,9 @@ dialog.af[open]{display:flex}
 .af .afl{margin:0 0 11px;font-size:15px;font-weight:700;letter-spacing:-.2px;color:var(--ink)}
 .af .afl .req{margin-left:3px;color:inherit}
 .af .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.af .afq{display:grid;grid-template-columns:126fr 22fr 121fr 51fr 29fr 81fr 104fr;gap:7px;margin-bottom:15px}
-.af .afq button:nth-child(1){grid-column:1/3}
-.af .afq button:nth-child(2){grid-column:3/6}
-.af .afq button:nth-child(3){grid-column:6/8}
-.af .afq button:nth-child(5){grid-column:2/4}
-.af .afq button:nth-child(6){grid-column:4/7}
-.af .afq button{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-width:0;border:1px solid var(--line-strong);background:var(--card);border-radius:var(--r-sm);height:34px;padding:0 4px;font-size:12.5px;font-weight:500;color:var(--ink-2);white-space:nowrap;transition:background .12s,border-color .12s,color .12s}
+.af .afq{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:15px}
+.af .afbr{flex-basis:100%;height:0;margin:-7px 0 0}
+.af .afq button{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-width:0;border:1px solid var(--line-strong);background:var(--card);border-radius:var(--r-sm);height:34px;padding:0 10px;flex:1 1 auto;font-size:12.5px;font-weight:500;color:var(--ink-2);white-space:nowrap;transition:background .12s,border-color .12s,color .12s}
 .af .afq button:hover{background:var(--muted-bg);color:var(--ink)}
 .af .afq button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--on-accent);font-weight:600}
 .af .afq button .ph{font-size:13px}
@@ -855,7 +851,7 @@ dialog.af[open]{display:flex}
 .af textarea:focus,.af textarea:focus-visible{outline:none;border-color:var(--ink-2);box-shadow:0 0 0 3px rgba(42,31,27,.07)}
 .af textarea::placeholder{color:var(--mute);opacity:.75}
 .af textarea[aria-invalid=true]{border-color:var(--red)}
-@media(max-width:629px){.af .afq{grid-template-columns:1fr 1fr;gap:6px}.af .afq button{grid-column:auto!important;white-space:normal;line-height:1.25;min-height:36px;height:auto;padding:5px 6px}.af .afq button:last-child{grid-column:1/-1!important}.af .afs{display:block}.af .afs>div,.af .afs>div+div{display:flex;justify-content:space-between;align-items:center;border:0;padding:2px 0}.af .afs b{margin:0;font-size:14px}}
+@media(max-width:740px){.af .afq{display:grid;grid-template-columns:1fr 1fr;gap:6px}.af .afbr{display:none}.af .afq button{grid-column:auto!important;white-space:normal;line-height:1.25;min-height:36px;height:auto;padding:5px 6px}.af .afq button:last-child{grid-column:1/-1!important}.af .afs{display:block}.af .afs>div,.af .afs>div+div{display:flex;justify-content:space-between;align-items:center;border:0;padding:2px 0}.af .afs b{margin:0;font-size:14px}}
 .af .df{border-top:1px solid var(--line);padding:var(--s-3) var(--s-5);background:var(--paper)}
 .af .df .btn{height:38px;padding:0 18px}
 .af #afC{background:var(--card);border-color:var(--line-strong);color:var(--ink)}
@@ -2100,7 +2096,7 @@ const REQ=new Set();
       <div class="afs"><div><span>Compras nos últimos 12 meses</span><b>${d.vol.toLocaleString('pt-BR',{style:'currency',currency:'BRL'})}</b></div><div><span>Indústrias fornecedoras</span><b>${d.ind}</b></div><div><span>Última compra</span><b>${d.lastD.toLocaleDateString('pt-BR')}</b></div></div></div>`}
     B.innerHTML=`<p>${pr?'Ao aprovar, o cliente sai das listagens de prospect.':'Após a aprovação, o cliente entra na fila e segue visível até a atualização do ERP.'}</p>${m}
     <div class="afsec"><h3 class="afl" id="afLb">Motivo do afastamento<span class="req" aria-hidden="true">*</span><span class="sr">(obrigatório)</span></h3>
-    <div class="afq" role="group" aria-labelledby="afLb">${MOT.map(t=>`<button type="button" aria-pressed="false">${t}</button>`).join('')}</div></div>
+    <div class="afq" role="group" aria-labelledby="afLb">${MOT.map((t,i)=>`<button type="button" aria-pressed="false">${t}</button>${i===2?'<i class="afbr" aria-hidden="true"></i>':''}`).join('')}</div></div>
     <div class="aft"><div class="aftl"><label for="afM" id="afCap">Descrição do motivo</label><span class="afh" id="afH" aria-live="polite"></span></div><textarea id="afM" rows="3" maxlength="400" aria-describedby="afH"></textarea></div>`;
     sync();dlg.showModal();B.querySelector('.afq button').focus();
   };
