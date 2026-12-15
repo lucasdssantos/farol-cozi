@@ -1294,7 +1294,7 @@ function openMenu(btn){
   const had=btn.getAttribute('aria-expanded')==='true';closeMenu();if(had)return;
   const id=+btn.dataset.m,x=ALL.find(a=>a.id===id);
   const d=document.createElement('div');d.className='menu';d.setAttribute('role','menu');d.setAttribute('aria-label','Ações de '+x.n);
-  d.innerHTML='<button type="button" role="menuitem" data-a="ver">Ver cliente</button><button type="button" role="menuitem" data-a="copiar">Copiar código</button><button type="button" role="menuitem" data-a="cnpj">Copiar CNPJ</button><button type="button" role="menuitem" data-a="razao">Copiar razão social</button><button type="button" role="menuitem" data-a="afastar">Solicitar afastamento</button>';
+  d.innerHTML='<button type="button" role="menuitem" data-a="ver">Ver cliente</button>'+(x.cod==='novo'?'':'<button type="button" role="menuitem" data-a="copiar">Copiar código</button>')+'<button type="button" role="menuitem" data-a="cnpj">Copiar CNPJ</button><button type="button" role="menuitem" data-a="razao">Copiar razão social</button><button type="button" role="menuitem" data-a="afastar">Solicitar afastamento</button>';
   d.addEventListener('keydown',ev=>{
     const items=[...d.querySelectorAll('button')],i=items.indexOf(document.activeElement);
     if(ev.key==='ArrowDown'){ev.preventDefault();items[(i+1)%items.length].focus()}
