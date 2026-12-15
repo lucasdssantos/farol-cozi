@@ -1165,7 +1165,7 @@ function expRows(){const r=filtered();const h=['Empresa','Código','Cidade','UF'
 function openExp(btn,kb){
   const had=btn.getAttribute('aria-expanded')==='true';closeMenu();btn.setAttribute('aria-expanded','false');if(had)return;
   const d=document.createElement('div');d.className='menu';d.setAttribute('role','menu');d.setAttribute('aria-label','Exportar lista');d.classList.add('mx');
-  d.innerHTML='<button type="button" role="menuitem" data-a="xls"><i class="ph ph-table" aria-hidden="true"></i>Planilha</button><button type="button" role="menuitem" data-a="pdf"><i class="ph ph-file-pdf" aria-hidden="true"></i>PDF</button>';
+  d.innerHTML='<button type="button" role="menuitem" data-a="xls"><i class="ph ph-table" aria-hidden="true"></i>Planilha</button><button type="button" role="menuitem" data-a="pdf"><i class="ph ph-file-arrow-down" aria-hidden="true"></i>PDF</button>';
   const shut=ref=>{closeMenu();btn.setAttribute('aria-expanded','false');if(ref)btn.focus()};
   d.addEventListener('keydown',ev=>{const it=[...d.querySelectorAll('button')],i=it.indexOf(document.activeElement);
     if(ev.key==='ArrowDown'){ev.preventDefault();it[(i+1)%it.length].focus()}
