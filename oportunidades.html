@@ -521,8 +521,9 @@ html.no-icons .cd-dh>.ph,html.no-icons .cd-oh>.ph{display:block;visibility:hidde
 .pill:not(.on):hover{background:var(--muted-bg)}
 .pill i{margin-right:6px;font-size:14px}
 .ptags{display:flex;gap:6px;flex-wrap:wrap}
-.t-Conc{background:#f3e8ff;color:#6b21a8}
+.t-Conc{background:#f3e8ff;color:#7e22ce;box-shadow:inset 0 0 0 1px #e4cffb}.t-Prospect{background:#e2edfe;color:#2f6fe6;box-shadow:inset 0 0 0 1px #c9dcfb}
 .pros table{min-width:0}
+.pros td:nth-child(7),.pros th:nth-child(7){text-align:right}.pros td:nth-child(1){width:58%}.pros th:nth-child(7),.pros td:nth-child(7){width:96px}.pros th:nth-child(8),.pros td:nth-child(8){width:52px}
 .pros th:nth-child(n+3):nth-child(-n+6),.pros td:nth-child(n+3):nth-child(-n+6){display:none}
 .pill.on{background:var(--red);border-color:var(--red);color:var(--on-accent)}
 #show{margin-left:auto;font-size:12px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
@@ -979,7 +980,7 @@ function whyDays(s){
 const PROSPECTS = [
   ['AUTO CENTER SERRA AZUL','—','Campinas','SP'],['DEPOSITO NOVA ERA','—','Goiânia','GO'],['CASA DO PEDREIRO RIBEIRO','—','Cuiabá','MT'],
   ['TELHAS & CIA BELO HORIZONTE','—','Belo Horizonte','MG'],['PONTO DA OBRA LTDA','—','São Paulo','SP'],['MULTIOBRAS RIBEIRÃO','—','Ribeirão Preto','SP']
-].map((p,i)=>({id:1000+i,n:p[0],cod:'novo',city:p[2],uf:p[3],st:'Prospect',stSub:'—',opp:'Priorizar',l1:'Sem orçamento',l2:'Sem histórico',l3:'prospect na região',last:'—',lastD:0,v:0,g:0,cons:1+(i%15),days:0,tab:'prospect',conc:i%3===0}));
+].map((p,i)=>({id:1000+i,n:p[0],cod:i%4===1?String(40000+i*137):'novo',city:p[2],uf:p[3],st:'Prospect',stSub:'—',opp:'Priorizar',l1:'Sem orçamento',l2:'Sem histórico',l3:'prospect na região',last:'—',lastD:0,v:0,g:0,cons:1+(i%15),days:0,tab:'prospect',conc:i%3===0}));
 const ALL = rows.concat(PROSPECTS);
 
 const CITIES = [{"n": "São Paulo · SP", "c": 36, "t": 348, "v": "R$ 364.513,08", "d": 508, "p": 169, "k": "São Paulo"}, {"n": "São José do Rio Preto · SP", "c": 17, "t": 71, "v": "R$ 124.421,17", "d": 148, "p": 9, "k": "São José do Rio Preto"}, {"n": "Campinas · SP", "c": 16, "t": 84, "v": "R$ 304.032,01", "d": 161, "p": 23, "k": "Campinas"}, {"n": "Belo Horizonte · MG", "c": 11, "t": 160, "v": "R$ 162.419,53", "d": 179, "p": 62, "k": "Belo Horizonte"}, {"n": "Ribeirão Preto · SP", "c": 11, "t": 73, "v": "R$ 145.123,75", "d": 158, "p": 8, "k": "Ribeirão Preto"}, {"n": "Goiânia · GO", "c": 9, "t": 89, "v": "R$ 158.882,19", "d": 140, "p": 30, "k": "Goiânia"}, {"n": "Cuiabá · MT", "c": 9, "t": 67, "v": "R$ 116.357,27", "d": 262, "p": 17, "k": "Cuiabá"}, {"n": "Rio de Janeiro · RJ", "c": 8, "t": 144, "v": "R$ 140.467,81", "d": 183, "p": 107, "k": "Rio de Janeiro"}];
@@ -1089,8 +1090,8 @@ const grpBtn=x=>`<button type="button" class="grp" data-grp="${x.id}" aria-haspo
 function rowCells(x){
   const on=S.route.has(x.id);
   return {
-    emp:`<div class="emp${x.g?' hasg':''}"><button type="button" class="en" data-open="${x.id}" title="Ver detalhes de ${esc(x.n)}">${esc(x.n)}</button>${x.g?grpBtn(x):''}<small><span class="cod">cód. ${esc(x.cod)}</span><span>${esc(x.city)} <span class="uf">${x.uf}</span></span></small></div>`,
-    st:x.st==='Prospect'?`<div class="ptags"><span class="tag t-Acompanhar">Prospect</span>${x.conc?'<span class="tag t-Conc">Concorrência</span>':''}</div>`:`<div class="stc"><span class="sp sp-${x.st}"><span class="dot" aria-hidden="true"></span>${x.st}</span><small>${esc(stLine(x))}</small></div>`,
+    emp:`<div class="emp${x.g?' hasg':''}"><button type="button" class="en" data-open="${x.id}" title="Ver detalhes de ${esc(x.n)}">${esc(x.n)}</button>${x.g?grpBtn(x):''}<small>${x.cod==='novo'?'':`<span class="cod">cód. ${esc(x.cod)}</span>`}<span>${esc(x.city)} <span class="uf">${x.uf}</span></span></small></div>`,
+    st:x.st==='Prospect'?`<div class="ptags"><span class="tag t-Prospect">Prospect</span>${x.conc?'<span class="tag t-Conc">Concorrência</span>':''}</div>`:`<div class="stc"><span class="sp sp-${x.st}"><span class="dot" aria-hidden="true"></span>${x.st}</span><small>${esc(stLine(x))}</small></div>`,
     opp:x.opp?`<span class="tag t-${OPPC[x.opp]}">${x.opp}</span>`:'<span class="nil" aria-label="Sem oportunidade">—</span>',
     why:whyHtml(x),
     btn:`<button type="button" class="rota ${on?'on':''}" data-r="${x.id}" aria-pressed="${on}" aria-label="Rota: ${esc(x.n)}"><i class="ph ph-${on?'check-circle':'path'}" aria-hidden="true"></i>Rota</button>`,
