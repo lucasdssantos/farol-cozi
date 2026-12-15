@@ -1003,7 +1003,7 @@ function whyHtml(x){
       if(!cad&&S.tab==='carteira')return `<div class="why"><div class="l2 nil">—</div></div>`;
       if(cad&&dn<=cad){const f=cad-dn,t=f<=0?'hoje':f===1?'amanhã':`em ${f} dias`;return `<div class="why"><div class="l2 sv-pr"><i class="ph ph-calendar-blank" aria-hidden="true"></i>${t}</div><div class="l3">compra prevista</div></div>`}
     }
-    sev=r>=3?'hi':r>=1.2?'md':'ok';l2=esc(x.l2);
+    sev=r>=3?'hi':(r>=1.2||S.tab==='acao')?'md':'ok';l2=esc(x.l2);
     if(cad)l3=raw?`compra a cada ${cad} dias`:`Ritmo habitual: a cada ${cad} dias`;
   }
   return `<div class="why">${head}<div class="l2 sv-${sev}">${l2}</div>${l3?`<div class="l3">${l3}</div>`:''}</div>`;
