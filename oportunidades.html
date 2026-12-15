@@ -819,8 +819,8 @@ dialog.af[open]{display:flex}
 .af .afs b{display:block;margin-top:2px;font-size:15px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
 .af .afc{display:flex;align-items:center;gap:6px;color:var(--wine);font-weight:600}
 .af .afc .ph{font-size:15px}
-.af .afe{display:flex;align-items:center;gap:8px;color:var(--mute)}
-.af .afe .ph{font-size:16px}
+.af .afe{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:var(--r-sm);background:var(--muted-bg);color:var(--ink-2);font-weight:500}
+.af .afe .ph{font-size:17px;color:var(--mute);flex:none}
 .af .afsec{display:grid;gap:10px}
 .af .afl{display:flex;justify-content:space-between;align-items:baseline}
 .af .afl{justify-content:flex-start;gap:0}.af .afl .req{color:inherit;font-size:inherit;font-weight:700;letter-spacing:0;margin-left:2px}
@@ -1905,7 +1905,7 @@ const REQ=new Set();
     X=x;SEL=null;const pr=x.st==='Prospect';
     $('#afN').textContent=x.n;
     const has=pr||x.id%3===0;let m='';
-    if(!has)m='<div class="afm"><div class="afe"><i class="ph ph-info" aria-hidden="true"></i>Sem dados de mercado para este cliente.</div></div>';
+    if(!has)m='<div class="afm"><h3>Dados de mercado</h3><div class="afe"><i class="ph ph-info" aria-hidden="true"></i>Sem dados de mercado para este cliente.</div></div>';
     else{const d=mkData(x);
       m=`<div class="afm"><h3>Dados de mercado</h3>${d.dias<=90?`<div class="afw" role="alert"><i class="ph ph-warning" aria-hidden="true"></i><span>Este cliente segue comprando no mercado (última compra há ${d.dias} ${d.dias===1?'dia':'dias'}). Confirme o motivo antes de afastar.</span></div>`:''}
       <div class="afs"><div><span>Compras nos últimos 12 meses</span><b>${d.vol.toLocaleString('pt-BR',{style:'currency',currency:'BRL'})}</b></div><div><span>Indústrias fornecedoras</span><b>${d.ind}</b></div><div><span>Última compra no mercado</span><b>${d.lastD.toLocaleDateString('pt-BR')}</b></div></div>
