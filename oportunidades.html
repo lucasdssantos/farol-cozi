@@ -515,6 +515,7 @@ html.no-icons .cd-dh>.ph,html.no-icons .cd-oh>.ph{display:block;visibility:hidde
 .tbl{background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);overflow:clip;box-shadow:var(--shadow)}
 .filt{display:flex;align-items:center;gap:var(--s-2) var(--s-3);padding:var(--s-3) var(--s-4);border-bottom:1px solid var(--line);flex-wrap:wrap}
 .filt label{color:var(--mute);font-size:12px}
+.fg{display:flex;align-items:center;gap:var(--s-2) var(--s-3)}.fg:has(>.pills[hidden]){display:none}
 .sortwrap{display:none;align-items:center;gap:6px}
 .cards .sortwrap,.narrow .sortwrap{display:flex}
 .pills{display:flex;gap:4px}
@@ -531,6 +532,7 @@ html.no-icons .cd-dh>.ph,html.no-icons .cd-oh>.ph{display:block;visibility:hidde
 #show{margin-left:auto;font-size:12px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
 #show span{color:var(--mute);font-style:italic}
 #show strong{display:inline-block}
+.stk #show{flex-direction:column;align-items:flex-end;gap:1px;line-height:1.3;flex:none}
 .act{display:flex;align-items:center;flex-wrap:wrap;gap:var(--s-2);padding:var(--s-3) var(--s-4);border-bottom:1px solid var(--line);font-size:12px}
 .act[hidden]{display:none}
 .act .lbl{color:var(--mute);margin-right:2px}
@@ -1052,11 +1054,10 @@ th .ar .ph,th button .ph{font-size:14px;vertical-align:-.2em}
 
       <section class="tbl" id="tbl">
         <div class="filt">
-          <span id="sitL" class="lbl">Situação:</span>
-          <div class="pills" id="sit" role="group" aria-labelledby="sitL"></div>
-          <span id="tpL" class="lbl" hidden>Temperatura:</span><div class="pills" id="tp" role="group" aria-labelledby="tpL" hidden></div>
-          <span id="opL" class="lbl" hidden>Mostrar só:</span><div class="pills" id="opF" role="group" aria-labelledby="opL" hidden></div>
-          <span id="rfL" class="lbl" hidden>Refinar:</span><div class="pills" id="rf" role="group" aria-labelledby="rfL" hidden></div>
+          <div class="fg"><span id="sitL" class="lbl">Situação:</span><div class="pills" id="sit" role="group" aria-labelledby="sitL"></div></div>
+          <div class="fg"><span id="tpL" class="lbl" hidden>Temperatura:</span><div class="pills" id="tp" role="group" aria-labelledby="tpL" hidden></div></div>
+          <div class="fg"><span id="opL" class="lbl" hidden>Mostrar só:</span><div class="pills" id="opF" role="group" aria-labelledby="opL" hidden></div></div>
+          <div class="fg"><span id="rfL" class="lbl" hidden>Refinar:</span><div class="pills" id="rf" role="group" aria-labelledby="rfL" hidden></div></div>
           <label class="sortwrap" for="sortSel"><span class="sortlbl">Ordenar por</span> <select id="sortSel" name="ordem" class="btn"><option value="">Padrão</option><option value="n:1">Empresa (A–Z)</option><option value="why:-1">Mais parado</option><option value="last:-1">Última compra</option><option value="v:-1">Maior compra 180d</option></select></label>
           <div class="show" id="show" aria-live="polite" aria-atomic="true"></div>
         </div>
@@ -1304,6 +1305,7 @@ function draw(){
   $('#opF').innerHTML=OPS[S.sit].map(k=>`<button type="button" class="pill ${S.opp===k?'on':''}" aria-pressed="${S.opp===k}" data-op="${k}"><i class="ph ph-${OPL[k][0]}" aria-hidden="true"></i>${OPL[k][1]}</button>`).join('');
   $('#rf').innerHTML=`<button type="button" class="pill ${S.conc?'on':''}" aria-pressed="${S.conc}" data-cc="1">Só quem compra da concorrência</button>`;
   $('#tbl').classList.toggle('pros',pr);
+  $('#tbl').classList.toggle('stk',ca);
   $('#tbl').classList.toggle('shortwhy',S.tab!=='hoje');
   const r=filtered(), pages=Math.max(1,Math.ceil(r.length/S.per));
   if(S.page>pages)S.page=pages;
