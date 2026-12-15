@@ -9,6 +9,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css" onerror="document.documentElement.classList.add('no-icons')">
 <style>
 /* Layout: sidebar vinho fixa à esquerda, área principal com cabeçalho, abas, cartões de cidade e tabela. */
@@ -465,6 +467,19 @@ html.no-icons .cd-dh>.ph,html.no-icons .cd-oh>.ph{display:block;visibility:hidde
 .mpin.rt circle.r{stroke:var(--ink);stroke-width:2}
 .mpin:focus{outline:none}
 .mpin:focus-visible circle.f{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-dasharray:3 2}
+.mapbox.lf #msvg{display:none}
+#lmap{position:absolute;inset:0;display:none;background:#e9e5de;font:inherit}
+.mapbox.lf #lmap{display:block}
+#lmap .leaflet-control-attribution{font-size:11px;background:rgba(255,255,255,.75);color:var(--ink-2)}
+#lmap .leaflet-control-attribution a{color:var(--ink-2)}
+.mpl{background:none;border:0}
+.mpl svg{display:block;width:30px;height:38px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.35));transition:transform .12s;transform-origin:50% 100%}
+.mpl:hover svg,.mpl.sel svg{transform:scale(1.18)}
+.mpl.rt .ring{stroke:var(--ink);stroke-width:2.5}
+.mpl:focus{outline:none}.mpl:focus-visible svg{outline:2px dashed var(--ink);outline-offset:2px;border-radius:6px}
+.mapbox.lf .mctl,.mapbox.lf .mleg,.mapbox.lf .mcap{z-index:1000}
+.mapbox.lf .mpop{z-index:1001}
+.mapbox.lf .mleg{bottom:34px}
 .mctl{position:absolute;top:12px;left:12px;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line-strong);border-radius:var(--r-sm);overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.12)}
 .mctl button{width:34px;height:34px;border:0;background:none;font-size:18px;line-height:1;color:var(--ink);border-bottom:1px solid var(--line)}
 .mctl button:last-child{border-bottom:0;font-size:16px}
@@ -808,6 +823,7 @@ body.pcd .cd-sec,body.pcd .cd-kpi{break-inside:avoid}}
       <section class="mapv" id="mapv" aria-label="Mapa de clientes" hidden>
         <div class="act" id="actM" role="group" aria-label="Filtros ativos" hidden></div>
         <div class="mapbox" id="mapbox">
+          <div id="lmap" aria-label="Mapa com os clientes filtrados"></div>
           <svg id="msvg" role="application" aria-label="Mapa do Brasil com os clientes filtrados. Use as setas para mover e + e - para aproximar; a lista traz os mesmos clientes." tabindex="-1" xmlns="http://www.w3.org/2000/svg"><path id="mland" d=""/><g id="mlab"></g><g id="mpins"></g></svg>
           <div class="mctl" role="group" aria-label="Zoom do mapa"><button type="button" id="mZi" aria-label="Aproximar">+</button><button type="button" id="mZo" aria-label="Afastar">−</button><button type="button" id="mZf" aria-label="Ajustar ao filtro" title="Ajustar ao filtro">⤢</button></div>
           <div class="mleg" id="mleg" aria-label="Legenda"></div>
@@ -1222,6 +1238,7 @@ const MST={Ativo:'#16a34a',Quente:'#ea580c',Morno:'#d97706',Frio:'#3b82f6',Prosp
 function mapView(){const box=$('#mapbox'),cw=box.clientWidth||1000,ch=box.clientHeight||500;const vw=MV.w,vh=vw*ch/cw;return {cw,ch,vw,vh,k:vw/cw,x0:MV.cx-vw/2,y0:MV.cy-vh/2}}
 function drawMap(){
   const mv=$('#mapv');if(mv.hidden)return;
+  if(LMok())return drawL();
   const land=$('#mland');if(!land.getAttribute('d'))land.setAttribute('d',BR_D);
   const rows=filtered(),pts=mapPts(rows);
   const sig=[S.city,S.q,S.cons,S.sit,S.tab].join('|');
@@ -1241,12 +1258,49 @@ function drawMap(){
   $('#mcap').innerHTML=pts.length?`<strong>${pts.length}</strong> ${pts.length===1?'cliente':'clientes'} em <strong>${nc}</strong> ${nc===1?'cidade':'cidades'}. <span style="color:var(--mute)">Posição aproximada pelo centro da cidade.</span>`:(S.city?`Nenhum cliente carregado em <strong>${esc(cityTxt(CITIES.find(c=>c.k===S.city)||{n:S.city}))}</strong> nesta réplica. Escolha outra cidade ou limpe os filtros.`:'Nenhum cliente com esses filtros.');
   renderPop(pts);
 }
+/* mapa real (Leaflet + tiles CARTO/OpenStreetMap); sem a biblioteca, cai no mapa SVG */
+let LM=null,LG=null,LP=[];
+const LMok=()=>typeof L!=='undefined'&&!!L.map;
+const pinSvg=(c)=>`<svg viewBox="0 0 30 38" aria-hidden="true"><path class="ring" d="M15 36C15 36 3 22.5 3 14.5a12 12 0 0 1 24 0C27 22.5 15 36 15 36Z" fill="${c}" stroke="#fff" stroke-width="2"/><circle cx="15" cy="14.5" r="4.6" fill="#fff"/></svg>`;
+function mapPtsL(rows){const out=[];rows.forEach(x=>{const g=GEO[x.city+'|'+x.uf];if(!g)return;
+  const h=Math.sin(x.id*12.9898)*43758.5453,a=(h-Math.floor(h))*6.283,h2=Math.sin(x.id*78.233)*12345.678,r=h2-Math.floor(h2);
+  const big=x.city==='São Paulo'||x.city==='Campinas'||x.city==='Belo Horizonte',rad=(big?.05+r*.16:.02+r*.06);
+  out.push({x,lat:g[0]+Math.sin(a)*rad,lon:g[1]+Math.cos(a)*rad/BR_K})});return out}
+function drawL(){
+  const box=$('#mapbox');box.classList.add('lf');
+  if(!LM){
+    LM=L.map('lmap',{zoomControl:false,attributionControl:false,minZoom:3,maxZoom:18,zoomSnap:.5,scrollWheelZoom:false,worldCopyJump:false}).setView([-14.2,-51.9],4);
+    L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',{subdomains:'abcd',maxZoom:19,attribution:'© OpenStreetMap © CARTO'}).addTo(LM);
+    L.control.attribution({prefix:false,position:'bottomright'}).addTo(LM);
+    LG=L.layerGroup().addTo(LM);
+    LM.on('click',()=>{if(MV.sel!=null){MV.sel=null;drawMap()}});
+    LM.on('move zoom',()=>{if(MV.sel!=null)renderPop(LP)});
+    $('#lmap').addEventListener('wheel',e=>{if(!(e.ctrlKey||e.metaKey))return;e.preventDefault();LM.setZoom(LM.getZoom()+(e.deltaY>0?-.5:.5))},{passive:false});
+  }
+  LM.invalidateSize();
+  const rows=filtered(),pts=mapPtsL(rows);LP=pts;
+  const sig=[S.city,S.q,S.cons,S.sit,S.tab].join('|');
+  if(sig!==MV.sig){MV.sig=sig;MV.sel=null;
+    let ll=pts.map(p=>[p.lat,p.lon]);
+    if(S.city){const c=CITIES.find(c=>c.k===S.city),g=c&&GEO[c.n.replace(' · ','|')];if(g)ll.push([g[0],g[1]])}
+    if(ll.length)LM.fitBounds(ll,{padding:[50,50],maxZoom:11,animate:false});else LM.setView([-14.2,-51.9],4,{animate:false});
+  }
+  LG.clearLayers();
+  pts.forEach(p=>{const x=p.x,on=S.route.has(x.id);
+    const m=L.marker([p.lat,p.lon],{icon:L.divIcon({className:'mpl'+(MV.sel===x.id?' sel':'')+(on?' rt':''),html:pinSvg(MST[x.st]||'#78716c'),iconSize:[30,38],iconAnchor:[15,36]}),title:x.n,alt:`${x.n}, ${x.city} ${x.uf}, ${x.st}`,keyboard:true,zIndexOffset:MV.sel===x.id?1000:0});
+    m.on('click',ev=>{L.DomEvent.stopPropagation(ev);MV.sel=x.id;drawMap();const n=document.querySelector(`.mpl[data-id="${x.id}"]`);n&&n.focus({preventScroll:true})});
+    m.addTo(LG);const el=m.getElement();if(el){el.dataset.id=x.id;el.setAttribute('role','button')}});
+  $('#mleg').innerHTML=Object.entries({Ativo:'Ativo',Quente:'Inativo quente',Morno:'Inativo morno',Frio:'Inativo frio',Prospect:'Prospect'}).map(([k,l])=>`<span><i style="background:${MST[k]}"></i>${l}</span>`).join('');
+  const nc=new Set(pts.map(p=>p.x.city)).size;
+  $('#mcap').innerHTML=pts.length?`<strong>${pts.length}</strong> ${pts.length===1?'cliente':'clientes'} em <strong>${nc}</strong> ${nc===1?'cidade':'cidades'}. <span style="color:var(--mute)">Posição aproximada pelo centro da cidade.</span>`:(S.city?`Nenhum cliente carregado em <strong>${esc(cityTxt(CITIES.find(c=>c.k===S.city)||{n:S.city}))}</strong> nesta réplica. Escolha outra cidade ou limpe os filtros.`:'Nenhum cliente com localização nos filtros atuais.');
+  renderPop(pts);
+}
 function renderPop(pts){
   const pop=$('#mpop');
   const p=pts&&pts.find(q=>q.x.id===MV.sel);
   if(!p){pop.hidden=true;return}
   const x=p.x,v=mapView();
-  const sx=(p.px-v.x0)/v.k,sy=(p.py-v.y0)/v.k;
+  let sx,sy;if(LM&&p.lat!=null){const q=LM.latLngToContainerPoint([p.lat,p.lon]);sx=q.x;sy=q.y-18}else{sx=(p.px-v.x0)/v.k;sy=(p.py-v.y0)/v.k}
   const on=S.route.has(x.id);
   pop.innerHTML=`<button type="button" class="ico-btn mpx" id="mpx" aria-label="Fechar" data-fb="Fechar" title="Fechar"><i class="ph ph-x" aria-hidden="true"></i></button><h3>${esc(x.n)}</h3><div class="sub sep"><span>${esc(x.city)} <span class="uf">${x.uf}</span></span>${x.cod!=='novo'&&x.cod!=='—'?'<span>cód. '+esc(x.cod)+'</span>':''}</div><div class="row"><span class="sp sp-${x.st}"><span class="dot" aria-hidden="true"></span>${stHtml(x)}</span><span style="color:var(--mute)">${esc(stLong(x))}</span></div><div class="row"><span class="tag t-${x.opp.split(' ')[0]}">${esc(x.opp)}</span></div><div class="why" style="margin-bottom:10px"><div class="a">${whyA(x)}</div></div><button type="button" class="rota" id="mpr" aria-pressed="${on}">${on?'Remover da rota':'Adicionar à rota'}</button>`;
   pop.hidden=false;
@@ -1254,7 +1308,7 @@ function renderPop(pts){
   let l=sx+16,t=sy-H/2;if(l+W>bw-8)l=sx-W-16;if(l<8)l=8;t=Math.max(8,Math.min(t,bh-H-8));
   pop.style.left=l+'px';pop.style.top=t+'px';
 }
-function mapZoom(f,fx,fy){const v=mapView();const ax=fx==null?v.cw/2:fx,ay=fy==null?v.ch/2:fy;const wx=v.x0+ax*v.k,wy=v.y0+ay*v.k;const nw=Math.min(Math.max(MV.w*f,30),BR_W*1.2);const nk=nw/v.cw;MV.w=nw;MV.cx=wx-(ax-v.cw/2)*nk;MV.cy=wy-(ay-v.ch/2)*nk;drawMap()}
+function mapZoom(f,fx,fy){if(LM){f<1?LM.zoomIn():LM.zoomOut();return}const v=mapView();const ax=fx==null?v.cw/2:fx,ay=fy==null?v.ch/2:fy;const wx=v.x0+ax*v.k,wy=v.y0+ay*v.k;const nw=Math.min(Math.max(MV.w*f,30),BR_W*1.2);const nk=nw/v.cw;MV.w=nw;MV.cx=wx-(ax-v.cw/2)*nk;MV.cy=wy-(ay-v.ch/2)*nk;drawMap()}
 (function(){
   const sv=$('#msvg');
   $('#mZi').onclick=()=>mapZoom(.6);$('#mZo').onclick=()=>mapZoom(1/.6);
@@ -1276,7 +1330,7 @@ function mapZoom(f,fx,fy){const v=mapView();const ax=fx==null?v.cw/2:fx,ay=fy==n
     else if(e.key==='ArrowUp'&&e.target===sv)MV.cy-=step;else if(e.key==='ArrowDown'&&e.target===sv)MV.cy+=step;else ok=false;
     if(ok){e.preventDefault();drawMap()}});
   $('#mpop').addEventListener('click',e=>{
-    if(e.target.closest('#mpx')){const id=MV.sel;MV.sel=null;drawMap();const n=document.querySelector(`.mpin[data-id="${id}"]`);n&&n.focus();return}
+    if(e.target.closest('#mpx')){const id=MV.sel;MV.sel=null;drawMap();const n=document.querySelector(`.mpin[data-id="${id}"],.mpl[data-id="${id}"]`);n&&n.focus();return}
     if(e.target.closest('#mpr')){const id=MV.sel;S.route.has(id)?S.route.delete(id):S.route.add(id);render();const n=$('#mpr');n&&n.focus()}});
   new ResizeObserver(()=>{if(!$('#mapv').hidden)drawMap()}).observe($('#mapbox'));
 })();
