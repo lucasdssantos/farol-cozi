@@ -55,6 +55,7 @@ button{cursor:pointer;touch-action:manipulation}
 .nav a:active,.nav button:active{background:var(--side-press)}
 .nav a.on{background:var(--wine-2);color:var(--on-accent);font-weight:600}
 .nav i{font-size:17px;flex:none}
+.nav .badge[hidden]{display:none}
 .nav .badge{margin-left:auto;background:var(--red);color:var(--on-accent);border-radius:99px;font-size:11px;min-width:18px;height:18px;display:grid;place-items:center;font-weight:700}
 .side .sp{flex:1;min-height:12px}
 .side.off{transform:translateX(-100%);visibility:hidden;transition:transform .2s,visibility 0s .2s}
@@ -1098,6 +1099,124 @@ th .ar .ph,th button .ph{font-size:14px;vertical-align:-.2em}
 .ph-calendar-check{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round' %3E %3Cpath d='M8 2v3' /%3E %3Cpath d='M16 2v3' /%3E %3Crect x='3' y='3' width='18' height='18' rx='2' /%3E %3Cpath d='M3 9h18' /%3E %3Cpath d='m9 15 2 2 4-4' /%3E %3C/svg%3E")}
 .ph-calendar-clock{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round' %3E %3Cpath d='M16 2v3' /%3E %3Cpath d='M17 15.5v1.7l1 .625' /%3E %3Cpath d='M21 8.936V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.935' /%3E %3Cpath d='M3 9h9.873' /%3E %3Cpath d='M8 2v3' /%3E %3Ccircle cx='17' cy='17' r='5' /%3E %3C/svg%3E")}
 .ph-calendar{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round' %3E %3Cpath d='M8 2v3' /%3E %3Cpath d='M16 2v3' /%3E %3Crect x='3' y='3' width='18' height='18' rx='2' /%3E %3Cpath d='M3 9h18' /%3E %3C/svg%3E")}
+
+/* ---------- tela Afastamentos (administrador) ---------- */
+.top .ttl{display:none;align-items:center;gap:10px;min-width:0}
+.top .ttl h1{margin:0;font-size:17px;font-weight:700;line-height:1.2}
+.top .ttl i{font-size:19px;color:var(--wine)}
+body.inadm .top .ttl{display:flex}
+body.inadm .top .search,body.inadm #rotaTop{display:none}
+.scroll[hidden]{display:none}
+.adm .bar{margin-bottom:var(--s-2)}
+.ad-sub{margin:0 0 var(--s-3);font-size:13px;line-height:1.45;color:var(--mute);max-width:110ch}
+.ad-sub strong{color:var(--ink-2);font-weight:600}
+.ad-card{container-type:inline-size}
+.adm .filt{gap:var(--s-2) var(--s-3)}
+.adm .filt .search{flex:0 1 320px;min-width:200px}
+.adm .filt .sp2{flex:1}
+.ad-cnt{font-size:12px;color:var(--mute)}.ad-cnt strong{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+.ad-sort .lb{color:var(--mute);font-weight:500}
+.ad-sort{height:var(--ctl-sm);font-size:12px}
+.adm .pills .pill{font-size:12px}
+.adm table{min-width:0;table-layout:fixed}
+.adm th{padding:var(--s-3) var(--s-3)}.adm td{padding:var(--s-3) var(--s-3);vertical-align:top}
+.adm th.c1,.adm td.c1{width:48px;padding-right:0}.adm th:first-child,.adm td:first-child{padding-left:var(--s-4)}.adm th:last-child,.adm td:last-child{padding-right:var(--s-4)}
+.adm td{border-bottom:1px solid var(--line-soft)}
+.adm tbody tr:last-child td{border-bottom:0}
+.adm tr.sel{background:var(--muted-bg)}
+.adm tr.sel:hover{background:var(--muted-bg)}
+.ad-ck{appearance:none;-webkit-appearance:none;width:18px;height:18px;margin:2px 0 0;border:1.5px solid var(--line-strong);border-radius:5px;background:var(--card) center/12px no-repeat;cursor:pointer;display:block}
+.ad-ck:hover{border-color:var(--ink-2)}
+.ad-ck:checked,.ad-ck:indeterminate{background-color:var(--ink);border-color:var(--ink)}
+.ad-ck:checked{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E")}
+.ad-ck:indeterminate{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round'%3E%3Cpath d='M6 12h12'/%3E%3C/svg%3E")}
+.adm th .ad-ck{margin:0}
+.ad-cl{min-width:0}
+.ad-n{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:13px;font-weight:600;color:var(--ink);text-transform:uppercase;letter-spacing:.01em;overflow-wrap:anywhere;line-height:1.3}
+.ad-cl small{display:block;color:var(--mute);font-size:12px;margin-top:2px;line-height:1.35}
+.ad-id{display:flex;flex-wrap:wrap}
+.ad-id .cnpj{white-space:nowrap;font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:11.5px;word-spacing:-3px}
+.ad-id span+span{border-left:1px solid var(--line-strong);margin-left:10px;padding-left:10px;line-height:1.1;align-self:center}
+.ad-com{font-size:11.5px!important;opacity:.9}
+.ad-com b{font-weight:600;color:var(--amber)}
+.ad-tp{display:inline-flex;align-items:center;gap:7px;font-size:13px;color:var(--ink-2);font-weight:500;white-space:nowrap;padding-top:1px}
+.ad-tp i{width:8px;height:8px;border-radius:50%;background:var(--st-prospect);flex:none}
+.ad-tp.tp-Ativo i{background:var(--st-ativo)}.ad-tp.tp-Inativo i{background:#a8a29e}
+.ad-tx p{margin:0;font-size:13px;line-height:1.4;color:var(--ink);overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ad-tx.open p{display:block;-webkit-line-clamp:unset}
+.ad-tx.obs p{color:var(--ink-2)}
+.ad-more{border:0;background:none;padding:2px 0;margin-top:2px;font-size:12px;font-weight:600;color:var(--wine);border-radius:4px}
+.ad-more:hover{text-decoration:underline;text-underline-offset:3px}
+.ad-more[hidden]{display:none}
+.ad-nil{color:var(--mute);opacity:.7}
+.ad-so span,.ad-dt span{display:block;font-size:13px;color:var(--ink-2);font-weight:500;overflow-wrap:anywhere;line-height:1.3}
+.ad-so span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ad-so.open span{display:block}
+.ad-so small,.ad-dt small{display:block;margin-top:2px;font-size:12px;color:var(--mute)}
+.ad-dt span{color:var(--ink);font-variant-numeric:tabular-nums}
+.ad-w{font-size:13px;font-weight:500;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.ad-w.late{color:var(--red);font-weight:700}
+.ad-act{display:flex;gap:6px;justify-content:flex-end;align-items:center;flex-wrap:wrap}
+.adm .btn.sm{gap:6px;height:32px;padding:0 12px;font-size:13px}
+.adm .btn.sm .ph{font-size:15px}
+.btn.ad-ok{background:var(--green);border-color:var(--green);color:var(--on-accent)}
+.btn.ad-ok:hover{background:var(--green);filter:brightness(.93)}
+.btn.ad-no{background:var(--card);border-color:var(--red-line);color:var(--wine)}
+.btn.ad-no:hover{background:var(--red-soft)}
+.ad-st{display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 10px;border-radius:99px;font-size:12px;font-weight:600;white-space:nowrap}
+.ad-st .ph{font-size:13px}
+.ad-st.s-Aprovado{background:var(--sb-ativo);color:var(--sf-ativo)}
+.ad-st.s-Rejeitado{background:var(--red-soft);color:var(--wine);box-shadow:inset 0 0 0 1px var(--red-line)}
+.ad-st.s-Readmitido{background:var(--sb-prospect);color:var(--sf-prospect)}
+.ad-bulk{display:flex;align-items:center;gap:var(--s-3);flex-wrap:wrap;padding:var(--s-2) var(--s-4);background:var(--muted-bg);border-bottom:1px solid var(--line);font-size:13px}
+.ad-bulk[hidden]{display:none}
+.ad-bulk strong{font-weight:700}
+.ad-lnk{border:0;background:none;padding:0 2px;min-height:28px;font-size:12px;font-weight:600;color:var(--wine);border-radius:var(--r-sm)}
+.ad-lnk:hover{text-decoration:underline;text-underline-offset:3px}
+.ad-bulk .sp2{flex:1}
+.ad-bulk .btn.sm{height:30px}
+.wT{width:96px}.wD{width:116px}.wP{width:228px}
+@container (max-width:1100px){.wT{width:88px}.wD{width:104px}.wP{width:112px}.adm.p .ad-act{flex-direction:column;align-items:stretch}.adm.p .ad-act .btn{justify-content:center}}
+.ad-state{padding:56px 24px;text-align:center;color:var(--mute);display:grid;justify-items:center;gap:6px}
+.ad-state>.ph{font-size:30px;color:var(--ink-2);margin-bottom:4px}
+.ad-state h2{margin:0;font-size:16px;color:var(--ink)}
+.ad-state p{margin:0;max-width:44ch;font-size:13px;line-height:1.45}
+.ad-state .btn{margin-top:var(--s-3)}
+.ad-state.err>.ph{color:var(--red)}
+.ad-sk td{padding-top:18px;padding-bottom:18px}
+.ad-sk i{display:block;height:12px;border-radius:6px;background:linear-gradient(90deg,var(--line-soft),var(--muted-bg),var(--line-soft));background-size:200% 100%;animation:adsk 1.2s linear infinite}
+.ad-sk i+i{margin-top:8px;width:60%;height:10px}
+@keyframes adsk{to{background-position:-200% 0}}
+@media(prefers-reduced-motion:reduce){.ad-sk i{animation:none}}
+.ad-dlg .afb>p{margin:0 0 var(--s-3)}
+.ad-who{padding:12px 14px;border-radius:var(--r-sm);background:var(--muted-bg);display:grid;gap:2px}
+.ad-who b{font-size:13px;font-weight:600;color:var(--ink);text-transform:uppercase;overflow-wrap:anywhere}
+.ad-who small{font-size:12px;color:var(--mute)}
+.ad-q{margin:var(--s-3) 0 var(--s-4);padding:0 0 0 12px;border-left:3px solid var(--line-strong);font-size:13px;line-height:1.45;color:var(--ink-2);max-height:120px;overflow:auto}
+.ad-q small{display:block;font-size:12px;font-weight:600;color:var(--mute);margin-bottom:2px}
+.ad-ul{margin:0 0 var(--s-4);padding:0;list-style:none;display:grid;gap:4px;font-size:13px;color:var(--ink)}
+.ad-ul li{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-transform:uppercase;font-weight:500}
+.ad-ul li.m{text-transform:none;color:var(--mute);font-weight:400}
+.btn.ad-okb{background:var(--green);border-color:var(--green);color:var(--on-accent)}
+.btn.ad-okb:hover{filter:brightness(.93)}
+.btn.ad-dk{background:var(--ink);border-color:var(--ink);color:var(--on-accent)}
+.btn.ad-dk:hover{filter:brightness(1.2)}
+@container (max-width:860px){
+  .adm thead{display:none}
+  .adm table,.adm tbody{display:block}
+  .adm tbody tr{display:grid;grid-template-columns:1fr;gap:10px;padding:14px var(--s-4);border-bottom:1px solid var(--line-soft)}
+  .adm tbody tr:last-child{border-bottom:0}
+  .adm.p tbody tr{grid-template-columns:auto 1fr;column-gap:12px}
+  .adm.p td:first-child{grid-row:1}
+  .adm td,.adm td:first-child,.adm td:last-child{display:block;padding:0;border:0}
+  .adm td.c1{width:auto}
+  .adm.p td:not(:first-child){grid-column:2}
+  .adm td[data-l]::before{content:attr(data-l);display:block;font-size:11px;font-weight:600;color:var(--mute);margin-bottom:2px}
+  .adm .ad-act{justify-content:flex-start}
+  .adm .btn.sm{height:38px}
+}
+@media(max-width:600px){.adm .filt .search{flex:1 1 100%}.adm .filt .sp2{display:none}}
+@media print{#admMain{height:auto!important;overflow:visible!important}.ad-act,.ad-bulk,.adm .filt,.adm .bar,.ad-more{display:none!important}.ad-tx p{display:block!important;-webkit-line-clamp:unset!important}}
 </style>
 </head>
 <body>
@@ -1112,6 +1231,7 @@ th .ar .ph,th button .ph{font-size:14px;vertical-align:-.2em}
   <div class="main">
     <header class="top">
       <button class="ico-btn" id="menuBtn" data-fb="Menu" aria-label="Recolher menu" aria-controls="side" aria-expanded="true" title="Recolher menu"><i class="ph ph-sidebar-simple" aria-hidden="true"></i></button>
+      <div class="ttl"><i class="ph ph-calendar-x" aria-hidden="true"></i><h1 id="ttlT">Afastamentos</h1></div>
       <div class="search">
         <i class="ph ph-magnifying-glass" aria-hidden="true"></i>
         <input id="q" name="q" type="search" placeholder="Cidade, CNPJ, nome ou código…" aria-label="Buscar cliente" autocomplete="off" spellcheck="false">
@@ -1186,6 +1306,26 @@ th .ar .ph,th button .ph{font-size:14px;vertical-align:-.2em}
       </section>
     </div></main>
 
+    <main class="scroll" id="admMain" tabindex="-1" hidden><div class="wrap adm" id="adm">
+      <div class="bar">
+        <div class="tabs" id="adTabs" role="group" aria-label="Etapa do afastamento"></div>
+        <div class="acts"><button class="btn kebab" id="adExp" type="button" aria-haspopup="menu" aria-expanded="false"><i class="ph ph-export" aria-hidden="true"></i>Exportar<i class="ph ph-caret-down" aria-hidden="true"></i></button></div>
+      </div>
+      <p class="ad-sub" id="adSub"></p>
+      <section class="tbl ad-card" aria-label="Solicitações">
+        <div class="filt" id="adFilt">
+          <div class="search"><i class="ph ph-magnifying-glass" aria-hidden="true"></i><input id="adQ" name="adq" type="search" placeholder="CNPJ, razão social ou cidade" aria-label="Buscar solicitação" autocomplete="off" spellcheck="false"><button type="button" class="sclr" id="adQc" aria-label="Limpar busca" hidden><i class="ph ph-x" aria-hidden="true"></i></button></div>
+          <div class="pills" id="adPills" role="group" aria-label="Filtrar"></div>
+          <span class="sp2"></span>
+          <span class="ad-cnt" id="adCnt" aria-live="polite"></span>
+          <button class="btn ad-sort" id="adSort" type="button" aria-haspopup="menu" aria-expanded="false"></button>
+        </div>
+        <div class="ad-bulk" id="adBulk" hidden></div>
+        <div class="tw" id="adBody" aria-live="polite"></div>
+        <nav class="pag" id="adPag" aria-label="Paginação" hidden></nav>
+      </section>
+    </div></main>
+
     <section class="rview" id="rview" hidden aria-labelledby="rT">
       <header class="rh">
         <button type="button" class="btn rback" id="rBack"><i class="ph ph-arrow-left" aria-hidden="true"></i>Voltar</button>
@@ -1223,6 +1363,7 @@ th .ar .ph,th button .ph{font-size:14px;vertical-align:-.2em}
 <div class="note"><h3>Sobre o ritmo de compra</h3><p>O ritmo é o intervalo habitual entre as compras do cliente. Passar do ritmo é um fato histórico, não uma data prevista: a previsão pode errar por volta de dois meses e, em boa parte dos casos, o cliente já comprou depois dela.</p><p>A contagem vale a partir da última compra <strong>nesta loja</strong>. A coluna "Última compra" mostra a do <strong>grupo</strong>, por isso as duas podem não bater quando outra filial comprou.</p></div>
 <p>Use como <strong>lista de prioridade</strong>, não como agenda: a previsão acerta bem em <strong>quem mexer</strong>, mas não na data exata.</p>
 </div><div class="df"><button class="btn" id="idX" type="button">Entendi</button></div></dialog>
+<dialog id="addlg" class="af ad-dlg" aria-labelledby="addT"><div class="dh dhx"><div style="min-width:0"><h2 id="addT"></h2></div><button type="button" class="ico-btn" id="adDx" aria-label="Fechar" data-fb="Fechar" title="Fechar"><i class="ph ph-x" aria-hidden="true"></i></button></div><div class="afb" id="adDb"></div><div class="df"><button type="button" class="btn" id="adDc">Cancelar</button><button type="button" class="btn" id="adDo"></button></div></dialog>
 <dialog id="cdlg" class="cd" aria-labelledby="cdT"><div id="cdBody"></div></dialog>
 <div class="toast" id="toast" role="status" aria-live="polite" popover="manual"></div>
 
@@ -1281,17 +1422,17 @@ const OPPC={'Reativar':'Reativar','Comprou recentemente':'Comprou','Acompanhar':
 /* ---------- navegação lateral ---------- */
 const ic={a:'sparkle',b:'squares-four',c:'target',d:'map-trifold',e:'chart-bar',f:'users-three',g:'presentation-chart',h:'truck',i:'file-text',j:'calendar-x',k:'path',l:'chat-circle-text',m:'megaphone',p:'sliders-horizontal',q:'sign-out',r:'bell',s:'download-simple',t:'package',u:'snowflake',v:'chart-line-up',w:'whatsapp-logo',x:'identification-card',y:'gear'};
 const NAV=[
- ['Gestão Comercial',[['a','Copiloto | IA'],['b','Panorama da Carteira'],['c','Oportunidades',1],['d','Previsão por Cidade'],['e','Resultado da Carteira'],['f','Gestão de Consultores'],['g','Painel da Equipe'],['h','Fechamento de cargas'],['i','Relatórios'],['j','Afastamentos',0,1],['k','Controle de Rotas']]],
+ ['Gestão Comercial',[['a','Copiloto | IA'],['b','Panorama da Carteira'],['c','Oportunidades','op'],['d','Previsão por Cidade'],['e','Resultado da Carteira'],['f','Gestão de Consultores'],['g','Painel da Equipe'],['h','Fechamento de cargas'],['i','Relatórios'],['j','Afastamentos','af',17],['k','Controle de Rotas']]],
  ['S&OP',[['v','Previsão de Demanda x Estoque'],['t','Saída de linha'],['u','Capital de giro congelado'],['p','Configuração de cobertura']]],
  ['CX & Marketing',[['l','Atendimento'],['m','Campanhas'],['w','Analytics WhatsApp'],['x','Perfil de Clientes']]]
 ];
 const NAV2=[['s','Instalar o Farol'],['r','Ativar notificações'],['y','Configurações'],['q','Sair']];
-const link=(i,t,on,b)=>{const nm=esc(t)+(b?`, ${b} pendente`:'');const inner=`<i class="ph ph-${ic[i]}" aria-hidden="true"></i><span class="lb">${t}</span>${b?`<span class="badge" aria-hidden="true">${b}</span>`:''}`;
-  return on?`<a href="#oportunidades" class="on" aria-current="page" data-ab="${esc(t.slice(0,2))}" aria-label="${nm}" title="${esc(t)}">${inner}</a>`:`<button type="button" data-nav data-ab="${esc(t.slice(0,2))}" aria-label="${nm}" title="${esc(t)}">${inner}</button>`};
+const link=(i,t,v,b)=>{const nm=esc(t)+(b?`, ${b} pendente${b>1?'s':''}`:'');const inner=`<i class="ph ph-${ic[i]}" aria-hidden="true"></i><span class="lb">${t}</span>${b?`<span class="badge" id="navAfB" aria-hidden="true">${b}</span>`:''}`;
+  return v?`<a href="#${v==='op'?'oportunidades':'afastamentos'}" data-view="${v}" ${v==='op'?'class="on" aria-current="page" ':''}data-ab="${esc(t.slice(0,2))}" aria-label="${nm}" title="${esc(t)}">${inner}</a>`:`<button type="button" data-nav data-ab="${esc(t.slice(0,2))}" aria-label="${nm}" title="${esc(t)}">${inner}</button>`};
 $('#nav').innerHTML = NAV.map(([s,items])=>`<div class="sec">${s}</div>`+items.map(([i,t,on,b])=>link(i,t,on,b)).join('')).join('')
   ;
 $('#nav2').innerHTML = NAV2.map(([i,t])=>link(i,t)).join('') + '<div class="ver">Versão de 04/12 17:07</div>';
-document.querySelectorAll('.side [data-nav]').forEach(a=>a.addEventListener('click',()=>{toast('Esta é uma réplica: só a tela Oportunidades está ativa.');if(mq.matches&&sideOpen)setSide(false,true)}));
+document.querySelectorAll('.side [data-nav]').forEach(a=>a.addEventListener('click',()=>{toast('Esta é uma réplica: só Oportunidades e Afastamentos estão ativas.');if(mq.matches&&sideOpen)setSide(false,true)}));
 
 /* ---------- filtros ---------- */
 const OPG={p:['Priorizar','Retomada provável'],a:['Acompanhar','Reativar'],c:['Comprou recentemente'],p1:['Priorizar'],p2:['Retomada provável'],a1:['Acompanhar'],a2:['Reativar']};
@@ -1578,7 +1719,7 @@ function openMenu(btn){
 $('#dlClr').onclick=()=>{S.route.clear();render();$('#dlg').close();toast('Rota limpa')};
 function openRoute(){rOpenView()}
 $('#rotaTop').onclick=openRoute;$('#dlX').onclick=$('#dlXx').onclick=()=>$('#dlg').close();
-function expRows(){const r=filtered();const h=['Empresa','Código','Cidade','UF','Status','Oportunidade','Última compra','Compras 180d (R$)'];return {r,t:[h].concat(r.map(x=>[x.n,x.cod,x.city,x.uf,stLabel(x),x.opp||'',x.last,x.v]))}}
+function expRows(){if(document.body.classList.contains('inadm'))return afExpRows();const r=filtered();const h=['Empresa','Código','Cidade','UF','Status','Oportunidade','Última compra','Compras 180d (R$)'];return {r,t:[h].concat(r.map(x=>[x.n,x.cod,x.city,x.uf,stLabel(x),x.opp||'',x.last,x.v]))}}
 function openExp(btn,kb){
   const had=btn.getAttribute('aria-expanded')==='true';closeMenu();btn.setAttribute('aria-expanded','false');if(had)return;
   const d=document.createElement('div');d.className='menu';d.setAttribute('role','menu');d.setAttribute('aria-label','Exportar lista');d.classList.add('mx');
@@ -2460,6 +2601,265 @@ document.addEventListener('mousemove',e=>{const z=e.target.closest&&e.target.clo
  let x=cx+16,y=Math.max(4,ty-th/2);if(x+tw>wr.width-4)x=cx-16-tw;if(x<4)x=4;y=Math.min(y,wr.height-th-4);
  t.style.transform='translate('+Math.round(x)+'px,'+Math.round(y)+'px)'});
 document.addEventListener('mouseleave',e=>{if(e.target.classList&&e.target.classList.contains('cd-chart'))hide()},true);
+})();
+
+/* ---------- tela Afastamentos (administrador) ---------- */
+(()=>{
+  const TODAY=new Date(2026,11,15),DAY=864e5;
+  const pd=s=>{const [d,m,y]=s.split('/');return new Date(+y,m-1,+d)};
+  const dmy=d=>d.toLocaleDateString('pt-BR');
+  const ago=d=>Math.round((TODAY-d)/DAY);
+  const rel=n=>n<=0?'hoje':n===1?'ontem':'há '+n+' dias';
+  const back=n=>new Date(TODAY.getTime()-n*DAY);
+  const LONG1='cliente com problemas de crédito, teve dívida conosco que foi sanada, todavia a situação geral no mercado com relação a outros fornecedores ainda é muito complicada e não aponta oportunidades para mudança de cenário.';
+  const LONG2='A cidade é pequena (35mil hab) e atendemos o PJ que é maior e mais antiga consolidada loja do setor. Se vendermos para concorrência local, o PJ descredencia a marca, hoje somos somos exclusivos com PJ. Esta loja fica na mesma avenida da Matriz do PJ e não possui o mesmo porte e solidez para arriscar ter um conflito comercial com PJ.';
+  const LONG3='Segundo cliente, produto não girou, não tem espaço para show Room apesar de ser loja de acabamento, eu continuo visitando pois é meu cliente de cerâmica, mas não demonstra vontade de trabalhar o produto, se um dia mudar de opinião estaremos lá.';
+  const PISO='PISO NOBRE REP. E MAT. DE CONSTRUCAO LTDA';
+  /* [razão social, cnpj, cidade, uf, tipo, faturamento 12m, última compra, motivo, solicitante, dias desde a solicitação] */
+  const PEND=[
+   ['COMERCIO DE MADEIRAS GONDIM LTDA','12.684.128/0001-09','Luziânia','GO','Inativo',0,'31/08/2020','compra por outro cnpj 04956324/0001-59 Rafaela Rodrigues Godin Ltda',PISO,0],
+   ['A CONSTRUMASTER LTDA','49.401.726/0001-25','Brasília','DF','Inativo',0,'20/01/2025','loja fechou',PISO,0],
+   ['JOAO CARDOSO DIAS','00.364.839/0001-09','Santo Antônio do Descoberto','GO','Inativo',0,'09/08/2011','construrora. sem perfil',PISO,0],
+   ['EDER FRANCISCO DE SALES & CIA LTDA-ME','00.768.025/0001-30','Formosa','GO','Inativo',0,'04/10/2017','fechou',PISO,0],
+   ['JRL FERRAGENS LTDA','05.966.141/0001-87','Luziânia','GO','Inativo',0,'26/04/2022','sem perfil',PISO,0],
+   ['COMERCIAL DE MATERIAIS DE CONSTRUCAO DUTRA LTDA','06.934.196/0001-78','São Luíz do Norte','GO','Inativo',0,'22/09/2022','não é da minha região de atuação',PISO,0],
+   ['BASSINI & SILVA REFRIGERACAO E MAQUINAS LTDA','07.769.796/0001-90','Goianésia','GO','Inativo',0,'11/03/2021','loja sem perfil',PISO,0]
+  ];
+  const FILA=[
+   ['MACONE MATERIAIS PARA CONSTRUCAO LTDA','37.677.637/0001-27','Igarapava','SP','Inativo',0,'12/05/2021','Loja fechou','',''],
+   ['EDNA APARECIDA BARBOSA ROSARIO','96.419.700/0001-94','Ribeirão Preto','SP','Inativo',0,'03/02/2020','Parou de trabalhar com gabinetes e agora vende somente miudezas','',''],
+   ['DO PEDREIRO DO LITORAL COMERCIO DE MATERIAIS DE CONSTRUCAO LTDA','10.622.393/0002-00','Armação dos Búzios','RJ','Inativo',0,'14/11/2022',LONG1,'Ok',''],
+   ['CONSTRULAR DE CASIMIRO DE ABREU LTDA','39.692.199/0001-00','Casimiro de Abreu','RJ','Inativo',0,'08/06/2023',LONG2,'Afastamento estratégico para não atrapalhar cliente 48142 (Pjota)',''],
+   ['JACOLI - MATERIAIS PARA CONSTRUCAO LTDA','03.909.743/0001-77','Cajuru','SP','Inativo',0,'19/09/2022','LOJA FECHOU','','']
+  ];
+  const HIST=[
+   ['BRASJAPAN COMERCIO DE MATERIAIS PARA CONSTRUCAO LTDA','50.531.706/0001-58','Osasco','SP','Inativo',29587,'30/07/2026','ENCERRAMENTO DE ATIVIDADES','CNPJ ativo, compras recente no mercado.','Rejeitado',8],
+   ['NORTE MATERIAIS PARA CONSTRUCAO LTDA','31.526.150/0001-67','Taciba','SP','Prospect',0,'','Cliente bem enrolado no Financeiro','','Aprovado',34],
+   ['COMERCIAL SOARES NONATO LTDA','02.810.527/0001-07','Ribeirão das Neves','MG','Inativo',1969,'08/04/2026','cliente passou o ponto','Alinhado com o consultor mais uma visita para ver se novo proprietário irá continuar com a linha de coz/banh.','Rejeitado',7],
+   ['V A SODRE COMERCIO DE PISOS E REVESTIMENTOS LTDA','16.993.797/0001-05','Pinheiral','RJ','Ativo',0,'','Solicito o afastamento da minha carteira, pois não atuo nessa área. sistema diz que está ativo, mas não é minha area','Consultor solicitou desconsiderar esse afastamento. Iremos remanejar para outro consultor da cidade.','Rejeitado',89],
+   ['TIGRAO DE CAMPOS MATERIAIS DE CONSTRUCAO LTDA','29.368.354/0001-75','Campos dos Goytacazes','RJ','Inativo',0,'06/12/2021',LONG3,'Alinhado com gestora Gleici de continuar oferecendo.','Rejeitado',13],
+   ['T M S TRANSPORTE, COMERCIO E SERVICOS EIRELI ME','21.948.759/0001-70','Campos dos Goytacazes','RJ','Inativo',0,'24/06/2021','Consumidor final, fez o cadastro mas comprou em nome de um cliente','Verificar, pois, cliente compra Rorato/Fabribam','Rejeitado',13]
+  ];
+  /* gerador determinístico para completar os volumes (17 / 165 / 55) */
+  const rnd=rngf(20261215),pick=a=>a[Math.floor(rnd()*a.length)];
+  const PRE=['COMERCIAL','CASA','DEPOSITO','MATERIAIS PARA CONSTRUCAO','LOJA','FERRAGENS','TINTAS','MADEIREIRA','CERAMICA','HIDRAULICA E ELETRICA'];
+  const SUR=['SANTOS','OLIVEIRA','PEREIRA','MARTINS','RIBEIRO','CARVALHO','LIMA','GOMES','ROCHA','NASCIMENTO','BARBOSA','TEIXEIRA','MOREIRA','CAMPOS','DIAS','FREITAS'];
+  const SUF=['LTDA','ME','EPP','LTDA-ME','& FILHOS LTDA'];
+  const CTY=Object.keys(GEO).map(k=>k.split('|'));
+  const REPS=[PISO,'MAGNO REPRESENTACOES LTDA','TECNORTE REPRESENTACOES COMERCIAIS','CONSTRUFORTE REP. COMERCIAL LTDA','ANDRE LUIZ DO NASCIMENTO ME','DISTRIBUIDORA CENTRAL DE REPRESENTACOES','JOSE CARLOS DE ALMEIDA'];
+  const MOT=['Loja fechou','Sem perfil','Fechou','Cliente passou o ponto','Não é da minha região de atuação','Construtora, sem perfil','Compra por outro CNPJ do mesmo grupo','Parou de trabalhar com o segmento','Problemas financeiros, cliente com dívida em aberto','Mudou de ramo e não compra mais materiais de construção','Consumidor final, sem perfil para a linha'];
+  const OBS=['','','','Ok','Alinhado com o consultor.','CNPJ ativo, compras recentes no mercado.','Verificar, pois, cliente compra com concorrente.','Alinhado com a gestora de continuar oferecendo.'];
+  const cnpj=()=>{const n=()=>String(Math.floor(rnd()*1e3)).padStart(3,'0');return `${String(Math.floor(rnd()*90)+10)}.${n()}.${n()}/${String(Math.floor(rnd()*9e3)+1e3)}-${String(Math.floor(rnd()*90)+10)}`};
+  const tipo=()=>{const r=rnd();return r<.82?'Inativo':r<.9?'Ativo':'Prospect'};
+  const gen=(days,s)=>{const [c,u]=pick(CTY),t=tipo();
+    const vol=t==='Inativo'&&rnd()<.22?Math.round(1500+rnd()*40000):0,ult=t==='Prospect'?'':dmy(back(Math.floor(vol?20+rnd()*250:400+rnd()*2400)));
+    const mot=rnd()<.06?pick([LONG1,LONG2,LONG3]):pick(MOT);
+    return [`${pick(PRE)} ${pick(SUR)} ${pick(SUF)}`,cnpj(),c,u,t,vol,ult,mot,s==='pend'?pick(REPS):'',days]};
+  let id=0;const R=[];
+  const mkRec=(a,s,extra)=>R.push(Object.assign({id:++id,n:a[0],cnpj:a[1],city:a[2],uf:a[3],tipo:a[4],vol:a[5],last:a[6]?pd(a[6]):null,mot:a[7],sol:REPS[id%REPS.length],s,resp:'',res:'',rd:false},extra));
+  PEND.concat(Array.from({length:10},(_,i)=>{const a=gen(1+Math.floor(i*.9),'pend');a[8]=pick(REPS);a[9]=1+Math.floor(i*.9);return a})).forEach(a=>mkRec(a,'pend',{sol:a[8],d:back(a[9])}));
+  FILA.forEach((a,i)=>mkRec(a,'fila',{resp:a[8],sol:REPS[(i+1)%REPS.length],d:pd(i<2?'27/07/2026':'18/08/2026')}));
+  for(let i=0;i<160;i++){const a=gen(0,'fila');mkRec(a,'fila',{resp:pick(OBS),sol:pick(REPS),d:back(1+Math.floor(rnd()*140))})}
+  HIST.forEach(a=>mkRec(a,'hist',{resp:a[8],res:a[9],sol:pick(REPS),d:back(a[10])}));
+  for(let i=0;i<49;i++){const a=gen(0,'hist'),r=rnd()<.7?'Rejeitado':rnd()<.85?'Aprovado':'Readmitido';mkRec(a,'hist',{resp:pick(OBS),res:r,sol:pick(REPS),d:back(14+Math.floor(rnd()*110))})}
+  R.forEach(x=>{x.req=x.s==='pend'?x.d:back(ago(x.d)+Math.floor(rnd()*4)+1)});
+
+  const S={tab:'pend',q:'',tipo:'todos',stf:'todos',sort:{pend:'old',fila:'old',hist:'new'},page:1,per:25,sel:new Set(),open:new Set(),load:false,err:/afErro/.test(location.search+location.hash),loaded:false};
+  const TABS=[['pend','Pendentes'],['fila','Aprovados (fila ERP)'],['hist','Histórico']];
+  const SORTS={pend:[['old','Mais antigas primeiro'],['new','Mais recentes primeiro'],['cli','Cliente (A a Z)'],['sol','Solicitante (A a Z)']],
+    fila:[['old','Aprovadas há mais tempo'],['new','Aprovadas mais recentemente'],['cli','Cliente (A a Z)']],
+    hist:[['new','Mais recentes primeiro'],['old','Mais antigas primeiro'],['cli','Cliente (A a Z)']]};
+  const SUB={
+    pend:()=>'Solicitações dos consultores que aguardam a sua decisão. Confira o motivo e a situação comercial do cliente antes de aprovar ou rejeitar.',
+    fila:()=>{const l=R.filter(x=>x.s==='fila'),m=l.length?Math.max(...l.map(x=>ago(x.d))):0,n=l.filter(x=>ago(x.d)>=90).length;
+      return `<strong>Aprovado não significa afastado.</strong> O cliente continua visível até o ERP registrar o afastamento e, então, sai desta lista sozinho.${l.length?` Espera mais longa: ${m} dias${n?`. ${n} ${n===1?'aguarda':'aguardam'} há mais de 90`:''}.`:''}`},
+    hist:()=>'Solicitações que já tiveram uma decisão, com o motivo do consultor e a observação registrada.'
+  };
+  const base=t=>R.filter(x=>x.s===t);
+  const cnt=()=>({pend:base('pend').length,fila:base('fila').length,hist:base('hist').length});
+  const list=()=>{
+    let r=base(S.tab);
+    if(S.tab==='hist'){if(S.stf!=='todos')r=r.filter(x=>x.res===S.stf)}else if(S.tipo!=='todos')r=r.filter(x=>x.tipo===S.tipo);
+    const q=norm(S.q.trim());
+    if(q){const dq=q.replace(/\D/g,'');r=r.filter(x=>norm(x.n+' '+x.city+' '+x.uf+' '+x.sol).includes(q)||(dq&&x.cnpj.replace(/\D/g,'').includes(dq)))}
+    const k=S.sort[S.tab],byD=(a,b)=>a.d-b.d||a.id-b.id;
+    r=r.slice().sort(k==='old'?byD:k==='new'?(a,b)=>byD(b,a):k==='cli'?(a,b)=>a.n.localeCompare(b.n,'pt-BR'):(a,b)=>a.sol.localeCompare(b.sol,'pt-BR')||byD(a,b));
+    return r;
+  };
+  const pageOf=r=>{const pages=Math.max(1,Math.ceil(r.length/S.per));if(S.page>pages)S.page=pages;return {pages,rows:r.slice((S.page-1)*S.per,S.page*S.per)}};
+
+  const cell={
+    cli:x=>`<div class="ad-cl"><b class="ad-n">${esc(x.n)}</b><small class="ad-id"><span class="cnpj">${x.cnpj}</span><span>${esc(x.city)}/${x.uf}</span></small><small class="ad-com">${x.vol?`<b>${brl(x.vol)}</b> em 12m, últ. ${dmy(x.last)}`:x.last?`Sem faturamento em 12m, últ. ${dmy(x.last)}`:'Sem compras registradas'}</small></div>`,
+    tipo:x=>`<span class="ad-tp tp-${x.tipo}"><i aria-hidden="true"></i>${x.tipo}</span>`,
+    tx:(t,x,obs)=>{if(!t)return '<span class="ad-nil" aria-label="Sem observação">—</span>';const o=S.open.has(x.id);return `<div class="ad-tx${obs?' obs':''}${o?' open':''}"><p>${esc(t)}</p><button type="button" class="ad-more" data-more="${x.id}" aria-expanded="${o}" hidden>${o?'Ver menos':'Ver mais'}</button></div>`},
+    sol:x=>`<div class="ad-so${S.open.has(x.id)?' open':''}"><span title="${esc(x.sol)}">${esc(x.sol)}</span><small>Consultor</small></div>`,
+    dt:(d,nr)=>`<div class="ad-dt"><span>${dmy(d)}</span>${nr?'':`<small>${rel(ago(d))}</small>`}</div>`,
+    st:x=>`<span class="ad-st s-${x.res}">${x.res==='Aprovado'?'<i class="ph ph-check" aria-hidden="true"></i>':x.res==='Rejeitado'?'<i class="ph ph-x" aria-hidden="true"></i>':'<i class="ph ph-arrow-counter-clockwise" aria-hidden="true"></i>'}${x.res}</span>`
+  };
+  const rdBtn=x=>`<button type="button" class="btn sm" data-act="rd" data-id="${x.id}" aria-label="Readmitir ${esc(x.n)}"><i class="ph ph-arrow-counter-clockwise" aria-hidden="true"></i>Readmitir</button>`;
+  const head={
+    pend:'<th class="c1"><input type="checkbox" class="ad-ck" id="adAll" aria-label="Selecionar todas desta página"></th><th style="width:27%">Cliente</th><th class="wT">Tipo</th><th style="width:24%">Motivo do consultor</th><th style="width:17%">Solicitante</th><th class="wD">Solicitado em</th><th class="wP"><span class="sr-only">Decisão</span></th>',
+    fila:'<th style="width:28%">Cliente</th><th class="wT">Tipo</th><th style="width:26%">Motivo do consultor</th><th style="width:20%">Observação</th><th class="wD">Aprovado em</th><th style="width:118px">Aguardando ERP</th><th style="width:124px"><span class="sr-only">Ações</span></th>',
+    hist:'<th style="width:25%">Cliente</th><th class="wT">Tipo</th><th style="width:116px">Status</th><th style="width:22%">Motivo do consultor</th><th style="width:20%">Observação</th><th class="wD">Data</th><th style="width:124px"><span class="sr-only">Ações</span></th>'
+  };
+  const rowH={
+    pend:x=>`<tr data-id="${x.id}" class="${S.sel.has(x.id)?'sel':''}"><td class="c1"><input type="checkbox" class="ad-ck" data-ck="${x.id}" ${S.sel.has(x.id)?'checked':''} aria-label="Selecionar ${esc(x.n)}"></td><td>${cell.cli(x)}</td><td data-l="Tipo">${cell.tipo(x)}</td><td data-l="Motivo do consultor">${cell.tx(x.mot,x)}</td><td data-l="Solicitante">${cell.sol(x)}</td><td data-l="Solicitado em">${cell.dt(x.req)}</td><td><div class="ad-act"><button type="button" class="btn sm ad-ok" data-act="apr" data-id="${x.id}" aria-label="Aprovar afastamento de ${esc(x.n)}"><i class="ph ph-check" aria-hidden="true"></i>Aprovar</button><button type="button" class="btn sm ad-no" data-act="rej" data-id="${x.id}" aria-label="Rejeitar afastamento de ${esc(x.n)}"><i class="ph ph-x" aria-hidden="true"></i>Rejeitar</button></div></td></tr>`,
+    fila:x=>{const n=ago(x.d);return `<tr data-id="${x.id}"><td>${cell.cli(x)}</td><td data-l="Tipo">${cell.tipo(x)}</td><td data-l="Motivo do consultor">${cell.tx(x.mot,x)}</td><td data-l="Observação">${cell.tx(x.resp,x,1)}</td><td data-l="Aprovado em">${cell.dt(x.d,1)}</td><td data-l="Aguardando ERP"><span class="ad-w${n>=90?' late':''}">${n<=0?'Aprovado hoje':n+(n===1?' dia':' dias')}</span></td><td><div class="ad-act">${rdBtn(x)}</div></td></tr>`},
+    hist:x=>`<tr data-id="${x.id}"><td>${cell.cli(x)}</td><td data-l="Tipo">${cell.tipo(x)}</td><td data-l="Status">${cell.st(x)}</td><td data-l="Motivo do consultor">${cell.tx(x.mot,x)}</td><td data-l="Observação">${cell.tx(x.resp,x,1)}</td><td data-l="Data">${cell.dt(x.d)}</td><td><div class="ad-act">${x.res==='Aprovado'?rdBtn(x):'<span class="ad-nil" aria-label="Sem ações">—</span>'}</div></td></tr>`
+  };
+  const cols={pend:7,fila:7,hist:7};
+  const skel=()=>Array.from({length:6},()=>'<tr class="ad-sk">'+Array.from({length:cols[S.tab]},()=>'<td><i></i><i></i></td>').join('')+'</tr>').join('');
+  const filtersOn=()=>!!S.q.trim()||(S.tab==='hist'?S.stf!=='todos':S.tipo!=='todos');
+  const state=(ic,h,p,btn,cls)=>`<div class="ad-state ${cls||''}" role="${cls==='err'?'alert':'status'}"><i class="ph ph-${ic}" aria-hidden="true"></i><h2>${h}</h2><p>${p}</p>${btn||''}</div>`;
+
+  function draw(){
+    const c=cnt(),tb=document.getElementById('adTabs');
+    tb.innerHTML=TABS.map(([k,l])=>`<button type="button" class="tab ${S.tab===k?'on':''}" aria-pressed="${S.tab===k}" data-t="${k}">${l} <small>${c[k]}</small></button>`).join('');
+    const nb=document.getElementById('navAfB');
+    if(nb){nb.textContent=c.pend;nb.hidden=!c.pend;const a=nb.closest('[data-view]');if(a)a.setAttribute('aria-label','Afastamentos'+(c.pend?`, ${c.pend} pendente${c.pend>1?'s':''}`:''))}
+    document.getElementById('adSub').innerHTML=SUB[S.tab]();
+    document.getElementById('adm').classList.toggle('p',S.tab==='pend');
+    /* filtros do topo */
+    const pills=S.tab==='hist'?[['todos','Todos'],['Aprovado','Aprovados'],['Rejeitado','Rejeitados'],['Readmitido','Readmitidos']]:[['todos','Todos'],['Inativo','Inativos'],['Ativo','Ativos'],['Prospect','Prospects']];
+    const cur=S.tab==='hist'?S.stf:S.tipo;
+    document.getElementById('adPills').innerHTML=pills.map(([k,l])=>`<button type="button" class="pill ${cur===k?'on':''}" aria-pressed="${cur===k}" data-p="${k}">${l}</button>`).join('');
+    const sb=document.getElementById('adSort');sb.innerHTML=`<span class="lb">Ordenar:</span> ${SORTS[S.tab].find(o=>o[0]===S.sort[S.tab])[1]}<i class="ph ph-caret-down" aria-hidden="true"></i>`;
+    document.getElementById('adExp').disabled=S.load||S.err;
+    const body=document.getElementById('adBody'),pag=document.getElementById('adPag'),bulk=document.getElementById('adBulk'),cn=document.getElementById('adCnt');
+    body.setAttribute('aria-busy',S.load);
+    if(S.load){body.innerHTML=`<table><thead><tr>${head[S.tab]}</tr></thead><tbody>${skel()}</tbody></table>`;pag.hidden=true;bulk.hidden=true;cn.textContent='Carregando…';return}
+    if(S.err){body.innerHTML=state('warning-circle','Não foi possível carregar as solicitações','Verifique a conexão e tente de novo. Nenhuma decisão foi perdida.','<button type="button" class="btn" data-act="retry"><i class="ph ph-arrows-clockwise" aria-hidden="true"></i>Tentar novamente</button>','err');pag.hidden=true;bulk.hidden=true;cn.textContent='';return}
+    const all=list(),{pages,rows}=pageOf(all),tot=base(S.tab).length;
+    const noun=S.tab==='hist'?['registro','registros']:['solicitação','solicitações'];
+    cn.innerHTML=`Mostrando <strong>${all.length}</strong> ${all.length===1?noun[0]:noun[1]}`;
+    if(!all.length){
+      body.innerHTML=tot&&filtersOn()?state('magnifying-glass','Nenhum resultado para esta busca','Ajuste a busca ou os filtros para ver outras solicitações.','<button type="button" class="btn" data-act="clear">Limpar filtros</button>')
+        :S.tab==='pend'?state('check-circle','Nenhuma solicitação pendente','Tudo em dia. Novas solicitações dos consultores aparecem aqui.')
+        :S.tab==='fila'?state('check-circle','A fila do ERP está vazia','Todos os afastamentos aprovados já foram registrados no ERP.')
+        :state('file-text','Ainda não há decisões registradas','As solicitações aprovadas ou rejeitadas ficam guardadas aqui.');
+      pag.hidden=true;bulk.hidden=true;return}
+    body.innerHTML=`<table><thead><tr>${head[S.tab]}</tr></thead><tbody>${rows.map(rowH[S.tab]).join('')}</tbody></table>`;
+    if(S.tab==='pend'){
+      const ids=rows.map(x=>x.id),n=ids.filter(i=>S.sel.has(i)).length,all_=document.getElementById('adAll');
+      if(all_){all_.checked=n>0&&n===ids.length;all_.indeterminate=n>0&&n<ids.length}
+      bulkSync(all.length);
+    }else{S.sel.clear();bulk.hidden=true}
+    const ini=(S.page-1)*S.per+1,fim=Math.min(S.page*S.per,all.length);
+    pag.hidden=pages<2;
+    pag.innerHTML=`<span class="cnt"><strong>${ini} a ${fim}</strong> de <strong>${all.length}</strong></span><button type="button" data-pg="-1" ${S.page<=1?'disabled':''}><i class="ph ph-caret-left" aria-hidden="true"></i>Anterior</button><span>Página ${S.page} de ${pages}</span><button type="button" data-pg="1" ${S.page>=pages?'disabled':''}>Próximo<i class="ph ph-caret-right" aria-hidden="true"></i></button>`;
+    requestAnimationFrame(measure);
+  }
+  function bulkSync(total){
+    const bulk=document.getElementById('adBulk'),n=S.sel.size;
+    bulk.hidden=!n;if(!n)return;
+    const more=total!==undefined&&total>n?`<button type="button" class="ad-lnk" data-act="all">Selecionar as ${total}</button>`:'';
+    bulk.innerHTML=`<strong>${n} ${n===1?'selecionada':'selecionadas'}</strong>${more}<button type="button" class="ad-lnk" data-act="none">Limpar seleção</button><span class="sp2"></span><button type="button" class="btn sm ad-ok" data-act="apr-b"><i class="ph ph-check" aria-hidden="true"></i>Aprovar</button><button type="button" class="btn sm ad-no" data-act="rej-b"><i class="ph ph-x" aria-hidden="true"></i>Rejeitar</button>`;
+  }
+  /* mostra "Ver mais" só quando o texto realmente passa de duas linhas */
+  function measure(){
+    document.querySelectorAll('#adBody .ad-tx').forEach(t=>{const p=t.querySelector('p'),b=t.querySelector('.ad-more'),open=t.classList.contains('open');if(!b)return;b.hidden=!(open||p.scrollHeight>p.clientHeight+1)});
+  }
+  new ResizeObserver(()=>measure()).observe(document.getElementById('adBody'));
+
+  /* ---------- navegação entre as telas ---------- */
+  const mainEl=document.getElementById('main'),admEl=document.getElementById('admMain'),topH=document.querySelector('.main > header.top');
+  window.afGo=(v,focus)=>{
+    const af=v==='af';
+    if(af&&document.getElementById('rview')&&!document.getElementById('rview').hidden)rCloseView();
+    mainEl.hidden=af;admEl.hidden=!af;document.body.classList.toggle('inadm',af);
+    document.querySelectorAll('.side [data-view]').forEach(a=>{const on=a.dataset.view===v;a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+    try{history.replaceState(null,'',af?'#afastamentos':'#oportunidades')}catch(_){}
+    if(af){
+      if(!S.loaded){S.loaded=true;S.load=true;draw();setTimeout(()=>{S.load=false;draw()},650)}else draw();
+      if(focus)admEl.focus({preventScroll:true});
+    }else if(focus)mainEl.focus({preventScroll:true});
+  };
+  document.querySelectorAll('.side [data-view]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();afGo(a.dataset.view,true);if(mq.matches&&sideOpen)setSide(false,true)}));
+
+  /* ---------- eventos da tela ---------- */
+  const $a=id=>document.getElementById(id);
+  $a('adTabs').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b||b.dataset.t===S.tab)return;S.tab=b.dataset.t;S.page=1;S.q='';S.tipo='todos';S.stf='todos';S.sel.clear();$a('adQ').value='';$a('adQc').hidden=true;draw()});
+  $a('adPills').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;if(S.tab==='hist')S.stf=b.dataset.p;else S.tipo=b.dataset.p;S.page=1;draw()});
+  let qt;$a('adQ').addEventListener('input',e=>{$a('adQc').hidden=!e.target.value;clearTimeout(qt);qt=setTimeout(()=>{S.q=e.target.value;S.page=1;draw()},160)});
+  $a('adQc').addEventListener('click',()=>{const i=$a('adQ');i.value='';$a('adQc').hidden=true;S.q='';S.page=1;draw();i.focus()});
+  $a('adPag').addEventListener('click',e=>{const b=e.target.closest('[data-pg]');if(!b)return;S.page+=+b.dataset.pg;draw();admEl.scrollTo({top:0})});
+  const x_=id=>R.find(x=>x.id===+id);
+  const pop=(btn,items,cur,pick,right)=>{
+    const had=btn.getAttribute('aria-expanded')==='true';closeMenu();document.querySelectorAll('.menu').forEach(m=>m.remove());btn.setAttribute('aria-expanded','false');if(had)return;
+    const d=document.createElement('div');d.className='menu mx';d.setAttribute('role','menu');
+    d.innerHTML=items.map(([k,l])=>`<button type="button" role="menuitemradio" aria-checked="${k===cur}" data-k="${k}"><i class="ph ph-check" aria-hidden="true" style="visibility:${k===cur?'visible':'hidden'}"></i>${l}</button>`).join('');
+    const shut=ref=>{d.remove();btn.setAttribute('aria-expanded','false');if(ref)btn.focus()};
+    d.addEventListener('keydown',ev=>{const it=[...d.querySelectorAll('button')],i=it.indexOf(document.activeElement);
+      if(ev.key==='ArrowDown'){ev.preventDefault();it[(i+1)%it.length].focus()}else if(ev.key==='ArrowUp'){ev.preventDefault();it[(i-1+it.length)%it.length].focus()}
+      else if(ev.key==='Escape'){ev.stopPropagation();shut(true)}else if(ev.key==='Tab')shut()});
+    d.addEventListener('click',ev=>{const b=ev.target.closest('[data-k]');if(!b)return;shut(true);pick(b.dataset.k)});
+    btn.parentElement.appendChild(d);btn.setAttribute('aria-expanded','true');
+    const r=btn.getBoundingClientRect(),h=d.offsetHeight;
+    d.style.left=Math.max(8,Math.min(r.right-d.offsetWidth,innerWidth-d.offsetWidth-8))+'px';d.style.top=(r.bottom+4+h>innerHeight-8?Math.max(8,r.top-4-h):r.bottom+4)+'px';
+    (d.querySelector('[aria-checked=true]')||d.querySelector('button')).focus();
+  };
+  $a('adSort').addEventListener('click',e=>{e.stopPropagation();pop($a('adSort'),SORTS[S.tab],S.sort[S.tab],k=>{S.sort[S.tab]=k;S.page=1;draw()})});
+  $a('adExp').addEventListener('click',e=>{e.stopPropagation();openExp($a('adExp'),e.detail===0)});
+  window.afExpRows=()=>{const r=list(),h=S.tab==='hist'?['Cliente','CNPJ','Cidade','UF','Tipo','Status','Motivo','Observação','Data']:S.tab==='fila'?['Cliente','CNPJ','Cidade','UF','Tipo','Motivo','Observação','Aprovado em','Dias aguardando ERP']:['Cliente','CNPJ','Cidade','UF','Tipo','Motivo','Solicitante','Solicitado em'];
+    return {r,t:[h].concat(r.map(x=>S.tab==='hist'?[x.n,x.cnpj,x.city,x.uf,x.tipo,x.res,x.mot,x.resp,dmy(x.d)]:S.tab==='fila'?[x.n,x.cnpj,x.city,x.uf,x.tipo,x.mot,x.resp,dmy(x.d),ago(x.d)]:[x.n,x.cnpj,x.city,x.uf,x.tipo,x.mot,x.sol,dmy(x.req)]))}};
+
+  /* tabela: seleção, "ver mais" e botões de decisão */
+  $a('adBody').addEventListener('change',e=>{
+    const ck=e.target.closest('[data-ck]');
+    if(ck){const id=+ck.dataset.ck;ck.checked?S.sel.add(id):S.sel.delete(id);ck.closest('tr').classList.toggle('sel',ck.checked);syncSel();return}
+    if(e.target.id==='adAll'){const ids=pageOf(list()).rows.map(x=>x.id);ids.forEach(i=>e.target.checked?S.sel.add(i):S.sel.delete(i));draw()}
+  });
+  function syncSel(){
+    const all=list(),ids=pageOf(all).rows.map(x=>x.id),n=ids.filter(i=>S.sel.has(i)).length,a=$a('adAll');
+    if(a){a.checked=n>0&&n===ids.length;a.indeterminate=n>0&&n<ids.length}bulkSync(all.length);
+  }
+  document.getElementById('admMain').addEventListener('click',e=>{
+    const mo=e.target.closest('[data-more]');
+    if(mo){const id=+mo.dataset.more;S.open.has(id)?S.open.delete(id):S.open.add(id);const tr=mo.closest('tr');tr.querySelectorAll('.ad-tx,.ad-so').forEach(t=>t.classList.toggle('open',S.open.has(id)));tr.querySelectorAll('.ad-more').forEach(b=>{b.setAttribute('aria-expanded',S.open.has(id));b.textContent=S.open.has(id)?'Ver menos':'Ver mais'});measure();return}
+    const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;
+    if(a==='apr'||a==='rej'||a==='rd')decide(a,[+b.dataset.id],b);
+    else if(a==='apr-b'||a==='rej-b')decide(a==='apr-b'?'apr':'rej',[...S.sel],b);
+    else if(a==='all'){list().forEach(x=>S.sel.add(x.id));draw()}
+    else if(a==='none'){S.sel.clear();draw()}
+    else if(a==='clear'){S.q='';S.tipo='todos';S.stf='todos';$a('adQ').value='';$a('adQc').hidden=true;S.page=1;draw()}
+    else if(a==='retry'){S.err=false;S.load=true;draw();setTimeout(()=>{S.load=false;draw()},650)}
+  });
+
+  /* ---------- decisão com confirmação ---------- */
+  const dlg=$a('addlg'),ok=$a('adDo');let PEND_=null,opener=null;
+  const CFG={
+    apr:{t:'Aprovar afastamento',c:'ad-okb',b:'Aprovar',p:'Após a aprovação, o cliente entra na fila e segue visível até a atualização do ERP.',l:'Observação (opcional)',ph:'Se quiser, registre uma observação sobre a aprovação…'},
+    rej:{t:'Rejeitar afastamento',c:'go',b:'Rejeitar',p:'A solicitação será encerrada e o cliente continua na carteira do consultor.',l:'Observação para o consultor (opcional)',ph:'Explique a decisão, se quiser…'},
+    rd:{t:'Readmitir cliente',c:'ad-dk',b:'Readmitir',p:'Cancela o afastamento aprovado e devolve o cliente à carteira.',l:'Observação (opcional)',ph:'Registre o motivo da readmissão, se quiser…'}
+  };
+  function decide(kind,ids,from){
+    const rs=ids.map(x_).filter(Boolean);if(!rs.length)return;
+    const c=CFG[kind],one=rs.length===1,x=rs[0];opener=from;PEND_={kind,ids:rs.map(r=>r.id)};
+    $a('addT').textContent=one?c.t:`${c.t.replace('afastamento','afastamentos').replace('cliente','clientes')} (${rs.length})`;
+    const who=one?`<div class="ad-who"><b>${esc(x.n)}</b><small>${x.cnpj}, ${esc(x.city)}/${x.uf}</small></div>${x.mot&&kind!=='rd'?`<div class="ad-q"><small>Motivo informado pelo consultor</small>${esc(x.mot)}</div>`:'<div style="height:12px"></div>'}`
+      :`<ul class="ad-ul">${rs.slice(0,5).map(r=>`<li>${esc(r.n)}</li>`).join('')}${rs.length>5?`<li class="m">e mais ${rs.length-5}</li>`:''}</ul>`;
+    $a('adDb').innerHTML=`<p>${c.p}</p>${who}<div class="aft"><div class="aftl"><label for="adNote">${c.l}</label></div><textarea id="adNote" rows="3" maxlength="400" placeholder="${c.ph}"></textarea></div>`;
+    ok.className='btn '+c.c;ok.textContent=one?c.b:`${c.b} ${rs.length}`;
+    dlg.showModal();(kind==='rej'?$a('adNote'):ok).focus();
+  }
+  ok.onclick=()=>{
+    if(!PEND_)return;const {kind,ids}=PEND_,note=$a('adNote').value.trim(),snap=ids.map(i=>Object.assign({},x_(i)));
+    ids.forEach(i=>{const r=x_(i);
+      if(kind==='apr'){r.s='fila';r.d=TODAY;r.resp=note}
+      else if(kind==='rej'){r.s='hist';r.res='Rejeitado';r.d=TODAY;r.resp=note}
+      else{r.s='hist';r.res='Readmitido';r.d=TODAY;if(note)r.resp=note}
+      S.sel.delete(i)});
+    dlg.close();PEND_=null;
+    const one=snap.length===1,nm=one?snap[0].n.toLowerCase():'';
+    const msg=kind==='apr'?(one?`Afastamento aprovado: ${nm}`:`${snap.length} afastamentos aprovados`):kind==='rej'?(one?`Afastamento rejeitado: ${nm}`:`${snap.length} afastamentos rejeitados`):(one?`Cliente readmitido: ${nm}`:`${snap.length} clientes readmitidos`);
+    draw();toast(msg,()=>{snap.forEach(s=>{const r=x_(s.id);Object.assign(r,s)});draw()});
+    (document.querySelector('#adTabs .tab.on')||admEl).focus({preventScroll:true});
+  };
+  $a('adDc').onclick=$a('adDx').onclick=()=>dlg.close();
+  dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+  dlg.addEventListener('close',()=>{PEND_=null});
+  if(location.hash==='#afastamentos')afGo('af');
+  draw();
 })();
 </script>
 </body>
