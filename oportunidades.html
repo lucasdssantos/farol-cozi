@@ -823,7 +823,8 @@ dialog.af[open]{display:flex}
 .af .afe .ph{font-size:16px}
 .af .afsec{display:grid;gap:10px}
 .af .afl{display:flex;justify-content:space-between;align-items:baseline}
-.af .afl small{font-size:11px;font-weight:600;letter-spacing:.05em;color:var(--red)}
+.af .afl{justify-content:flex-start;gap:3px}.af .afl .req{color:var(--red);font-size:14px;font-weight:700;line-height:1;letter-spacing:0}
+.af .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .af .afq{display:flex;flex-wrap:wrap;gap:8px}
 .af .afq button{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line-strong);background:var(--card);border-radius:99px;height:32px;padding:0 14px;font-size:13px;font-weight:500;color:var(--ink-2);transition:background .12s,border-color .12s,color .12s}
 .af .afq button:hover{background:var(--muted-bg);color:var(--ink)}
@@ -1910,7 +1911,7 @@ const REQ=new Set();
       <div class="afs"><div><span>Compras nos últimos 12 meses</span><b>${d.vol.toLocaleString('pt-BR',{style:'currency',currency:'BRL'})}</b></div><div><span>Indústrias fornecedoras</span><b>${d.ind}</b></div><div><span>Última compra no mercado</span><b>${d.lastD.toLocaleDateString('pt-BR')}</b></div></div>
       ${x.conc?'<div class="afc"><i class="ph ph-warning" aria-hidden="true"></i>Compra de concorrentes diretos</div>':''}</div>`}
     B.innerHTML=`<p>Ao aprovar, ${pr?'o cliente sai das listagens de prospect.':'o cliente entra na fila de afastamento no ERP (continua visível até o ERP refletir).'}</p>${m}
-    <div class="afsec"><div class="afl" id="afLb">Motivo <small>OBRIGATÓRIO</small></div>
+    <div class="afsec"><div class="afl" id="afLb">Motivo<span class="req" aria-hidden="true">*</span><span class="sr">(obrigatório)</span></div>
     <div class="afq" role="group" aria-labelledby="afLb">${MOT.map(t=>`<button type="button" aria-pressed="false">${t}</button>`).join('')}</div></div>
     <div class="aft"><textarea id="afM" rows="3" maxlength="400" aria-label="Detalhe do motivo" aria-describedby="afH"></textarea><div class="afh" id="afH"></div></div>`;
     sync();dlg.showModal();B.querySelector('.afq button').focus();
