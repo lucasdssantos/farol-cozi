@@ -2181,7 +2181,7 @@ const REQ=new Set();
   const show=(el,delay)=>{
     const t=grab(el);if(!t)return;
     const norm=x=>x.replace(/\s+/g,' ').trim().toLowerCase();
-    if(norm(t)===norm(el.textContent||'')&&![el,...el.querySelectorAll('*')].some(n=>n.scrollWidth>n.clientWidth+1))return; // já está legível na tela: sem tooltip
+    if(!el.closest('.side.rail')&&norm(t)===norm(el.textContent||'')&&![el,...el.querySelectorAll('*')].some(n=>n.scrollWidth>n.clientWidth+1))return; // já está legível na tela: sem tooltip
     if(el.closest('.side:not(.rail)'))return; // menu aberto: o rótulo já está visível
     if(cur===el&&tip.classList.contains('on'))return;
     hide();cur=el;
