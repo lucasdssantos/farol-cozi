@@ -780,7 +780,8 @@ body.pcd .cd-sec,body.pcd .cd-kpi{break-inside:avoid}}
 /* modal enxuto de prospect */
 dialog.cd.pk{width:min(880px,calc(100% - 32px));max-height:min(92vh,760px)}
 .pk .cd-top h2{font-size:15px}
-.pk-id{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:6px;font-size:12px;color:var(--mute)}
+.pk-hd{display:flex;align-items:center;justify-content:space-between;gap:12px 16px;flex-wrap:wrap;margin-top:12px}.pk .pk-hd .cd-act{margin:0;flex:none}.pk .cd-top>div:first-child{flex:1 1 auto}
+.pk-id{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:0;font-size:12px;color:var(--mute)}
 .pk-id .cnpj{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;letter-spacing:-.35px;color:var(--mute)}
 .cd-fan{margin-top:3px;font-size:13px;font-weight:500;color:var(--ink-2);overflow-wrap:anywhere}.cd-fan span{font-weight:400;color:var(--mute)}
 .pk-id .cd-pill{height:24px;font-weight:600;color:var(--ink)}
@@ -1680,8 +1681,8 @@ function cdRenderProspect(){
   const cn=grpData(x)[0].cnpj,d2=d=>d.toLocaleDateString('pt-BR');
   $('#cdlg').classList.add('pk');
   $('#cdBody').innerHTML=`<div class="cd-top"><div style="min-width:0"><h2 id="cdT">${esc(x.n)}</h2>${x.fan?`<div class="cd-fan"><span>Fantasia:</span> ${esc(x.fan)}</div>`:''}
-  <div class="pk-id"><button type="button" class="cnpj" data-cnpj="${cn}" title="Copiar CNPJ" aria-label="Copiar CNPJ ${cn}">${cn}</button><span class="cd-pill">Prospect</span><span class="cd-pill mk">Dados de Mercado</span><span>${esc(x.city)}, ${x.uf}</span></div>
-  <div class="cd-act"><a class="btn" href="${gl}" target="_blank" rel="noopener"><i class="ph ph-map-pin" aria-hidden="true"></i>Ver no Google</a></div></div>
+  <div class="pk-hd"><div class="pk-id"><button type="button" class="cnpj" data-cnpj="${cn}" title="Copiar CNPJ" aria-label="Copiar CNPJ ${cn}">${cn}</button><span class="cd-pill">Prospect</span><span class="cd-pill mk">Dados de Mercado</span><span>${esc(x.city)}, ${x.uf}</span></div>
+  <div class="cd-act"><a class="btn" href="${gl}" target="_blank" rel="noopener"><i class="ph ph-map-pin" aria-hidden="true"></i>Ver no Google</a></div></div></div>
   <button type="button" class="ico-btn cdx" id="cdX" aria-label="Fechar" data-fb="Fechar" title="Fechar"><i class="ph ph-x" aria-hidden="true"></i></button></div>
   <div class="cd-scroll"><div class="cd-kpis">
     <div class="cd-kpi"><div class="k">Volume no mercado (12m)</div><div class="v">${vol.toLocaleString('pt-BR',{style:'currency',currency:'BRL'})}</div><div class="n">${ind} indústrias</div></div>
