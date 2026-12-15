@@ -771,6 +771,32 @@ body.pcd .cd-sec,body.pcd .cd-kpi{break-inside:avoid}}
 
 .ipop{margin:0;inset:auto;position:fixed;z-index:70;left:0;top:0;width:min(300px,calc(100vw - 16px));padding:12px 14px;border:1px solid var(--line-strong);border-radius:10px;background:var(--card);color:var(--ink);font-size:13px;font-weight:400;line-height:1.45;box-shadow:0 8px 24px rgba(42,31,27,.14);overflow:visible}
 .info[aria-expanded=true]{color:var(--ink)}
+
+/* modal enxuto de prospect */
+dialog.cd.pk{width:min(1000px,calc(100% - 32px));max-height:min(92vh,760px)}
+.pk .cd-top h2{font-size:15px}
+.pk-id{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:6px;font-size:12px;color:var(--mute)}
+.pk-id .cnpj{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px;color:var(--mute)}
+.pk-id .cd-pill{height:24px;font-weight:600;color:var(--ink)}
+.pk-id .cd-pill.mk{background:var(--muted-bg);border-color:transparent}
+.pk .cd-act{margin-top:var(--s-3)}
+.pk .cd-kpis{grid-template-columns:repeat(4,minmax(0,1fr))}
+.pk .cd-kpi{padding:var(--s-2) var(--s-3)}
+.pk .cd-kpi .v{font-size:17px;letter-spacing:0}
+.pk-al{display:flex;align-items:center;gap:8px;padding:10px 14px;border:1px solid var(--red-line);border-radius:var(--r-sm);background:var(--red-soft);color:var(--wine);font-weight:600;font-size:14px}
+.pk-card{border:1px solid var(--line);border-radius:var(--r-sm);padding:var(--s-3) var(--s-4);background:var(--card)}
+.pk-card .hd{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.pk-card h3{margin:0;font-size:14px;font-weight:700}
+.pk-card .tt{font-size:12px;color:var(--mute)}
+.pk-ch{position:relative;margin-top:var(--s-3);padding:6px 0 0}
+.pk-row{display:grid;grid-template-columns:150px minmax(0,1fr);align-items:center;gap:10px;height:56px}
+.pk-row .lb{font-size:12px;color:var(--ink-2);text-align:right}
+.pk-row .tr{position:relative;height:32px}
+.pk-row .tr i{position:absolute;left:0;top:0;height:100%;border-radius:0 4px 4px 0;background:var(--c)}
+.pk-grid{position:absolute;left:160px;right:0;top:0;bottom:22px;display:flex;justify-content:space-between;pointer-events:none}
+.pk-grid span{border-left:1px dashed var(--line)}
+.pk-ax{display:flex;justify-content:space-between;margin:2px 0 0 160px;font-size:11px;color:var(--mute);font-variant-numeric:tabular-nums}
+@media(max-width:700px){.pk .cd-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.pk-row{grid-template-columns:96px minmax(0,1fr)}.pk-grid{left:106px}.pk-ax{margin-left:106px}}
 /* ajuste fino de proporção dos ícones Lucide */
 .info{display:inline-flex;align-items:center;justify-content:center;line-height:1}.info .ph{font-size:15px;vertical-align:0;display:block}
 th .ar .ph,th button .ph{font-size:14px;vertical-align:-.2em}
@@ -1493,7 +1519,34 @@ function cdOpen(id){
   CD.x=x;CD.d=cdData(x);CD.rede=false;CD.cmp=false;CD.dn=null;CD.dopen=new Set();CD.oopen=new Set();perSet('rel',{n:12,u:'meses'});CD.tab='Material';CD.mode='valor';CD.view='atual';CD.ord='pedido';
   cdRender();$('#cdlg').showModal();
 }
+
+function cdRenderProspect(){
+  const x=CD.x,r=rngf(x.id*131+7),gl='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(x.n+' '+x.city+' '+x.uf);
+  const vol=Math.round((80000+r()*800000)*100)/100,ind=6+Math.floor(r()*26),yr=1988+Math.floor(r()*24),dt=new Date(yr,Math.floor(r()*12),1+Math.floor(r()*28));
+  const lastD=new Date(REF.getFullYear(),Math.max(0,REF.getMonth()-Math.floor(r()*4)),1+Math.floor(r()*20));
+  const f=.35+r()*.3,seg=[['Indústrias de acabamento',Math.round(vol*f),'#22c55e'],['Indústrias de básico',Math.round(vol*(1-f)),'#3b82f6']];
+  const mx=Math.max(...seg.map(g=>g[1])),stp=Math.max(5000,Math.ceil(mx/4/5000)*5000),top=stp*4;
+  const k=v=>Math.round(v/1000)+'k';
+  const cn=grpData(x)[0].cnpj,d2=d=>d.toLocaleDateString('pt-BR');
+  $('#cdlg').classList.add('pk');
+  $('#cdBody').innerHTML=`<div class="cd-top"><div style="min-width:0"><h2 id="cdT">${esc(x.n)}</h2>
+  <div class="pk-id"><button type="button" class="cnpj" data-cnpj="${cn}" title="Copiar CNPJ" aria-label="Copiar CNPJ ${cn}">${cn}</button><span class="cd-pill">Prospect</span><span class="cd-pill mk">Dados de Mercado</span><span>${esc(x.city)} — ${x.uf}</span></div>
+  <div class="cd-act"><a class="btn" href="${gl}" target="_blank" rel="noopener"><i class="ph ph-map-pin" aria-hidden="true"></i>Ver no Google</a></div></div>
+  <button type="button" class="ico-btn cdx" id="cdX" aria-label="Fechar" data-fb="Fechar" title="Fechar"><i class="ph ph-x" aria-hidden="true"></i></button></div>
+  <div class="cd-scroll"><div class="cd-kpis">
+    <div class="cd-kpi"><div class="k">Volume no mercado (12m)</div><div class="v">${vol.toLocaleString('pt-BR',{style:'currency',currency:'BRL'})}</div><div class="n">${ind} indústrias</div></div>
+    <div class="cd-kpi"><div class="k">Indústrias fornecedoras</div><div class="v">${ind}</div><div class="n">Distintas nos últimos 12m</div></div>
+    <div class="cd-kpi"><div class="k">Relacionamento desde</div><div class="v">${d2(dt)}</div><div class="n">No mercado</div></div>
+    <div class="cd-kpi"><div class="k">Última compra no mercado</div><div class="v">${d2(lastD)}</div><div class="n">Data mais recente</div></div></div>
+  ${x.conc?'<div class="pk-al" role="status"><i class="ph ph-warning" aria-hidden="true"></i>Compras de concorrentes diretos</div>':''}
+  <section class="pk-card"><div class="hd"><h3>Perfil de compra por segmento</h3><span class="tt">Total: ${brl(vol)}</span></div>
+    <div class="pk-ch"><div class="pk-grid">${[0,1,2,3,4].map(()=>'<span></span>').join('')}</div>
+    ${seg.map(g=>`<div class="pk-row"><div class="lb">${g[0]}</div><div class="tr"><i style="width:${(g[1]/top*100).toFixed(1)}%;--c:${g[2]}" title="${brl(g[1])}"></i></div></div>`).join('')}
+    <div class="pk-ax">${[0,1,2,3,4].map(i=>`<span>${k(stp*i)}</span>`).join('')}</div></div></section></div>`;
+}
 function cdRender(keep){
+  if(CD.x&&CD.x.st==='Prospect'){cdRenderProspect();return}
+  $('#cdlg').classList.remove('pk');
   const x=CD.x,n=CD.n,e=CD.e,d=CD.rede&&x.g?(CD.dn||(CD.dn=netData(x,CD.d))):CD.d,st=$('#cdBody .cd-scroll');const sc=st?st.scrollTop:0;
   const idx=[...Array(n)].map((_,i)=>e+1-n+i);
   const plb=perLbl(),pln=(CD.pm==='rel'?"nos ":"de ")+plb;
