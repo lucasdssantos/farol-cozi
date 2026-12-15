@@ -613,7 +613,7 @@ td .tag,.rc .tag{cursor:default;user-select:text}
 .why .l1 .vl{font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
 .why .l1 .dt{font-variant-numeric:tabular-nums;flex:none}
 .why .l2{font-size:14px;font-weight:700;color:var(--ink-2);white-space:nowrap}
-.why .l2.sv-pr{color:#138061;display:flex;align-items:center;gap:6px}.why .l2.sv-pr i{font-size:18px;line-height:1}
+.why .l2.sv-pr{color:#138061;display:flex;align-items:center;gap:6px}.why .l2.sv-pr .lu{flex:none}
 .why .l2.nil{color:var(--mute);font-weight:400}
 .why .l2.sv-md{color:#d97706}
 .why .l2.sv-hi{color:#a32626}
@@ -1006,7 +1006,7 @@ function whyHtml(x){
     const cad=+(String(x.l3).match(/(\d+)/)||[])[1],r=cad?dn/cad:0;
     if(S.tab==='carteira'||S.tab==='acao'){
       if(!cad&&S.tab==='carteira')return `<div class="why"><div class="l2 nil">—</div></div>`;
-      if(cad&&dn<=cad){const f=cad-dn,t=f<=0?'hoje':f===1?'amanhã':`em ${f} dias`;return `<div class="why"><div class="l2 sv-pr"><i class="ph ph-calendar-check" aria-hidden="true"></i>${t}</div><div class="l3">compra prevista</div></div>`}
+      if(cad&&dn<=cad){const f=cad-dn,t=f<=0?'hoje':f===1?'amanhã':`em ${f} dias`;return `<div class="why"><div class="l2 sv-pr"><svg class="lu" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="m9 16 2 2 4-4"/></svg>${t}</div><div class="l3">compra prevista</div></div>`}
     }
     sev=r>=3?'hi':(r>=1.2||S.tab==='acao')?'md':'ok';l2=esc(x.l2);
     if(cad)l3=raw?`compra a cada ${cad} dias`:`Ritmo habitual: a cada ${cad} dias`;
@@ -1445,7 +1445,7 @@ function cdRender(keep){
     if(nt&&tot){const hi=sh.reduce((a,b)=>b.p>a.p?b:a,sh[0]||{p:-1}),lo=sh.reduce((a,b)=>b.p<a.p?b:a,sh[0]||{p:2});
       insEvo=`<div class="cd-ins"><i class="ph ph-buildings" aria-hidden="true"></i><span>Responde por <b>${Math.round(tot/nt*100)}%</b> do faturamento da rede no período.${sh.length>1?` Maior participação em <b>${MES[hi.i%12]}</b> (${Math.round(hi.p*100)}%), menor em <b>${MES[lo.i%12]}</b> (${Math.round(lo.p*100)}%).`:''}${gr!==null&&gn!==null?` Contra o período anterior, esta empresa ${sg(gr)} e a rede ${sg(gn)}.`:''}</span></div>`}
     netLast=x.lastD?(dd>1?`<div class="n net">Na rede: ${new Date(nl).toLocaleDateString('pt-BR')} (${dd} dias depois)</div>`:'<div class="n net">É o último faturamento da rede</div>'):''}
-  const per=`<div class="cd-per"><label for="cdP">Período</label><button type="button" class="btn" id="cdP" aria-haspopup="listbox" aria-expanded="false"><i class="ph ph-calendar-check" aria-hidden="true"></i>${esc(plb[0].toUpperCase()+plb.slice(1))}<i class="ph ph-caret-down" aria-hidden="true"></i></button>${CD.rede&&x.g?`<span class="net"><i class="ph ph-buildings" aria-hidden="true"></i>Somando as ${grpData(x).length} empresas da rede</span>`:'<span>vale para KPIs, dimensões, evolução e pedidos</span>'}</div>`;
+  const per=`<div class="cd-per"><label for="cdP">Período</label><button type="button" class="btn" id="cdP" aria-haspopup="listbox" aria-expanded="false"><svg class="lu" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="m9 16 2 2 4-4"/></svg>${esc(plb[0].toUpperCase()+plb.slice(1))}<i class="ph ph-caret-down" aria-hidden="true"></i></button>${CD.rede&&x.g?`<span class="net"><i class="ph ph-buildings" aria-hidden="true"></i>Somando as ${grpData(x).length} empresas da rede</span>`:'<span>vale para KPIs, dimensões, evolução e pedidos</span>'}</div>`;
   // dimensao
   const dn=DIMS[CD.tab],rr=rngf(x.id*17+CD.tab.length*101);const w=dn.map(()=>.15+rr());const sw=w.reduce((a,b)=>a+b,0);
   const price=dn.map(()=>18+Math.floor(rr()*260));const dl=dn.map(()=>Math.round((rr()-.35)*80));
