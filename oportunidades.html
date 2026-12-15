@@ -663,7 +663,7 @@ dialog.idlg[open]{display:flex}
 .dl small{color:var(--mute);display:flex;flex-wrap:wrap;column-gap:8px;font-size:12px}
 .df{padding:12px 16px;border-top:1px solid var(--line);display:flex;justify-content:flex-end;gap:8px}
 /* Tooltip personalizado: curto e direto, uma linha; textos longos quebram em até 240px */
-.tip{margin:0;inset:auto;position:fixed;z-index:60;left:0;top:0;max-width:calc(100vw - 16px);width:max-content;padding:5px 8px;border-radius:6px;background:var(--ink);color:var(--on-accent);font-size:12px;font-weight:500;line-height:1.35;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .12s;box-shadow:0 4px 14px rgba(42,31,27,.22);white-space:nowrap}
+.tip{margin:0;border:0;overflow:visible;inset:auto;position:fixed;z-index:60;left:0;top:0;max-width:calc(100vw - 16px);width:max-content;padding:5px 8px;border-radius:6px;background:var(--ink);color:var(--on-accent);font-size:12px;font-weight:500;line-height:1.35;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .12s;box-shadow:0 4px 14px rgba(42,31,27,.22);white-space:nowrap}
 .tip::after{content:'';position:absolute;width:8px;height:8px;background:var(--ink);transform:rotate(45deg);border-radius:1px}
 .tip.t::after{bottom:-4px;left:calc(var(--a,50%) - 4px)}
 .tip.b::after{top:-4px;left:calc(var(--a,50%) - 4px)}
