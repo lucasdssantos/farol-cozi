@@ -614,6 +614,8 @@ td .tag,.rc .tag{cursor:default;user-select:text}
 .why .l1 .vl{font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
 .why .l1 .dt{font-variant-numeric:tabular-nums;flex:none}
 .why .l2{font-size:13px;font-weight:600;color:var(--ink-2);white-space:nowrap}
+.why .l2.sv-pr{color:var(--green);display:flex;align-items:center;gap:5px}
+.why .l2.nil{color:var(--mute);font-weight:400}
 .why .l2.sv-md{color:#8f5a12}
 .why .l2.sv-hi{color:#a32626}
 .why .l3{color:var(--mute);opacity:.8;font-size:11px;font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -990,14 +992,19 @@ function whyA(x){
 function whyHtml(x){
   const p=String(x.l1).split(' · ');
   const l1=p.length>1?`<span class="tg">${esc(p[0])}</span><span class="vl">${esc(p[1])}</span>${p[2]?`<span class="dt">${esc(p[2])}</span>`:''}`:`<span class="tg">${esc(x.l1)}</span>`;
+  const head=S.tab==='hoje'?`<div class="l1">${l1}</div>`:''; // o orçamento em aberto só aparece em "Para hoje"
   const dn=x.days||0;let sev,l2,l3='';
   if(x.l3==='sem compra'){sev=dn>=730?'hi':dn>=365?'md':'ok';l2=`Sem compra há ${esc(x.l2)}`}
   else{
     const cad=+(String(x.l3).match(/(\d+)/)||[])[1],r=cad?dn/cad:0;
+    if(S.tab==='carteira'){
+      if(!cad)return `<div class="why"><div class="l2 nil">—</div></div>`;
+      if(dn<cad){const f=cad-dn,t=f<=0?'hoje':f===1?'amanhã':`em ${f} dias`;return `<div class="why"><div class="l2 sv-pr"><i class="ph ph-calendar-blank" aria-hidden="true"></i>${t}</div><div class="l3">Compra prevista</div></div>`}
+    }
     sev=r>=3?'hi':r>=1.2?'md':'ok';l2=esc(x.l2);
     if(cad)l3=`Ritmo habitual: a cada ${cad} dias`;
   }
-  return `<div class="why"><div class="l1">${l1}</div><div class="l2 sv-${sev}">${l2}</div>${l3?`<div class="l3">${l3}</div>`:''}</div>`;
+  return `<div class="why">${head}<div class="l2 sv-${sev}">${l2}</div>${l3?`<div class="l3">${l3}</div>`:''}</div>`;
 }
 const grpBtn=x=>`<button type="button" class="grp" data-grp="${x.id}" aria-haspopup="dialog" aria-expanded="false" aria-label="Ver todos os CNPJs deste grupo empresarial: ${esc(x.n)}" title="Ver todos os CNPJs deste grupo empresarial"><i class="ph ph-buildings" aria-hidden="true"></i></button>`;
 function rowCells(x){
