@@ -115,6 +115,9 @@ button{cursor:pointer;touch-action:manipulation}
 .nav .acrow .sair{flex:none;width:36px;height:36px;margin:0;padding:0;display:grid;place-items:center;border-radius:10px;color:var(--side-label)}
 .nav .acrow .sair:hover{background:var(--side-hover);color:var(--on-accent)}
 .nav .acrow .sair .ph{font-size:18px}
+.nav .acrow .sair:active{background:var(--side-press);color:var(--on-accent)}
+.nav .acrow .acct:active{background:var(--side-press)}
+.nav .acrow .acct:focus-visible,.nav .acrow .sair:focus-visible{outline-offset:0}
 .side.rail .nav .acrow{flex-direction:column;gap:2px;margin:1px 7px}
 .side.rail .nav .acrow .acct{width:100%;flex:none;padding:3px;margin:0}
 .side.rail .nav .acrow .sair{width:34px;height:34px;border-radius:12px}
@@ -2628,7 +2631,8 @@ const REQ=new Set();
   const auto=el=>{for(const [sel,fn] of AUTO){if(el.matches(sel)){const t=fn(el);if(t)return t}}return''};
   const find=t=>{if(!t.closest)return null;const el=t.closest(SEL);if(el&&(el.matches('[title],[data-tip]')||!el.textContent.trim()))return el;
     for(const [sel,,d] of AUTO){const a=t.closest(sel);if(a&&!a.closest('[title],[data-tip]')&&auto(a)){a.dataset.tip=auto(a);if(d)a.dataset.tipk='def';return a}}return null};
-  const hide=()=>{clearTimeout(timer);timer=0;tip.classList.remove('on');cur=null};
+  let lastSide=0;
+  const hide=()=>{clearTimeout(timer);timer=0;if(cur&&cur.closest&&cur.closest('.side')&&tip.classList.contains('on'))lastSide=performance.now();tip.classList.remove('on');cur=null};
   const place=el=>{
     const r=el.getBoundingClientRect(),w=tip.offsetWidth,h=tip.offsetHeight,m=8,side=!!el.closest('.side');
     let x,y,pos;
@@ -2648,7 +2652,7 @@ const REQ=new Set();
     hide();cur=el;
     timer=setTimeout(()=>{raise(tip);tip.textContent=t;tip.classList.toggle('long',t.length>60);tip.classList.toggle('def',el.dataset.tipk==='def'||t.length>45);place(el);tip.classList.add('on')},delay);
   };
-  document.addEventListener('pointerover',e=>{if(e.pointerType==='touch')return;const el=find(e.target);if(!el){hide();return}if(el!==cur)show(el,350)});
+  document.addEventListener('pointerover',e=>{if(e.pointerType==='touch')return;const el=find(e.target);if(!el){hide();return}if(el!==cur)show(el,el.closest('.side')?(performance.now()-lastSide<500?0:70):350)});
   document.addEventListener('pointerout',e=>{if(cur&&!cur.contains(e.relatedTarget))hide()});
   document.addEventListener('focusin',e=>{const el=find(e.target);if(el&&el.matches(':focus-visible'))show(el,0)});
   document.addEventListener('focusout',hide);
