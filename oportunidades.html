@@ -895,69 +895,79 @@ dialog.af[open]{display:flex}
 .ropt[hidden]{display:none}
 .ropt>.ph{font-size:17px;color:var(--ink-2)}
 .ropt .ropa{margin-left:auto;display:flex;gap:8px}
-.rbody{flex:1;min-height:0;display:grid;grid-template-columns:minmax(320px,400px) minmax(0,1fr)}
-.rside{display:flex;flex-direction:column;min-height:0;background:var(--paper);border-right:1px solid var(--line)}
+.rbody{flex:1;min-height:0;display:grid;grid-template-columns:minmax(300px,340px) minmax(0,1fr)}
+.rbody.col{grid-template-columns:0 minmax(0,1fr)}
+.rbody.col .rside{visibility:hidden;border-right:0}
+.rside{display:flex;flex-direction:column;min-height:0;background:var(--paper);border-right:1px solid var(--line);overflow:hidden}
 .rtool{display:flex;gap:8px;padding:var(--s-3);border-bottom:1px solid var(--line-soft);flex-wrap:wrap}
 .btn.sm{height:30px;font-size:12px;padding:0 10px;text-decoration:none;color:var(--ink)}
 .btn.sm.go{color:var(--on-accent)}
-.rscroll{flex:1;min-height:0;overflow:auto;padding:var(--s-3);display:grid;gap:var(--s-4);align-content:start}
+.rscroll{flex:1;min-height:0;overflow:auto;padding:var(--s-3);display:grid;gap:var(--s-3);align-content:start}
 .rscroll[inert]{opacity:.55}
-.rsh{margin:0 0 8px;font-size:13px;font-weight:700;color:var(--ink-2)}
 .rlist{list-style:none;margin:0;padding:0;display:grid;gap:6px;align-content:start}
-.rnx{border:1.5px solid var(--ink);border-radius:var(--r-md);background:var(--card);padding:14px;display:grid;gap:12px;box-shadow:0 6px 18px rgba(42,31,27,.10)}
-.rnx .t{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:start}
-.rnx .n{width:34px;height:34px;border-radius:50%;background:var(--red);color:var(--on-accent);display:grid;place-items:center;font-size:15px;font-weight:700}
-.rnx .nm{font-size:16px;font-weight:700;line-height:1.3;overflow-wrap:anywhere}
-.rnx .ad{font-size:13px;color:var(--mute);margin-top:2px;overflow-wrap:anywhere}
-.rnx .mt{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--ink-2)}
-.rnx .pill{display:inline-flex;align-items:center;height:22px;padding:0 9px;border-radius:99px;background:var(--ink);color:var(--on-accent);font-size:11px;font-weight:700}
-.rnx .mt b{color:var(--ink)}
-.rnx .acts{display:flex;gap:8px;flex-wrap:wrap}
-.rnx .acts .btn{height:40px;font-size:14px;text-decoration:none;color:var(--ink)}
-.rnx .acts .ok{background:var(--green);border-color:var(--green);color:var(--on-accent);padding:0 18px}
-.rnx .acts .ok:hover{background:#166534}
-.rnx .pa{display:contents}
-.rnx .acts .ter{border-color:transparent;background:none;color:var(--ink-2)}
-.rnx .acts .ter:hover{background:var(--muted-bg)}
-.rnx .acts .btn .ph{font-size:17px}
-.rx{border:0;background:none;color:var(--mute);width:30px;height:30px;border-radius:6px;display:grid;place-items:center;flex:none}
-.rx:hover{background:var(--muted-bg);color:var(--ink)}
-.rfin{border:1.5px solid var(--green);border-radius:var(--r-md);background:#f0fdf4;padding:16px;display:grid;gap:10px;justify-items:start}
-.rfin>.ph{font-size:26px;color:var(--green)}
-.rfin h3{margin:0;font-size:17px}
-.rfin p{margin:0;color:var(--ink-2);font-size:14px;line-height:1.45}
-.rfin .btn{height:40px;font-size:14px}
-.rs{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto auto auto;gap:8px;align-items:center;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--card);padding:8px 8px 8px 4px;cursor:pointer;transition:border-color .12s,background .12s;touch-action:pan-y}
+.rfin{border:1px solid var(--green);border-radius:var(--r-md);background:#f0fdf4;padding:12px 14px;display:grid;grid-template-columns:auto 1fr;gap:2px 10px;align-items:center}
+.rfin>.ph{font-size:22px;color:var(--green);grid-row:span 2}
+.rfin h3{margin:0;font-size:14px}
+.rfin p{margin:0;color:var(--ink-2);font-size:13px;line-height:1.4}
+.rs{border:1px solid var(--line);border-radius:var(--r-sm);background:var(--card);padding:8px 8px 8px 4px;cursor:pointer;transition:border-color .12s,box-shadow .12s;touch-action:pan-y;display:grid;gap:8px}
 .rs:hover{border-color:var(--line-strong)}
-.rs.sel{border-color:var(--ink-2);background:var(--paper)}
+.rs.open{border-color:var(--ink-2);box-shadow:0 0 0 3px rgba(42,31,27,.07)}
 .rs.drag{position:relative;z-index:5;box-shadow:0 10px 24px rgba(42,31,27,.22);border-color:var(--ink-2);cursor:grabbing;transition:none}
-.rs .grip{border:0;background:none;color:var(--mute);width:24px;height:32px;display:grid;place-items:center;border-radius:6px;cursor:grab;touch-action:none}
+.rs .rr{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;gap:8px;align-items:center}
+.rs .grip{border:0;background:none;color:var(--mute);width:22px;height:32px;display:grid;place-items:center;border-radius:6px;cursor:grab;touch-action:none;opacity:.5}
+.rs:hover .grip,.rs .grip:focus-visible,.rs.open .grip{opacity:1}
+@media(hover:none){.rs .grip{opacity:.8}}
 .rs .grip .ph{font-size:17px}
 .rs .grip:hover{color:var(--ink);background:var(--muted-bg)}
-.rs .n{width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--on-accent);display:grid;place-items:center;font-size:12px;font-weight:700}
+.rs .n{width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--on-accent);display:grid;place-items:center;font-size:12px;font-weight:700}
 .rs.done .n{background:var(--green)}
+.rs.open .n{background:var(--red)}
 .rs .n .ph{font-size:14px}
-.rs .nm{font-size:13px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rs .nmr{display:flex;align-items:center;gap:6px;min-width:0}
+.rs .nm{font-size:13px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
 .rs.done .nm{color:var(--mute);font-weight:600}
+.rs .nxp{flex:none;height:18px;padding:0 7px;border-radius:99px;background:var(--muted-bg);border:1px solid var(--line-strong);color:var(--ink-2);font-size:10.5px;font-weight:700;display:inline-flex;align-items:center}
 .rs .ad{font-size:12px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rs.open .nm,.rs.open .ad{white-space:normal;overflow:visible}
 .rs .lg{display:grid;justify-items:end;font-size:12px;color:var(--mute);white-space:nowrap;line-height:1.35}
 .rs .lg b{color:var(--ink-2);font-weight:700}
-.rs .x,.rs .fi{border:0;background:none;color:var(--mute);width:30px;height:30px;border-radius:6px;display:grid;place-items:center}
-.rs .x:hover,.rs .fi:hover{background:var(--muted-bg);color:var(--ink)}
+.rs .acts{display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding-left:4px}
+.rs .acts .btn{height:34px;font-size:13px;text-decoration:none;color:var(--ink)}
+.rs .acts .btn .ph{font-size:16px}
+.rs .acts .ok{background:var(--green);border-color:var(--green);color:var(--on-accent)}
+.rs .acts .ok:hover{background:#166534}
+.rs .acts .ter{border-color:transparent;background:none;color:var(--ink-2)}
+.rs .acts .ter:hover{background:var(--muted-bg)}
+.rs .acts .ic{width:34px;padding:0;justify-content:center}
+.rs .pa{display:contents}
+.rs .rx{margin-left:auto;border:0;background:none;color:var(--mute);width:28px;height:30px;border-radius:6px;display:grid;place-items:center}
+.rs .rx:hover{background:var(--muted-bg);color:var(--ink)}
 .rs .un{border:0;background:none;color:var(--ink-2);height:30px;padding:0 8px;border-radius:6px;font-size:12px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
 .rs .un:hover{background:var(--muted-bg)}
+.rs.done .rr{grid-template-columns:auto minmax(0,1fr) auto}
 .rdn{border-top:1px solid var(--line);padding-top:var(--s-3)}
 .rdn summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--ink-2);list-style:none;display:flex;align-items:center;gap:6px;height:32px}
 .rdn summary::-webkit-details-marker{display:none}
 .rdn summary::before{content:"";width:14px;height:14px;background:currentColor;-webkit-mask:var(--i) center/100% no-repeat;mask:var(--i) center/100% no-repeat;--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 18 6-6-6-6'/%3E%3C/svg%3E");transition:transform .15s}
 .rdn[open] summary::before{transform:rotate(90deg)}
 .rdn .rlist{margin-top:6px}
-.rempty{padding:var(--s-5);text-align:center;color:var(--mute);display:grid;gap:10px;justify-items:center}
+.rempty{padding:var(--s-5) var(--s-3);text-align:center;color:var(--mute);display:grid;gap:10px;justify-items:center;font-size:13px;line-height:1.45}
 .rempty .ph{font-size:28px;color:var(--ink-2)}
 .rempty strong{color:var(--ink);font-size:15px}
+.rempty .btn{height:36px}
+.rempty .btn.go{color:var(--on-accent)}
 .rmapw{position:relative;min-height:0}
-#rmap{position:absolute;inset:0;background:#e8e2d9}
-.rcalc{position:absolute;left:12px;top:12px;z-index:500;display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 12px;border-radius:99px;border:1px solid var(--line-strong);background:var(--card);color:var(--ink-2);font-size:13px;font-weight:600;box-shadow:0 4px 14px rgba(42,31,27,.14)}
+#rmap{position:absolute;inset:0;background:#ebe6dd;font-family:inherit}
+#rmap.real{background:#e8e2d9}
+.rmapw .leaflet-top.leaflet-right{top:0}
+.rmapw .leaflet-bar{border:1px solid var(--line-strong);border-radius:10px;box-shadow:0 4px 14px rgba(42,31,27,.14);overflow:hidden}
+.rmapw .leaflet-bar a{width:34px;height:34px;line-height:34px;color:var(--ink);border-bottom-color:var(--line)}
+.rbtn{position:absolute;z-index:500;width:36px;height:36px;border-radius:10px;border:1px solid var(--line-strong);background:var(--card);color:var(--ink);display:grid;place-items:center;box-shadow:0 4px 14px rgba(42,31,27,.14)}
+.rbtn:hover{background:var(--muted-bg)}
+.rbtn .ph{font-size:18px}
+.rtog{left:12px;top:12px}
+.rall{right:10px;top:100px}
+.rcalc{position:absolute;left:56px;top:12px;z-index:500;display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 12px;border-radius:99px;border:1px solid var(--line-strong);background:var(--card);color:var(--ink-2);font-size:13px;font-weight:600;box-shadow:0 4px 14px rgba(42,31,27,.14)}
 .rcalc[hidden]{display:none}
 .rcalc .ph{font-size:15px}
 .rcalc.load .ph{animation:rspin 1s linear infinite}
@@ -965,13 +975,20 @@ button.rcalc.est{cursor:pointer;color:#92400e;background:#fffbeb;border-color:#f
 button.rcalc.est:hover{background:#fef3c7}
 @keyframes rspin{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.rcalc.load .ph{animation:none}}
-.rall{position:absolute;right:12px;top:12px;z-index:500;height:34px;font-size:13px;box-shadow:0 4px 14px rgba(42,31,27,.14)}
-.rall .ph{font-size:16px}
 .rnomap{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);background:var(--muted-bg);z-index:400;padding:20px;text-align:center}
-.rpin{width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.35);display:grid;place-items:center;font-size:12px;font-weight:700}
+.rpin{width:28px;height:28px;border-radius:50%;background:var(--ink);color:#fff;border:2.5px solid #fff;box-shadow:0 2px 6px rgba(42,31,27,.4);display:grid;place-items:center;font-size:12px;font-weight:700}
 .rpin.ok{background:var(--green)}
-.rpin.cur{background:var(--red);transform:scale(1.2);box-shadow:0 0 0 3px #fff,0 0 0 5px var(--red),0 4px 10px rgba(0,0,0,.35)}
-.rpin.sel:not(.cur){box-shadow:0 0 0 3px #fff,0 0 0 5px var(--ink)}
+.rpin.cur{background:var(--red);transform:scale(1.18)}
+.rpin.sel{background:var(--red);transform:scale(1.18);box-shadow:0 0 0 3px #fff,0 0 0 5px var(--red),0 4px 10px rgba(42,31,27,.35)}
+.rpin .ph{font-size:14px}
+.leaflet-tooltip.rlbl{background:var(--card);color:var(--ink);border:1px solid var(--line-strong);border-radius:8px;box-shadow:0 3px 10px rgba(42,31,27,.18);font:600 12px/1.2 inherit;padding:4px 8px}
+.leaflet-tooltip.rlbl::before{display:none}
+.leaflet-tooltip.rcity,.leaflet-tooltip.rst{background:none;border:0;box-shadow:none;padding:0;color:#7a6c62;font:600 11px/1.1 inherit;text-shadow:0 0 3px #faf6ee,0 0 3px #faf6ee,0 0 3px #faf6ee}
+.leaflet-tooltip.rcity::before,.leaflet-tooltip.rst::before{display:none}
+.leaflet-tooltip.rst{color:#b3a596;font-weight:700;font-size:12px;letter-spacing:.08em}
+#rmap.zs .rcity{display:none}
+#rmap:not(.zs) .rst{display:none}
+#rmap.zm .rc2{display:none}
 .rmob{display:none}
 dialog.cf{width:min(400px,calc(100% - 32px));background:var(--card);color:var(--ink);display:none;flex-direction:column}
 dialog.cf[open]{display:flex}
@@ -981,10 +998,10 @@ dialog.cf[open]{display:flex}
 .cf .df{border-top:0;padding:var(--s-3) var(--s-5) var(--s-4)}
 @media(max-width:900px){
   .rac{display:none}.rmore{display:inline-flex}
-  .rbody{grid-template-columns:1fr;grid-template-rows:minmax(200px,42%) minmax(0,1fr)}
+  .rbody,.rbody.col{grid-template-columns:1fr;grid-template-rows:minmax(200px,44%) minmax(0,1fr)}.rbody.col .rside{visibility:visible}
   .rmapw{order:1}.rside{order:2;border-right:0;border-top:1px solid var(--line)}
   .rtool{display:none}
-  .rnx .acts .pa{display:none}
+  .rs .pa{display:none}
   .rprog{flex-wrap:wrap;gap:6px 12px}
   .rprog .rbar{flex:1 1 100%;order:3}
   .rprog .reta{margin-left:auto}
@@ -993,7 +1010,8 @@ dialog.cf[open]{display:flex}
   .rmob .btn .ph{font-size:18px}
   .rmob .ok{background:var(--green);border-color:var(--green);color:var(--on-accent)}
   .rmob .go{color:var(--on-accent)}
-  .rall span{display:none}
+  .rtog{display:none}
+  .rall{top:100px}
   .ropt{flex-wrap:wrap}.ropt .ropa{margin-left:0;width:100%}.ropt .ropa .btn{flex:1;height:40px}
   body.inrota #toast.toast{bottom:88px}
 }
@@ -1014,6 +1032,8 @@ dialog.cf[open]{display:flex}
 .ph-ellipsis{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round' %3E %3Ccircle cx='12' cy='12' r='1' /%3E %3Ccircle cx='19' cy='12' r='1' /%3E %3Ccircle cx='5' cy='12' r='1' /%3E %3C/svg%3E")}
 .ph-loader{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round' %3E %3Cpath d='M12 2v4' /%3E %3Cpath d='m16.2 7.8 2.9-2.9' /%3E %3Cpath d='M18 12h4' /%3E %3Cpath d='m16.2 16.2 2.9 2.9' /%3E %3Cpath d='M12 18v4' /%3E %3Cpath d='m4.9 19.1 2.9-2.9' /%3E %3Cpath d='M2 12h4' /%3E %3Cpath d='m4.9 4.9 2.9 2.9' /%3E %3C/svg%3E")}
 .ph-maximize{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round' %3E %3Cpath d='M8 3H5a2 2 0 0 0-2 2v3' /%3E %3Cpath d='M21 8V5a2 2 0 0 0-2-2h-3' /%3E %3Cpath d='M3 16v3a2 2 0 0 0 2 2h3' /%3E %3Cpath d='M16 21h3a2 2 0 0 0 2-2v-3' /%3E %3C/svg%3E")}
+.ph-panel-left-close{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round' %3E %3Crect x='3' y='3' rx='2' /%3E %3Cpath d='M9 3v18' /%3E %3Cpath d='m16 15-3-3 3-3' /%3E %3C/svg%3E")}
+.ph-panel-left-open{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round' %3E %3Crect x='3' y='3' rx='2' /%3E %3Cpath d='M9 3v18' /%3E %3Cpath d='m14 9 3 3-3 3' /%3E %3C/svg%3E")}
 /* ajuste fino de proporção dos ícones Lucide */
 .info{display:inline-flex;align-items:center;justify-content:center;line-height:1}.info .ph{font-size:15px;vertical-align:0;display:block}
 th .ar .ph,th button .ph{font-size:14px;vertical-align:-.2em}
@@ -1182,10 +1202,10 @@ th .ar .ph,th button .ph{font-size:14px;vertical-align:-.2em}
       </header>
       <div class="rprog"><div class="rbar" role="progressbar" aria-label="Progresso da rota" aria-valuemin="0" aria-valuemax="100" id="rBarA"><i id="rFill"></i></div><span class="rcnt" id="rCnt"></span><span class="reta" id="rEta"></span></div>
       <div class="ropt" id="rOptBar" role="status" hidden><i class="ph ph-sparkles" aria-hidden="true"></i><span id="rOptT"></span><span class="ropa"><button type="button" class="btn sm go" id="rOptOk">Aplicar</button><button type="button" class="btn sm" id="rOptNo">Descartar</button></span></div>
-      <div class="rbody">
+      <div class="rbody" id="rBody">
         <div class="rside"><div class="rtool"><button type="button" class="btn sm" id="rOpt"><i class="ph ph-sparkles" aria-hidden="true"></i>Otimizar ordem</button><a class="btn sm" id="rGm" target="_blank" rel="noopener"><i class="ph ph-map" aria-hidden="true"></i>Abrir no Google Maps</a></div>
-          <div class="rscroll" id="rScroll"><div id="rNext"></div><div id="rUp"><h3 class="rsh" id="rUpT"></h3><ol class="rlist" id="rList"></ol></div><details class="rdn" id="rDn" hidden><summary id="rDnT"></summary><ol class="rlist" id="rDnL"></ol></details></div></div>
-        <div class="rmapw"><div id="rmap" role="region" aria-label="Mapa da rota"></div><button type="button" class="rcalc" id="rCalc" hidden></button><button type="button" class="btn rall" id="rAll" aria-label="Ver rota inteira"><i class="ph ph-maximize" aria-hidden="true"></i><span>Ver rota inteira</span></button><div class="rnomap" id="rNoMap" hidden>O mapa não carregou. A lista de paradas continua funcionando.</div></div>
+          <div class="rscroll" id="rScroll"><div id="rNext"></div><ol class="rlist" id="rList"></ol><details class="rdn" id="rDn" hidden><summary id="rDnT"></summary><ol class="rlist" id="rDnL"></ol></details></div></div>
+        <div class="rmapw"><div id="rmap" role="region" aria-label="Mapa da rota"></div><button type="button" class="rbtn rtog" id="rTog" aria-label="Recolher a lista" aria-expanded="true"><i class="ph ph-panel-left-close" aria-hidden="true"></i></button><button type="button" class="rcalc" id="rCalc" hidden></button><button type="button" class="rbtn rall" id="rAll" aria-label="Ver rota inteira" title="Ver rota inteira"><i class="ph ph-maximize" aria-hidden="true"></i></button><div class="rnomap" id="rNoMap" hidden>O mapa não carregou. A lista de paradas continua funcionando.</div></div>
       </div>
       <div class="rmob" id="rMob"></div>
     </section>
@@ -2082,7 +2102,10 @@ const fmtMin=m=>{m=Math.round(m);return m<60?m+' min':Math.floor(m/60)+'h'+Strin
    em produção, trocar por um serviço de rotas contratado. Sem resposta, cai para estimativa em linha reta. */
 const OSRM='https://router.project-osrm.org/route/v1/driving/';
 const RC=new Map();let rTm=null,rAb=null;
-const rEstLegs=pts=>pts.slice(1).map((p,i)=>{const km=rKm(pts[i],p)*1.3;return{km,min:km/55*60,geo:[pts[i],p]}});
+const rCurve=(a,b)=>{const k=.14,mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2,dx=b[0]-a[0],dy=b[1]-a[1],cx=mx-dy*k,cy=my+dx*k,o=[];for(let i=0;i<=20;i++){const t=i/20,u=1-t;o.push([u*u*a[0]+2*u*t*cx+t*t*b[0],u*u*a[1]+2*u*t*cy+t*t*b[1]])}return o};
+const rEstLegs=pts=>pts.slice(1).map((p,i)=>{const km=rKm(pts[i],p)*1.3;return{km,min:km/55*60,geo:rCurve(pts[i],p)}});
+/* contornos dos estados (IBGE, simplificados): [UF,[anel...]], anel = pares dx,dy em centésimos de grau, codificados por diferença */
+const BR_ST=[["AC",[[-6681,-981,18,-13,-24,-14,-15,-18,-39,-11,-27,-24,-3,-10,-15,7,-17,-2,-21,-30,-30,-15,-18,-4,-4,15,-66,7,-32,-4,-19,5,-38,-15,-13,3,-9,10,-9,-6,0,118,8,6,-6,20,4,-1,7,14,-10,-1,-62,-53,-99,-3,5,20,-12,5,-1,21,-47,13,-46,0,21,21,6,21,-21,31,-14,6,-2,15,-23,12,-8,32,-15,13,7,3,2,9,-30,21,6,10,-5,12,10,-3,17,8,-10,19,122,-44,253,-30,140,-120,184,-76]]],["AL",[[-3515,-891,-20,-35,-92,-102,-12,-22,-7,9,-10,-1,-7,16,-21,6,-15,22,-80,34,-42,22,-3,9,15,16,11,2,22,29,6,-13,21,2,17,-12,9,-15,12,0,16,-14,8,11,18,-1,8,-6,17,13,22,4,-5,7,15,7,-1,7,23,11,10,0,5,-7,28,11,32,-10]]],["AM",[[-6733,203,5,-15,12,-3,6,-12,1,-56,23,6,54,-49,23,2,13,5,8,12,29,8,10,-13,-10,-16,5,-7,12,6,9,22,15,-1,8,24,8,-5,6,12,9,0,6,8,6,-8,35,30,5,-3,-5,-11,6,-3,4,11,20,15,4,31,6,5,33,4,5,9,20,2,5,8,9,-6,14,2,9,-14,21,-1,13,-8,-1,-23,-9,-12,17,-15,20,-47,-9,-46,8,-13,3,-29,23,-42,-12,-18,1,-14,-11,-8,-8,5,-2,-8,49,-38,12,-26,26,-3,17,-15,-15,19,8,33,-5,12,13,28,24,10,0,6,30,-6,16,-20,1,-10,8,-3,14,1,5,11,17,5,-9,21,36,77,114,0,3,-60,14,-10,2,-24,27,-20,1,-15,11,-11,7,1,9,-10,14,12,6,-29,57,-32,23,0,12,-19,31,-11,-4,-15,9,-4,15,7,12,-4,31,15,-12,-17,-16,-7,-9,-15,7,-4,-186,-399,-22,-25,5,-21,22,-23,7,-22,-7,-10,1,-16,-18,-22,9,-25,-2,-23,-11,-17,-2,-21,11,-2,-6,-5,-319,-3,-13,11,-13,-4,-2,-12,-13,-3,-4,8,-9,0,-7,21,-15,-2,-2,22,-11,5,-6,-4,-16,29,-15,10,-78,2,-16,-36,-9,4,-7,-4,-3,-16,5,-8,-7,-2,-4,-13,-11,-2,-1,-22,-69,-3,-8,-5,-2,-22,-16,-17,-8,0,-7,17,-20,-6,2,-15,-17,6,-19,-18,-18,18,-44,0,2,-9,-11,-13,-31,-19,-184,77,-140,120,-253,30,-122,44,16,35,50,26,3,9,-14,27,1,11,28,38,8,48,7,6,18,6,26,24,24,9,25,20,26,5,2,-6,9,8,20,-1,3,7,8,-4,20,8,6,-4,13,21,13,-2,3,7,3,-6,7,5,5,-6,6,7,10,-6,1,4,3,-14,10,-8,9,11,8,-10,7,6,56,317,-2,13,-21,25,7,11,-6,13,-44,32,2,75,23,1,13,10,7,-4,13,11,12,-13,25,4,-8,8,5,15,-13,18,-41,2,-3,5,-13,-4,0,63,29,7,16,-7,123,1,-11,10,6,13,7,2,20,-15,17,21,15,-2,21,23,7,-4,1,-18]]],["AP",[[-5009,70,-32,-8,-27,-44,-54,-30,-45,-64,-3,-30,-11,-10,-15,-1,-3,5,-11,-11,-2,8,-31,10,3,17,-14,3,2,26,-12,1,-6,12,1,16,-24,16,-24,51,6,31,-30,25,-2,31,-11,-3,0,13,-11,0,0,7,-20,-2,-16,13,-8,-3,-5,15,-17,10,-43,4,-7,28,5,14,-12,23,14,4,8,-14,22,-12,25,-3,25,6,17,14,2,-7,20,-5,21,9,11,-9,-5,-7,37,0,36,32,-1,12,18,28,5,26,14,13,27,48,27,26,14,40,26,-25,7,-25,10,-5,4,-75,34,-100,25,6,21,-40,32,-10,3,-51,-20,-49]]],["BA",[[-3931,-856,8,-15,28,-9,15,1,13,-19,13,16,7,-5,-5,-8,6,-7,16,0,-2,-12,11,-28,21,-8,-4,-10,5,-5,-5,-6,7,-11,-3,-10,17,-8,10,-33,-13,-10,5,-26,-18,-7,-6,7,-16,-3,-2,-20,13,-10,4,-15,9,-3,-1,-19,17,-13,29,-3,18,11,-28,-56,-43,-63,-30,-32,-14,-6,-13,8,-4,-10,-30,-25,7,-16,-5,-12,5,-10,-11,-8,7,-20,-14,-77,14,-97,7,-18,-16,-40,-12,-50,3,-14,-10,-27,2,-41,5,-11,-13,-18,-31,-21,-9,-27,-55,37,-4,6,9,7,-5,12,-40,32,7,13,-2,22,8,18,21,-2,2,9,-9,2,7,22,12,-1,6,16,3,-4,15,18,6,17,-6,11,-25,9,-6,11,-15,-2,-8,7,-10,-5,-14,13,-7,-4,-5,6,-6,-4,-8,4,-18,-12,-19,3,-3,24,-44,40,-29,-9,-8,10,-9,-4,-18,7,-50,35,-24,6,-25,-7,-10,-10,-35,17,10,31,-44,11,-35,-11,-26,-16,-1,-8,-24,-17,-13,1,-25,-21,-11,0,-15,-16,-23,-3,-13,-12,-4,7,7,3,8,19,-8,14,7,29,-4,12,11,7,-15,16,-21,9,6,9,-6,7,1,25,10,10,-8,3,0,13,20,15,-23,-7,-5,5,0,20,21,18,-19,-3,2,37,13,10,-10,-1,-10,15,-5,30,23,14,-20,3,6,24,23,-1,-40,12,-14,23,15,10,7,20,12,8,7,26,38,21,13,18,-2,10,11,5,21,-34,-3,-18,18,-19,32,-11,26,17,0,8,9,5,8,-2,17,10,7,-7,13,-1,11,22,10,-2,15,34,11,9,-5,9,6,7,-13,8,-7,21,36,28,21,-15,16,5,15,-4,2,-11,18,-10,5,9,23,4,18,17,47,8,12,23,18,5,16,25,27,1,9,-14,10,0,12,-26,13,-6,-11,-29,16,-3,28,13,8,29,13,-5,17,6,9,12,-2,10,21,4,-1,13,28,12,10,-2]]],["CE",[[-3725,-483,-39,-10,-26,-57,-18,-17,3,-6,-11,-22,-14,-14,-15,0,-13,-19,-2,-11,8,-2,-15,-29,6,-8,-16,-13,0,-8,10,-6,-2,-14,16,-10,-13,-28,-28,-19,-2,-8,-13,-2,-4,13,-34,15,1,11,-9,-1,-17,15,-41,-5,-15,8,-15,-7,-9,5,15,52,-36,15,-5,33,-13,28,-2,86,-20,13,-12,18,8,20,-7,10,15,40,-5,5,3,8,-15,1,4,9,-8,11,6,12,-10,3,-3,11,7,8,-12,12,16,28,-6,17,73,8,9,6,56,-8,69,-36,58,-45,19,-3,47,-55,24,-15,17,-22,27,-8,8,-13]]],["DF",[[-4752,-1550,10,0,10,-9,-6,-38,7,-8,-97,0,8,55,68,0]]],["ES",[[-4052,-1789,30,-9,55,-35,-8,-38,5,-66,-11,-28,-19,-11,-14,-19,-6,-27,-9,-7,-13,-35,-11,-2,1,-7,-11,-11,-13,-2,-20,-44,-13,8,-48,4,-17,8,3,23,-17,11,7,12,-5,2,6,18,-5,11,9,12,38,2,7,24,13,6,1,22,13,10,-1,8,10,2,4,16,-3,17,-13,9,5,8,-22,12,1,5,31,-2,-2,13,-11,6,3,17,-16,2,2,13,10,14,17,6,12,-5,-11,19,18,-5,18,13]]],["GO",[[-5016,-1241,-14,-27,1,-16,38,-13,54,-30,3,20,22,28,4,-11,10,-6,13,15,12,-18,13,-7,1,-26,8,19,7,-16,29,14,-2,-16,11,7,9,-8,15,1,14,-16,6,10,-1,27,15,-9,5,-10,45,16,23,16,30,0,3,15,6,-17,25,7,-21,-18,4,-25,24,7,-20,-15,0,-13,8,-3,-10,-10,-1,-25,6,-7,-6,-9,21,-9,15,-17,-11,-6,1,-37,-8,-15,-20,1,-3,12,-18,11,-7,-9,7,-26,-14,-4,-19,8,-10,-5,4,-5,-5,-12,10,-10,-11,-23,10,-6,4,-27,-28,-7,-5,3,-18,-11,-6,16,6,29,-10,9,-78,0,-8,-55,98,-1,-16,-45,21,-16,5,-24,7,-7,-22,-19,-9,-18,-7,2,-3,-12,8,-9,13,2,6,-9,-10,-22,9,-23,-29,-14,-6,-13,-32,-17,-31,17,-5,-5,-25,6,-26,-6,-12,7,-14,-11,-13,1,-18,-24,-14,16,-25,-15,-23,4,-7,-7,-23,-3,-20,-24,-3,-17,-13,-3,-14,-15,-7,-13,4,-8,-25,19,-33,14,-24,3,-28,17,-14,2,-10,10,-15,2,-12,14,-47,5,-4,10,20,19,-34,4,-4,23,7,9,-18,30,0,17,3,22,16,23,5,21,22,12,5,15,11,6,-5,23,13,4,2,12,20,7,8,18,37,6,12,19,-2,10,8,6,5,30,11,11,20,10,10,-7,16,12,12,39,-2,24,6,18,9,2,-4,36,26,42,0,25,8,8,5,27,15,20,17,10]]],["MA",[[-4496,-128,7,-7,-9,-6,-4,5,5,-3,1,11],[-4560,-113,-3,-22,-7,-1,10,23],[-4584,-104,-7,-20,6,3,-1,-7,7,12,-5,-12,4,-6,-4,6,6,0,4,15,6,-1,-7,-10,6,-3,-4,-8,5,1,-7,-3,5,1,-3,-6,15,16,-3,-8,6,7,-2,-7,4,2,-4,-6,7,9,-2,-12,11,12,-8,-14,5,-11,-1,9,3,3,1,-7,8,13,-3,5,6,-3,1,-8,-10,-6,4,1,-5,-10,10,8,-10,-22,4,3,1,-6,4,14,6,-2,10,16,4,-9,1,19,0,-15,3,9,-1,-10,13,4,1,-4,12,10,-8,-19,8,4,2,-9,2,8,4,-3,4,6,-3,-7,5,5,4,-5,-14,-5,-1,-8,9,1,-15,-9,19,9,-4,-8,5,10,6,-3,-5,-11,11,2,-8,-7,9,3,3,-6,-1,-20,10,-7,4,-13,-5,-7,8,-9,31,10,0,-5,-10,-2,14,0,0,-10,15,21,8,-1,2,8,11,7,13,-15,11,4,19,-4,71,-34,25,4,18,-2,2,-7,21,4,-4,-16,6,-8,-14,-23,-19,-9,3,-2,-10,-14,-30,-2,-18,-22,-5,-23,-26,-32,3,-15,11,-10,-10,-31,15,-39,-3,-17,-27,-28,2,-42,25,-29,-9,-33,-10,-9,-22,-1,-18,-7,-29,14,-32,-6,-28,-36,-25,-11,-13,-16,-13,3,-10,-11,-42,-11,-12,-9,-31,-94,-22,-32,10,-41,11,-14,-6,-8,-4,-55,-7,-15,-5,0,-3,8,-34,1,-14,37,-14,7,11,17,-2,8,-11,9,-9,-2,-16,34,-15,1,8,18,8,3,0,26,10,19,30,13,2,29,-17,8,-38,-15,-46,61,-9,0,11,8,-2,7,-15,-1,-10,11,11,5,11,17,15,70,-12,74,-34,15,-5,12,-29,0,-18,9,-16,-2,-9,-15,-15,-1,97,76,18,3,24,31,5,20,23,19,5,30,9,8,1,10,13,7,6,19,7,3,0,21,10,4,-8,15,24,16,1,16,-6,0,4,13,15,8,7,33,-11,6,17,9,-2,21,7,14,-5,10,9,10,2,-4,6,12,3,-19,11,20]]],["MG",[[-4421,-1424,43,-10,-9,-18,1,-15,33,-15,10,10,25,7,24,-6,50,-35,18,-7,9,4,8,-10,29,9,44,-40,3,-24,19,-3,18,12,8,-4,6,4,5,-6,7,4,14,-13,10,5,8,-7,15,2,6,-11,25,-9,6,-11,-6,-17,-15,-18,-3,4,-6,-16,-12,1,-7,-22,9,-2,-2,-9,-20,2,-9,-18,2,-22,-7,-13,40,-32,5,-12,-9,-7,4,-6,-31,9,-17,-13,-18,5,11,-19,-12,5,-17,-6,-10,-14,-2,-13,16,-2,-3,-17,11,-6,2,-13,-31,2,-1,-5,22,-12,-5,-5,14,-17,-1,-27,-11,-3,1,-8,-13,-10,-1,-22,-13,-6,-7,-24,-38,-2,-9,-12,5,-11,-6,-18,5,-2,-17,-30,-17,-3,7,-7,-13,-14,-8,-28,4,-3,-12,-13,10,-9,-80,-38,-7,-2,1,8,-12,2,-31,-8,-21,3,-47,-21,-22,1,-20,-12,-43,-10,-31,-17,-7,6,-7,-6,-4,5,-8,-5,0,7,-6,0,3,-7,-13,-6,11,-6,-7,-9,-11,-2,-2,6,-23,-10,0,6,-20,-4,-4,3,5,11,-15,6,9,4,-2,12,-24,11,-7,12,12,17,-12,6,11,8,-8,16,7,16,10,7,1,14,-16,11,-34,-6,-13,44,-10,9,14,25,-5,12,-14,7,3,28,-18,12,-3,9,-16,-9,-7,7,-15,-1,-5,-14,-8,9,-13,-10,-13,11,0,-11,-59,-2,-7,-28,-7,5,-2,22,-8,2,-5,-12,-11,-3,-8,20,6,13,-19,-1,-11,7,-34,-3,-45,7,-13,9,-53,-31,-5,36,6,14,7,1,-4,10,13,-1,-5,7,7,13,14,15,13,3,3,17,20,24,23,3,7,7,23,-4,25,15,14,-16,18,24,13,-1,14,11,12,-7,26,6,25,-6,5,5,31,-17,32,17,6,13,29,14,-9,23,10,22,-6,9,-17,0,-4,13,41,41,-7,7,-5,24,-21,16,13,26,3,23,16,9,5,-3,28,9,-4,25,-10,6,11,23,-10,10,2,18,9,4,19,-8,13,3,-6,27,9,8,16,-10,3,-12,29,3,2,-14,-14,-15,6,-7,11,12,23,3,15,16,11,0,25,21,13,-1,24,17,1,8,26,16,36,10]]],["MS",[[-5610,-1717,16,-11,30,-6,12,-14,39,-17,27,3,28,15,10,-2,14,-17,26,4,4,13,33,26,1,-43,-16,-4,-9,-22,46,-12,5,6,37,-5,-7,-5,7,-26,13,4,18,-5,-20,-19,5,-10,46,-5,12,-14,15,-2,10,-10,14,-2,28,-17,24,-3,33,-14,15,-15,2,-12,-7,-1,-6,-14,5,-36,-6,-14,-28,-12,-25,-29,-3,-30,-26,-20,2,-20,-11,-16,-13,-4,2,-17,-41,-51,-51,-27,-20,-24,-41,-22,-12,-37,-25,-14,-12,-49,-19,-12,-15,16,-23,10,-39,-18,-36,3,-1,24,-11,9,-2,15,5,10,-5,6,4,12,-8,5,-7,30,6,19,-24,38,-36,0,-15,11,-3,10,-12,-3,-13,-16,-6,4,-14,-8,-16,8,-38,-1,-20,5,-3,8,-19,-5,-21,10,10,17,-6,3,9,16,-9,16,12,19,-7,6,7,6,3,28,-11,4,7,7,-10,4,10,5,-6,8,-7,-4,-1,26,-8,7,-1,11,-7,0,4,6,-5,3,31,20,-27,21,35,73,9,2,-8,11,21,66,11,1,-12,10,-23,57,9,2,3,-18,23,-18,7,7,34,10,31,42,23,2,6,-4,34,16]]],["MT",[[-5759,-871,0,-5,16,-2,5,-10,19,-5,15,-17,-2,-8,24,-7,7,-16,8,4,645,-47,-17,-29,-3,-23,-18,-30,-1,-41,-13,-37,0,-10,8,-5,-6,-15,8,-14,-5,-32,7,-23,-9,-18,6,-4,3,-17,12,-6,-11,-18,0,-25,-26,-42,4,-36,-9,-2,-6,-18,2,-24,-12,-39,-16,-12,-10,7,-20,-10,-11,-11,-5,-30,-8,-6,2,-10,-12,-19,-37,-6,-8,-18,-20,-7,-2,-12,-13,-4,-1,-10,9,-6,-4,-9,-10,-4,-5,-15,-22,-12,-5,-21,-16,-23,-3,-39,18,-34,-37,5,-5,-6,-46,12,9,22,16,4,-1,43,-33,-26,-4,-13,-26,-4,-14,17,-10,2,-28,-15,-27,-3,-39,17,-12,14,-30,6,-17,11,-33,-16,-6,4,-23,-2,-31,-42,-34,-10,-7,-7,-23,18,-5,19,-2,-3,-13,11,-16,-4,-36,31,-7,48,14,21,1,23,-11,-6,-174,5,-7,80,-32,36,32,1,-3,48,-22,43,11,20,-11,13,2,6,-25,11,9,12,24,12,11,37,20,20,1,26,21,14,9,14,-12,9,-10,34,-12,7,0,25,18,17,1,8,-6,22,-32,6,-5,-5,-11,12,-109,0,8,19,1,38,-14,26,9,29,-6,15,9,9,-15,36,11,3,-4,15,9,17,-11,12,316,1,9,7,-11,2,15,57,-9,29,18,22,-1,16,7,11,17,-18,14,-44,19,-24,-5,-21,10,-29]]],["PA",[[-5495,258,19,-38,-5,-14,7,-28,43,-4,17,-10,5,-15,8,3,16,-13,20,2,0,-7,11,0,0,-13,11,3,2,-31,30,-25,-6,-31,24,-51,24,-16,-1,-16,6,-12,12,-1,-2,-26,14,-3,-3,-17,31,-10,2,-8,11,11,3,-5,15,1,11,10,3,30,45,64,54,30,12,13,12,29,28,11,7,-1,5,-13,-2,-23,38,3,28,-35,47,-25,52,-3,2,-10,-8,-14,47,-20,10,15,6,-13,3,13,4,-9,7,10,7,-16,5,12,5,-5,11,4,1,-7,9,7,11,-5,-3,-7,8,4,-1,-11,8,12,3,-15,2,8,8,2,2,-17,8,14,4,-16,5,8,3,-10,2,9,5,-3,3,7,-4,-19,9,0,4,8,1,-8,3,10,8,2,-7,-11,3,-8,6,3,-2,-5,4,8,8,-9,-1,7,4,-4,1,13,7,3,-7,-28,10,18,0,-17,10,14,-8,-25,5,-6,-7,-14,2,-21,-17,-9,11,-6,-7,-33,-15,-8,-4,-13,6,0,-1,-16,-24,-16,8,-15,-10,-4,0,-21,-7,-3,-6,-19,-13,-7,-1,-10,-9,-8,-5,-30,-23,-19,-5,-20,-24,-31,-18,-3,-97,-76,16,-7,22,2,8,-12,16,-8,-3,-11,-12,-4,6,-20,-10,-5,3,-12,-13,-6,5,-20,-12,3,-11,-10,-5,-21,-36,-12,-19,-15,2,-31,-19,-31,5,-13,18,-13,-6,-37,-38,-66,-16,-7,-29,-38,-18,-55,-645,47,-9,-4,-6,16,-24,7,2,8,-16,18,-39,16,-10,34,5,21,-19,24,-7,30,-27,36,-1,13,-28,34,-1,17,21,22,186,399,-7,4,9,15,16,7,12,16,-31,-14,-12,4,-15,-7,-9,4,4,15,-31,11,-12,19,-23,0,-57,32,-6,29,-14,-12,-27,20,-1,15,-27,20,-2,24,-14,10,-3,157,8,-6,13,13,19,-3,4,10,-5,9,12,1,7,13,32,-10,1,16,22,7,22,-4,12,22,12,9,8,-6,14,9,8,-12,9,2,12,-8,8,8,27,3,47,-12,8,5,0,15,-24,23,5,10,7,-3,4,19,26,-13,33,2,7,10,37,6]]],["PB",[[-3723,-603,7,-12,-22,-19,-2,-17,-8,-4,0,-16,20,2,5,-13,23,11,4,-8,12,6,11,-11,-4,-10,5,-4,21,17,-5,10,4,11,8,-3,-9,18,14,16,9,0,5,-15,17,3,10,-8,32,4,49,-11,20,7,3,-28,15,-38,-4,-40,-13,1,-12,14,-17,3,-17,-11,-6,4,-5,-21,-47,-16,-22,5,-3,-7,-17,1,-3,-10,-16,-3,-2,-16,-36,-19,-17,13,-3,21,-17,-2,21,20,-2,19,19,11,-5,9,-20,12,-27,-10,-3,-10,-44,-31,-7,3,-4,-8,-8,5,-13,-5,-7,15,-23,-7,-13,14,19,32,-16,10,2,14,-10,10,16,17,-6,8,15,29,-8,2,14,6,-3,-7,37,-12,36,23,2,10,28,4,23,12]]],["PE",[[-4020,-736,50,2,15,-14,9,1,-1,-11,34,-15,4,-13,13,2,2,8,22,14,13,-14,23,8,7,-15,13,5,8,-5,4,8,7,-3,44,31,3,10,27,10,20,-12,5,-9,-19,-11,2,-19,-21,-20,17,2,3,-21,17,-13,36,19,2,16,16,3,3,10,17,-1,3,7,22,-5,47,16,3,19,8,-2,17,11,18,-3,11,-14,13,-1,1,-37,-12,-43,-12,-12,4,-4,3,5,-1,-11,-15,-34,-32,10,-28,-11,-5,7,-10,0,-23,-11,1,-7,-15,-7,5,-7,-22,-4,-15,-13,-28,7,-8,-11,-16,14,-12,0,-9,15,-17,12,-21,-2,-6,13,-22,-29,-11,-2,-15,-16,-8,19,2,12,-20,4,2,13,-9,2,-7,-16,-16,20,-15,-1,-28,9,-6,15,-10,3,-30,-13,1,-13,-21,-4,2,-10,-9,-12,-17,-6,-13,5,-10,-32,-6,3,-20,-13,-16,3,11,29,-13,6,-12,26,-10,0,-9,14,-25,-1,14,6,22,25,7,-5,4,9,5,-2,6,13,19,11,5,30,-13,8,5,10,-8,20,15,7,3,7,13,-5,13,7,6,-6]]],["PI",[[-4175,-280,16,-11,27,-1,6,-8,-16,-37,12,-12,-7,-8,3,-11,10,-3,-6,-12,8,-11,-4,-9,15,-1,-3,-8,5,-5,-15,-40,7,-10,-8,-20,12,-18,20,-13,2,-86,13,-28,5,-33,36,-15,-18,-59,-16,-9,9,-18,-5,-10,13,-8,-5,-30,-19,-11,-15,-20,-7,5,-22,-25,-16,-6,-16,-25,-18,-5,-12,-23,-47,-8,-18,-17,-23,-4,-5,-9,-18,10,-2,11,-15,4,-16,-5,-21,15,-36,-28,7,-21,13,-8,-6,-7,5,-9,-11,-9,-15,-34,-10,2,-11,-22,-13,1,-7,7,-17,-10,-8,2,-9,-5,0,-8,-26,-17,-32,11,-18,19,3,18,-18,33,-15,-4,-6,-11,-17,5,9,14,3,52,6,8,-11,14,-10,41,22,32,29,89,14,14,42,11,10,11,13,-3,13,16,25,11,26,35,34,7,29,-14,18,7,22,1,10,9,9,33,-25,29,-2,42,27,28,3,17,-15,39,10,31,-11,10,-3,15,26,32,5,23,18,22,30,2,10,14,-3,2,13,4,18,22,-3,25,4,3,6,-6]]],["RJ",[[-4420,-2310,10,-8,-25,-5,-3,6,18,7],[-4317,-2278,0,-5,-9,2,9,3],[-4183,-2079,12,-8,-1,-25,44,-12,19,2,13,-8,-11,-22,6,-9,4,-36,-23,-16,-49,-17,-28,-24,-2,-17,13,-4,-16,-14,1,-11,-36,6,-68,-4,-9,4,11,20,-6,6,-20,-12,13,-11,-3,-8,-21,1,10,-3,-69,-9,2,5,8,-2,-2,5,35,-3,-30,15,-38,-16,-1,6,-11,-2,6,6,-6,4,-7,-10,-26,-6,-2,-15,7,4,-5,-6,8,2,-5,-7,10,7,-2,-4,8,-3,-9,-6,-16,0,-13,11,9,27,30,13,2,-4,20,6,11,15,-22,11,-13,-7,-12,3,-17,22,37,14,19,-2,47,21,21,-3,31,8,12,-2,-1,-8,7,2,80,38,-10,9,12,13,-4,3,8,28,13,14,-7,7,17,3,5,15,10,0]]],["RN",[[-3497,-649,-20,-7,-49,11,-32,-4,-10,8,-17,-3,-5,15,-9,0,-14,-16,9,-18,-8,3,-4,-11,5,-10,-21,-17,-5,4,4,10,-11,11,-12,-6,-4,8,-23,-11,-5,13,-20,-2,0,16,8,4,4,19,19,15,0,12,-57,-14,-2,-10,-36,-23,-17,1,-20,11,3,7,-12,1,13,23,15,0,14,14,11,22,-3,6,18,17,26,57,39,10,8,-10,21,1,27,-17,55,0,16,5,49,-12,23,-32,29,-101]]],["RO",[[-6287,-798,18,-11,16,-29,6,4,11,-5,2,-21,6,-4,1,6,8,-1,7,-21,21,-7,7,14,13,4,24,-23,-9,-17,4,-15,-11,-3,15,-36,-9,-9,6,-15,-9,-29,14,-26,-1,-38,-8,-19,109,0,11,-12,5,5,32,-6,6,-28,-19,-19,0,-25,12,-7,10,-34,12,-9,-9,-14,-21,-14,-1,-26,-20,-20,-11,-37,-24,-12,-8,-12,-21,15,-9,-1,0,6,-18,-5,-11,6,-17,-8,-11,7,-26,-6,-5,12,-22,17,-6,15,-24,-2,-4,7,-16,2,-4,7,-13,-4,-11,15,-12,2,-5,15,-10,8,-14,-7,-49,25,-17,-10,-46,9,-9,9,0,13,-19,3,-1,10,-4,-7,-4,7,-4,-3,-1,11,-19,1,-6,29,-9,-5,-8,5,5,18,-10,4,-3,14,5,3,-6,1,-1,16,11,17,-12,18,3,11,-9,21,14,26,-4,28,4,9,-7,14,-9,4,-11,-17,-21,10,-2,-5,-36,0,-28,-11,-15,-1,-23,10,31,18,11,13,-2,9,44,0,18,-18,19,18,17,-6,-2,15,20,6,7,-17,8,0,16,17,2,22,8,5,70,4,0,21,11,2,4,13,7,2,-5,8,3,16,7,4,9,-4,16,36,75,-1]]],["RR",[[-5890,123,0,-97,-114,0,-36,-77,9,-21,-17,-5,-5,-11,-14,-1,-8,3,-1,10,-16,20,-30,6,0,-6,-24,-10,-13,-28,5,-12,-8,-33,15,-19,-17,15,-26,3,-12,26,-49,38,2,8,8,-5,11,8,-1,14,12,18,-23,42,-3,29,-8,13,-1,18,8,10,-1,30,-6,0,-11,35,-17,15,9,12,1,23,-13,8,-21,1,-9,14,-22,3,-5,24,-34,-5,-31,11,7,27,-25,34,-2,30,7,15,-10,14,-20,9,-33,47,12,-1,14,-15,40,3,20,-26,11,8,17,-4,0,11,18,-18,7,2,0,12,23,-3,-3,-11,13,-5,2,-10,12,-8,12,13,10,-7,-1,36,19,-1,1,9,9,7,31,-11,17,11,5,-8,16,15,21,0,5,16,22,5,-3,7,17,-5,16,4,9,20,15,4,16,17,-13,29,29,-4,29,7,14,-17,1,-11,-4,-27,-13,-19,36,-4,13,-10,-6,-19,11,-5,-3,-6,13,-13,-15,-24,-20,-12,7,-7,0,-15,-11,-15,-8,-33,9,-52,18,-8,-3,-42,9,1,-3,-11,15,-4,29,-33,33,-7,2,-9]]],["RS",[[-4971,-2933,-31,-44,-31,-73,-44,-61,-48,-46,-64,-39,-19,-22,7,24,-10,15,26,-8,6,6,-8,1,21,3,17,20,5,-5,1,14,6,-5,11,5,9,14,0,28,6,-4,13,6,1,14,27,15,-2,40,10,-4,-1,6,4,-7,-6,-4,8,-4,3,21,-6,8,-6,-1,-1,-10,-25,-3,-1,-11,-13,5,3,12,-14,1,-8,7,2,5,-6,2,6,8,-6,-2,-1,6,1,-30,8,0,3,-9,9,3,-6,-14,1,6,-6,3,-10,-15,2,-25,-8,18,-1,-24,-13,-6,6,-16,-18,-5,0,-13,-31,-5,-10,-37,-20,-6,-2,-13,14,-8,-11,0,-3,-9,15,3,-10,0,7,6,7,-9,-10,-6,8,5,0,-12,-8,-1,-15,-17,-32,-76,-77,-63,-14,10,3,12,5,-5,3,8,-4,24,4,12,11,9,6,-6,13,32,6,-4,8,9,0,-8,13,-9,11,5,16,33,-10,21,7,18,-15,-7,4,0,-9,-13,10,-5,-23,-9,-13,-18,-31,7,-25,21,-11,30,-22,16,-13,-1,-35,28,-14,19,-25,2,-17,17,-6,-6,-17,7,-11,22,-23,21,-8,-3,-1,-9,-21,-13,-13,0,-1,29,-79,68,-26,2,-15,-20,-30,0,-12,10,18,8,12,12,5,16,17,6,32,30,21,35,17,4,13,28,29,20,-1,9,12,3,1,12,18,-7,3,9,-10,10,16,12,5,-5,7,9,4,-2,25,24,16,0,-4,8,14,1,13,24,13,-4,1,6,4,-4,4,10,6,-6,12,10,13,-4,11,20,9,-5,20,17,14,-6,7,3,3,-6,15,2,-1,7,13,4,8,-4,-2,-9,24,6,4,8,5,-14,2,6,10,-1,17,-11,25,6,6,-8,8,-2,5,6,-3,-4,7,-3,4,6,22,-11,-6,-2,12,-12,2,4,7,-5,17,4,6,-9,8,2,6,-9,5,2,14,-15,15,-5,46,-56,28,-7,10,3,9,-7,3,7,3,-6,34,3,7,-16,-10,1,-9,-13,-6,1,-3,-19,5,-6,-9,-9,7,1,-2,-6,-21,-13,13,-10,-7,9,16,6,24,-13]]],["SC",[[-4863,-2597,5,-20,9,-5,-20,-47,2,-7,8,-2,-5,-12,7,-11,-3,-12,13,-2,-2,-6,-12,-2,1,-9,8,-1,-3,-10,-6,0,19,5,6,-7,-14,-26,2,-7,-12,-8,0,-17,-16,-51,-53,-34,-42,-45,-24,13,-16,-6,7,-9,-13,10,21,13,2,6,-7,-1,9,9,-5,6,3,19,6,-1,9,13,10,-1,-7,16,-34,-3,-3,6,-3,-7,-9,7,-10,-3,-28,7,-46,56,-15,5,-14,15,-5,-2,-6,9,-8,-2,-6,9,-17,-4,-7,5,-2,-4,-12,12,6,2,-22,11,-4,-6,-7,3,3,4,-5,-6,-8,2,-6,8,-25,-6,-17,11,-10,1,-2,-6,-5,14,-4,-8,-24,-6,2,9,-8,4,-13,-4,1,-7,-34,3,5,7,-2,6,4,-2,-2,3,11,9,-9,30,12,39,14,-5,22,5,19,-14,35,5,14,-8,41,-3,32,-15,37,1,9,-13,18,10,-7,20,6,10,16,9,14,-5,0,5,4,-6,18,5,9,18,8,1,-2,5,25,-13,7,10,7,-5,1,5,5,-3,14,5,1,-5,3,5,38,-23,38,24,55,3]]],["SE",[[-3639,-1050,-46,-24,-48,-71,-19,-10,-29,3,-17,13,1,19,-9,3,-19,35,5,11,15,2,6,-7,18,7,-5,26,13,10,-10,33,-17,8,3,10,-6,5,4,12,-5,8,4,5,11,-2,10,-10,80,-34,7,-15,20,-13,9,0,7,-16,10,1,7,-9]]],["TO",[[-4836,-517,18,-9,29,0,5,-12,28,-9,8,-9,10,-71,-15,-70,-11,-17,-11,-5,10,-11,11,3,5,-5,-10,-12,9,0,46,-61,43,15,13,-11,-3,-26,-30,-13,-10,-19,0,-26,-8,-3,-8,-18,15,-1,16,-34,9,2,11,-9,2,-8,-11,-17,14,-7,14,-37,34,-1,3,-8,21,-1,9,10,0,-9,-13,-18,-38,-21,-7,-26,-12,-8,-7,-20,-15,-10,14,-23,39,-10,-22,-1,-6,-24,20,-3,-23,-14,5,-30,10,-15,10,1,-13,-10,-2,-37,19,3,-25,-7,-6,17,-3,-15,-30,0,-23,-16,-45,-16,-5,10,-15,9,1,-27,-6,-10,-14,16,-15,-1,-9,8,-11,-7,2,16,-29,-14,-7,16,-8,-19,-1,26,-13,7,-13,18,-12,-15,-10,6,-4,11,-12,-9,-11,-22,-2,-17,-54,30,-38,13,-1,16,16,28,-23,-15,-14,-31,-11,4,-3,17,-6,4,9,18,-7,23,5,32,-8,14,6,15,-6,1,-2,12,13,39,1,41,18,30,3,23,28,54,7,30,29,38,16,7,31,48,13,55,-18,13,-5,13,19,31,-2,31,19,15,34,10,3,17,14,15,13,-2,-5,20,13,6,-3,12,10,7,-6,18,12,4,4,9,-17,10,-8,12,-22,-2,-16,7,15,1,9,15,16,2]]],["PR",[[-4810,-2531,-11,-15,-11,-3,2,-8,-13,-7,-16,-34,-59,-2,-38,-24,-38,23,-3,-5,-1,5,-14,-5,-5,3,-1,-5,-7,5,-7,-10,-25,13,2,-5,-8,-2,-9,-17,-18,-5,-4,6,0,-5,-14,5,-16,-9,-6,-10,7,-20,-18,-10,-10,14,-36,-2,-32,15,-41,3,-14,8,-35,-5,-19,14,-27,-4,-9,4,-9,21,-11,7,2,18,-7,17,-7,-3,-12,9,-2,-6,-1,12,-10,-4,3,-4,-21,-2,-4,-10,-16,11,-3,14,19,29,-1,21,18,58,-8,24,24,18,12,49,24,12,13,39,64,38,26,-6,12,6,9,-7,25,2,3,-6,11,16,39,-15,45,0,12,-9,26,-4,15,-16,8,6,42,-5,26,5,7,-15,23,-12,11,-26,-6,-8,8,-19,-6,-15,27,-29,-2,-8,8,-9,8,-3,-12,-22,1,-11,73,0,8,-7,-8,-31,7,-4,10,11,9,-7,7,7,9,-16,-3,-7,16,-1,-7,-9]]],["SP",[[-5047,-1978,12,-9,33,-6,47,2,11,-7,18,2,-5,-14,6,-18,8,-3,10,16,7,-1,3,-23,7,-5,7,28,57,2,2,11,13,-12,13,11,8,-9,5,14,14,1,7,-7,17,9,3,-9,18,-12,-3,-28,14,-7,5,-13,-14,-24,9,-8,14,-45,34,6,16,-11,-1,-14,-10,-7,-7,-16,8,-17,-11,-7,12,-6,-12,-17,6,-11,25,-12,2,-12,-9,-4,15,-6,-3,-14,22,4,0,-6,23,10,2,-6,10,2,8,10,-11,5,13,6,-3,7,6,0,-1,-7,9,5,4,-5,7,6,7,-6,59,24,17,-20,13,-3,13,7,22,-11,-11,-15,-20,-6,-2,4,-30,-13,-10,-25,16,-14,-11,-2,-7,6,-15,-9,5,-4,-7,-6,-9,3,-4,-9,-20,-5,-1,-20,-50,6,-20,-7,-6,-15,-10,-5,-10,7,-2,-6,-42,-18,-17,-12,-2,-8,-78,-52,-12,-12,0,-12,-19,-14,7,9,-16,1,3,7,-9,16,-7,-7,-9,7,-10,-11,-7,4,8,31,-8,7,-73,0,-1,11,12,22,-8,3,-8,9,2,8,-27,29,6,15,-8,19,6,8,-11,26,-23,12,-8,15,-25,-5,-42,5,-8,-6,-15,16,-26,4,-12,9,-45,0,-39,15,-11,-16,-3,6,-25,-2,-9,7,-11,-6,-23,6,-18,-5,11,13,62,38,33,44,-5,13,13,4,10,15,-1,21,26,20,3,30,24,28,23,7,15,26,50,25],[-4533,-2372,10,-6,-6,-9,6,-3,-2,-7,-4,6,-17,0,13,19]]]];
 async function rGetRoute(pts,signal){
   const u=OSRM+pts.map(p=>p[1].toFixed(5)+','+p[0].toFixed(5)).join(';')+'?overview=false&steps=true&geometries=geojson';
   const r=await fetch(u,{signal});if(!r.ok)throw new Error('osrm');
@@ -2114,37 +2137,61 @@ function rSync(){
 }
 const cf=(t,p,ok)=>new Promise(res=>{const d=$('#cfdlg');$('#cfT').textContent=t;$('#cfP').textContent=p;$('#cfYes').textContent=ok;const end=v=>{d.close();res(v)};$('#cfYes').onclick=()=>end(true);$('#cfNo').onclick=()=>end(false);d.addEventListener('close',()=>res(false),{once:true});d.showModal();$('#cfNo').focus()});
 function rOpenView(){
-  if(!S.route.size){toast('Marque clientes com o botão Rota para montar a rota.');return}
   rSync();RT.prev=null;$('#main').hidden=true;document.querySelector('.main > header.top').hidden=true;$('#rview').hidden=false;document.body.classList.add('inrota');rRender('cur');
-  setTimeout(()=>{if(RT.map){RT.map.invalidateSize();rMapDraw('cur')}},60);if(innerWidth>900)$('#rBack').focus();
+  setTimeout(()=>{if(RT.map){RT.map.invalidateSize();rMapDraw('cur')}},60);$('#rBack').focus();
 }
 function rCloseView(){$('#rview').hidden=true;document.body.classList.remove('inrota');$('#main').hidden=false;document.querySelector('.main > header.top').hidden=false;$('#rMenu').hidden=true;render()}
+const RC_CIDADES=[['São Paulo',-23.55,-46.63,0],['Campinas',-22.91,-47.06,0],['Santos',-23.96,-46.33,0],['Sorocaba',-23.5,-47.46,0],['Ribeirão Preto',-21.18,-47.81,0],['São José do Rio Preto',-20.82,-49.38,0],['Bauru',-22.31,-49.06,0],['Piracicaba',-22.73,-47.65,1],['Marília',-22.21,-49.95,1],['Presidente Prudente',-22.12,-51.39,0],['Araraquara',-21.79,-48.18,1],['São Carlos',-22.02,-47.89,1],['Franca',-20.54,-47.4,1],['Taubaté',-23.03,-45.56,1],['Jundiaí',-23.19,-46.88,1],['Ourinhos',-22.98,-49.87,1],['Itapetininga',-23.59,-48.05,1],['Lins',-21.68,-49.74,1],['Araçatuba',-21.21,-50.43,1],['Registro',-24.49,-47.84,1],['São José dos Campos',-23.22,-45.89,0],['Jaú',-22.29,-48.56,1],['Assis',-22.66,-50.41,1],['Barretos',-20.56,-48.57,1],['Limeira',-22.56,-47.4,1],['Rio Claro',-22.41,-47.56,1],['Mogi Mirim',-22.43,-46.96,1],['Itu',-23.26,-47.3,1],['Tatuí',-23.35,-47.85,1],['Lençóis Paulista',-22.6,-48.8,1],['Fernandópolis',-20.28,-50.25,1],['Andradina',-20.9,-51.38,1],['Rio de Janeiro',-22.91,-43.17,0],['Belo Horizonte',-19.92,-43.94,0],['Brasília',-15.79,-47.88,0],['Goiânia',-16.68,-49.25,0],['Curitiba',-25.43,-49.27,0],['Florianópolis',-27.59,-48.55,0],['Porto Alegre',-30.03,-51.23,0],['Campo Grande',-20.47,-54.62,0],['Cuiabá',-15.6,-56.1,0],['Vitória',-20.32,-40.34,0],['Salvador',-12.97,-38.51,0],['Aracaju',-10.91,-37.07,0],['Maceió',-9.67,-35.74,0],['Recife',-8.05,-34.88,0],['João Pessoa',-7.12,-34.86,0],['Natal',-5.79,-35.21,0],['Fortaleza',-3.73,-38.53,0],['Teresina',-5.09,-42.8,0],['São Luís',-2.53,-44.3,0],['Belém',-1.46,-48.5,0],['Macapá',0.03,-51.07,0],['Manaus',-3.12,-60.02,0],['Boa Vista',2.82,-60.67,0],['Porto Velho',-8.76,-63.9,0],['Rio Branco',-9.97,-67.81,0],['Palmas',-10.18,-48.33,0],['Londrina',-23.31,-51.16,0],['Maringá',-23.42,-51.94,1],['Uberlândia',-18.92,-48.28,0],['Juiz de Fora',-21.76,-43.35,1],['Ponta Grossa',-25.09,-50.16,1],['Foz do Iguaçu',-25.55,-54.59,1],['Dourados',-22.22,-54.81,1],['Joinville',-26.3,-48.85,1],['Anápolis',-16.33,-48.95,1],['Feira de Santana',-12.27,-38.97,1],['Caruaru',-8.28,-35.97,1],['Imperatriz',-5.52,-47.48,1],['Santarém',-2.44,-54.71,1],['Cascavel',-24.96,-53.46,1],['Pelotas',-31.77,-52.34,1],['Caxias do Sul',-29.17,-51.18,1],['Ipatinga',-19.47,-42.54,1]];
 function rMapInit(){
   if(RT.map)return true;
   if(!LMok()){$('#rNoMap').hidden=false;return false}
-  RT.map=L.map('rmap',{zoomControl:true,attributionControl:false,zoomSnap:.5}).setView([-14.2,-51.9],4);
-  L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',{subdomains:'abcd',maxZoom:19}).addTo(RT.map);
-  L.control.attribution({prefix:false,position:'bottomright'}).addTo(RT.map).addAttribution('© OpenStreetMap © CARTO');
-  RT.layer=L.layerGroup().addTo(RT.map);return true;
+  const m=RT.map=L.map('rmap',{zoomControl:false,attributionControl:false,zoomSnap:.5,minZoom:3,maxBoundsViscosity:.5});
+  L.control.zoom({position:'topright',zoomInTitle:'Aproximar',zoomOutTitle:'Afastar'}).addTo(m);
+  m.fitBounds([[-33.5,-73.5],[5,-34.5]],{animate:false});
+  // base embutida (funciona sem internet): estados, siglas e cidades
+  const base=RT.base=L.layerGroup().addTo(m),ctr={};
+  BR_ST.forEach(([uf,rings])=>{let big=null,bw=0;rings.forEach(fl=>{let x=0,y=0;const ll=[];for(let i=0;i<fl.length;i+=2){x+=fl[i];y+=fl[i+1];ll.push([y/100,x/100])}
+    L.polygon(ll,{stroke:true,color:'#d6c9b8',weight:1,fillColor:'#faf6ee',fillOpacity:1,interactive:false,smoothFactor:.6}).addTo(base);
+    const w=ll.length;if(w>bw){bw=w;big=ll}});
+    if(big){const la=big.map(p=>p[0]),lo=big.map(p=>p[1]);L.marker([(Math.min(...la)+Math.max(...la))/2,(Math.min(...lo)+Math.max(...lo))/2],{interactive:false,keyboard:false,icon:L.divIcon({className:'',iconSize:[0,0]})}).bindTooltip(uf,{permanent:true,direction:'center',className:'rst'}).addTo(base)}});
+  for(let v=-74;v<=-34;v+=2)L.polyline([[-34,v],[6,v]],{color:'#d9cdbd',weight:1,opacity:.45,interactive:false}).addTo(base);
+  for(let v=-34;v<=6;v+=2)L.polyline([[v,-74],[v,-34]],{color:'#d9cdbd',weight:1,opacity:.45,interactive:false}).addTo(base);
+  RT.city={};
+  const ct=(k,g,cls)=>{const mk=L.circleMarker(g,{radius:cls?2.5:3.5,color:'#fff',weight:1.5,fillColor:cls?'#b3a596':'#8c7d71',fillOpacity:1,interactive:false}).bindTooltip(k.split('|')[0],{permanent:true,direction:'right',offset:[5,0],className:'rcity'+(cls?' rc2':'')}).addTo(base);RT.city[k]=mk};
+  RC_CIDADES.forEach(([n,la,lo,t])=>{if(!GEO[n+'|']&&!Object.keys(GEO).some(g=>g.split('|')[0]===n))ct(n+'|',[la,lo],t)});
+  Object.entries(GEO).forEach(([k,g])=>ct(k,g,1));
+  const zc=()=>{const z=m.getZoom(),e=$('#rmap');e.classList.toggle('zs',z<6);e.classList.toggle('zm',z<8)};m.on('zoomend',zc);zc();
+  // mapa de ruas real (quando a rede permite); ao carregar o primeiro tile, a base embutida sai
+  const tl=L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',{subdomains:'abcd',maxZoom:19});
+  tl.once('tileload',()=>{RT.tiles=true;m.removeLayer(base);$('#rmap').classList.add('real');rMapDraw()});
+  tl.addTo(m);
+  L.control.attribution({prefix:false,position:'bottomright'}).addTo(m).addAttribution('© OpenStreetMap © CARTO © IBGE');
+  RT.layer=L.layerGroup().addTo(m);return true;
 }
-const rFitPad={paddingTopLeft:[60,60],paddingBottomRight:[60,60],maxZoom:14,animate:false};
-function rFit(){if(!RT.map)return;const ll=rPts();if(ll.length>1)RT.map.fitBounds(ll,rFitPad);else if(ll.length)RT.map.setView(ll[0],13,{animate:false})}
+const rFitPad={paddingTopLeft:[70,70],paddingBottomRight:[70,70],maxZoom:12,animate:false};
+function rFit(){if(!RT.map)return;const ll=rPts();if(ll.length>1)RT.map.fitBounds(ll,rFitPad);else if(ll.length)RT.map.setView(ll[0],11,{animate:false})}
 function rFitCur(){
-  if(!RT.map)return;const it=rItems(),nx=it.findIndex(x=>!RT.done.has(x.id));
-  if(nx>0){const a=rPt(it[nx-1]),b=rPt(it[nx]);if(a&&b){RT.map.fitBounds([a,b],rFitPad);return}}
+  if(!RT.map)return;const it=rItems(),i=rCur();
+  if(i>0){const a=rPt(it[i-1]),b=rPt(it[i]);if(a&&b){RT.map.fitBounds([a,b],rFitPad);return}}
   rFit();
 }
+const rShort=n=>{const t=n.toLowerCase().replace(/(^|\s)\S/g,c=>c.toUpperCase());return t.length>26?t.slice(0,25)+'…':t};
+function rSelId(){const it=rItems(),nx=it.find(x=>!RT.done.has(x.id));return RT.sel&&it.some(x=>x.id===RT.sel&&!RT.done.has(x.id))?RT.sel:(nx?nx.id:null)}
+function rCur(){const id=rSelId();return id==null?-1:rItems().findIndex(x=>x.id===id)}
 function rMapDraw(fit){
   if(!rMapInit())return;
   RT.layer.clearLayers();
-  const it=rItems(),legs=rLegs(),nx=it.findIndex(x=>!RT.done.has(x.id)),est=!RT.route;
-  const seg=(lg,o)=>L.polyline(lg.geo,Object.assign({lineJoin:'round',lineCap:'round',dashArray:est?'2 9':null},o)).addTo(RT.layer);
-  legs.forEach((lg,j)=>{if(RT.done.has(it[j+1].id))seg(lg,{color:'#a8a29e',weight:4,opacity:.85})});
-  legs.forEach((lg,j)=>{if(!RT.done.has(it[j+1].id)&&j+1!==nx)seg(lg,{color:'#dc2626',weight:4,opacity:.5})});
-  if(nx>0&&legs[nx-1])seg(legs[nx-1],{color:'#dc2626',weight:6,opacity:.95});
-  it.forEach((x,i)=>{const pt=rPt(x);if(!pt)return;const dn=RT.done.has(x.id);
-    const m=L.marker(pt,{icon:L.divIcon({className:'',html:`<div class="rpin${dn?' ok':''}${i===nx?' cur':''}${RT.sel===x.id?' sel':''}">${dn?'<i class="ph ph-check" aria-hidden="true"></i>':i+1}</div>`,iconSize:[30,30],iconAnchor:[15,15]}),title:`${i+1}. ${x.n}`,keyboard:false,zIndexOffset:i===nx?1000:0});
-    m.on('click',()=>{RT.sel=x.id;rRender('keep');const li=$('#rview').querySelector(`.rs[data-id="${x.id}"]`);if(li)li.scrollIntoView({block:'nearest'})});m.addTo(RT.layer)});
+  const it=rItems(),legs=rLegs(),nx=it.findIndex(x=>!RT.done.has(x.id)),cu=rCur();
+  const stopCity=new Set(it.map(x=>x.city+'|'+x.uf));
+  Object.entries(RT.city||{}).forEach(([k,mk])=>{const on=!stopCity.has(k);mk.setStyle({opacity:on?1:0,fillOpacity:on?1:0});const t=mk.getTooltip();if(t&&t.getElement)t.getElement()&&(t.getElement().style.visibility=on?'':'hidden')});
+  const seg=(lg,w,c,o)=>{L.polyline(lg.geo,{color:'#fff',weight:w+4,opacity:.95,lineJoin:'round',lineCap:'round',interactive:false}).addTo(RT.layer);L.polyline(lg.geo,{color:c,weight:w,opacity:o,lineJoin:'round',lineCap:'round',interactive:false}).addTo(RT.layer)};
+  legs.forEach((lg,j)=>{if(RT.done.has(it[j+1].id))seg(lg,4,'#a8a29e',1)});
+  legs.forEach((lg,j)=>{if(!RT.done.has(it[j+1].id)&&j+1!==cu)seg(lg,4,'#dc2626',.7)});
+  if(cu>0&&legs[cu-1])seg(legs[cu-1],6,'#dc2626',1);
+  it.forEach((x,i)=>{const pt=rPt(x);if(!pt)return;const dn=RT.done.has(x.id),on=i===cu;
+    const m=L.marker(pt,{icon:L.divIcon({className:'',html:`<div class="rpin${dn?' ok':''}${on?' sel':i===nx?' cur':''}">${dn?'<i class="ph ph-check" aria-hidden="true"></i>':i+1}</div>`,iconSize:[28,28],iconAnchor:[14,14]}),title:`${i+1}. ${x.n}`,keyboard:false,zIndexOffset:on?1000:i===nx?500:0});
+    if(on)m.bindTooltip(rShort(x.n),{permanent:true,direction:'right',offset:[16,0],className:'rlbl'});
+    m.on('click',()=>{if(!dn)RT.sel=x.id;rRender('keep');const li=$('#rview').querySelector(`.rs[data-id="${x.id}"]`);if(li)li.scrollIntoView({block:'nearest'})});m.addTo(RT.layer)});
   if(fit==='all')rFit();else if(fit==='cur')rFitCur();
 }
 const rNavUrl=x=>'https://www.google.com/maps/dir/?api=1&travelmode=driving&destination='+encodeURIComponent(`${x.n} ${x.city} ${x.uf}`);
@@ -2162,28 +2209,19 @@ function rRender(fit){
   $('#rOpt').disabled=mv<2||!!RT.prev;$('#rGm').hidden=!n;
   $('#rGm').href='https://www.google.com/maps/dir/'+it.map(x=>encodeURIComponent(`${x.n} ${x.city} ${x.uf}`)).join('/');
   $('#rAc').querySelectorAll('[data-ra="clr"]').forEach(b=>b.disabled=!n);
-  // chip de estado do cálculo
+  $('#rMenu').querySelectorAll('[data-ra="clr"]').forEach(b=>b.disabled=!n);
   const c=$('#rCalc');c.hidden=!(n>1&&(RT.st==='load'||RT.st==='est'));
   if(RT.st==='load'){c.className='rcalc load';c.disabled=true;c.innerHTML='<i class="ph ph-loader" aria-hidden="true"></i>Calculando rota…'}
-  else if(RT.st==='est'){c.className='rcalc est';c.disabled=false;c.innerHTML='<i class="ph ph-circle-alert" aria-hidden="true"></i>Estimativa em linha reta. Tentar de novo'}
-  // próxima parada
-  const hero=$('#rNext'),mob=$('#rMob');
-  if(!n){hero.innerHTML='<div class="rempty"><i class="ph ph-route" aria-hidden="true"></i><strong>Nenhuma parada na rota</strong><span>Volte à lista e use o botão Rota nos clientes que quer visitar.</span><button type="button" class="btn" id="rBack2"><i class="ph ph-arrow-left" aria-hidden="true"></i>Voltar à lista</button></div>';mob.innerHTML='';mob.hidden=true}
-  else if(!nx){hero.innerHTML=`<div class="rfin" role="status"><i class="ph ph-flag-check" aria-hidden="true"></i><h3>Rota concluída</h3><p>${n} ${n===1?'visita registrada':'visitas registradas'}${n>1?`, ${est?'cerca de ':''}${fmtKm(total.km)} e ${fmtMin(total.min)} de deslocamento`:''}.</p><button type="button" class="btn go" data-ra="end"><i class="ph ph-flag-check" aria-hidden="true"></i>Encerrar rota</button></div>`;
+  else if(RT.st==='est'){c.className='rcalc est';c.disabled=false;c.innerHTML='<i class="ph ph-circle-alert" aria-hidden="true"></i>Trajeto estimado. Tentar ruas reais'}
+  const top=$('#rNext'),mob=$('#rMob'),selId=rSelId(),sx=it.find(x=>x.id===selId);
+  if(!n){top.innerHTML='<div class="rempty"><i class="ph ph-route" aria-hidden="true"></i><strong>Nenhuma parada na rota</strong><span>Marque clientes com o botão Rota na lista, ou veja como funciona com um exemplo.</span><button type="button" class="btn go" id="rEx"><i class="ph ph-sparkles" aria-hidden="true"></i>Montar rota de exemplo</button><button type="button" class="btn" id="rBack2"><i class="ph ph-arrow-left" aria-hidden="true"></i>Voltar à lista</button></div>';mob.innerHTML='';mob.hidden=true}
+  else if(!nx){top.innerHTML=`<div class="rfin" role="status"><i class="ph ph-flag-check" aria-hidden="true"></i><h3>Rota concluída</h3><p>${n} ${n===1?'visita':'visitas'}${n>1?`, ${est?'cerca de ':''}${fmtKm(total.km)} e ${fmtMin(total.min)} de deslocamento`:''}.</p></div>`;
     mob.hidden=false;mob.innerHTML='<button type="button" class="btn go" data-ra="end"><i class="ph ph-flag-check" aria-hidden="true"></i>Encerrar rota</button>'}
-  else{
-    const l=lgOf(nx),i=it.indexOf(nx);
-    hero.innerHTML=`<article class="rnx" aria-label="Próxima parada"><div class="t"><span class="n">${i+1}</span><div style="min-width:0"><div class="nm">${esc(nx.n)}</div><div class="ad">${esc(rAddr(nx))}</div></div><button type="button" class="rx" data-rm="${nx.id}" aria-label="Remover da rota"><i class="ph ph-x" aria-hidden="true"></i></button></div>
-    <div class="mt"><span class="pill">Próxima parada</span>${l?`<span>${est?'cerca de ':''}<b>${fmtKm(l.km)}</b>, <b>${fmtMin(l.min)}</b> desde a anterior</span>`:'<span>Início da rota</span>'}</div>
-    <div class="acts"><span class="pa"><button type="button" class="btn ok" data-ci="${nx.id}"><i class="ph ph-map-pin" aria-hidden="true"></i>Check-in</button><a class="btn" href="${rNavUrl(nx)}" target="_blank" rel="noopener"><i class="ph ph-navigation" aria-hidden="true"></i>Navegar</a></span><button type="button" class="btn ter" data-en="${nx.id}"><i class="ph ph-sparkles" aria-hidden="true"></i>Enriquecer</button></div></article>`;
-    mob.hidden=false;mob.innerHTML=`<button type="button" class="btn ok" data-ci="${nx.id}"><i class="ph ph-map-pin" aria-hidden="true"></i>Check-in</button><a class="btn" href="${rNavUrl(nx)}" target="_blank" rel="noopener"><i class="ph ph-navigation" aria-hidden="true"></i>Navegar</a>`}
-  // próximas paradas
-  const up=pend.slice(1);$('#rUp').hidden=!up.length;$('#rUpT').textContent=`A seguir (${up.length})`;
-  $('#rList').innerHTML=up.map(x=>{const i=it.indexOf(x),l=lgOf(x);
-    return `<li class="rs${RT.sel===x.id?' sel':''}" data-id="${x.id}"><button type="button" class="grip" aria-label="Reordenar ${esc(x.n)}. Segure e arraste, ou use Alt com as setas." aria-keyshortcuts="Alt+ArrowUp Alt+ArrowDown"><i class="ph ph-grip-vertical" aria-hidden="true"></i></button><span class="n">${i+1}</span><div style="min-width:0"><div class="nm" title="${esc(x.n)}">${esc(x.n)}</div><div class="ad" title="${esc(rAddr(x))}">${esc(rAddr(x))}</div></div><span class="lg">${l?`<b>${fmtKm(l.km)}</b><span>${fmtMin(l.min)}</span>`:''}</span><button type="button" class="fi" data-first="${x.id}" aria-label="Visitar a seguir" title="Visitar a seguir"><i class="ph ph-chevron-up" aria-hidden="true"></i></button><button type="button" class="x" data-rm="${x.id}" aria-label="Remover da rota"><i class="ph ph-x" aria-hidden="true"></i></button></li>`}).join('');
+  else{top.innerHTML='';mob.hidden=false;mob.innerHTML=`<button type="button" class="btn ok" data-ci="${sx.id}"><i class="ph ph-map-pin" aria-hidden="true"></i>Check-in</button><a class="btn" href="${rNavUrl(sx)}" target="_blank" rel="noopener"><i class="ph ph-navigation" aria-hidden="true"></i>Navegar</a>`}
+  $('#rList').innerHTML=pend.map(x=>{const i=it.indexOf(x),l=lgOf(x),open=x.id===selId;
+    return `<li class="rs${open?' open':''}" data-id="${x.id}"><div class="rr"><button type="button" class="grip" aria-label="Reordenar ${esc(x.n)}. Arraste, ou use Alt com as setas." aria-keyshortcuts="Alt+ArrowUp Alt+ArrowDown"><i class="ph ph-grip-vertical" aria-hidden="true"></i></button><span class="n">${i+1}</span><div style="min-width:0"><div class="nmr"><span class="nm" title="${esc(x.n)}">${esc(x.n)}</span>${x===nx&&pend.length>1?'<span class="nxp">Próxima</span>':''}</div><div class="ad">${esc(rAddr(x))}</div></div><span class="lg">${l?`<b>${fmtKm(l.km)}</b><span>${fmtMin(l.min)}</span>`:''}</span></div>${open?`<div class="acts"><span class="pa"><button type="button" class="btn ok" data-ci="${x.id}"><i class="ph ph-map-pin" aria-hidden="true"></i>Check-in</button><a class="btn" href="${rNavUrl(x)}" target="_blank" rel="noopener"><i class="ph ph-navigation" aria-hidden="true"></i>Navegar</a></span><button type="button" class="btn ter ic" data-en="${x.id}" aria-label="Enriquecer" title="Enriquecer"><i class="ph ph-sparkles" aria-hidden="true"></i></button><button type="button" class="rx" data-rm="${x.id}" aria-label="Remover da rota"><i class="ph ph-x" aria-hidden="true"></i></button></div>`:''}</li>`}).join('');
   const dl=it.filter(x=>RT.done.has(x.id));$('#rDn').hidden=!dl.length;$('#rDnT').textContent=`Concluídas (${dl.length})`;
-  $('#rDnL').innerHTML=dl.map(x=>{const i=it.indexOf(x);return `<li class="rs done${RT.sel===x.id?' sel':''}" style="grid-template-columns:auto minmax(0,1fr) auto" data-id="${x.id}"><span class="n"><i class="ph ph-check" aria-hidden="true"></i></span><div style="min-width:0"><div class="nm" title="${esc(x.n)}">${esc(x.n)}</div><div class="ad">${esc(rAddr(x))}</div></div><button type="button" class="un" data-un="${x.id}">Desfazer</button></li>`}).join('');
-  // prévia de otimização
+  $('#rDnL').innerHTML=dl.map(x=>`<li class="rs done" data-id="${x.id}"><div class="rr"><span class="n"><i class="ph ph-check" aria-hidden="true"></i></span><div style="min-width:0"><div class="nmr"><span class="nm" title="${esc(x.n)}">${esc(x.n)}</span></div><div class="ad">${esc(rAddr(x))}</div></div><button type="button" class="un" data-un="${x.id}">Desfazer</button></div></li>`).join('');
   const ob=$('#rOptBar'),pv=RT.prev;ob.hidden=!pv;$('#rScroll').toggleAttribute('inert',!!pv);$('#rMob').toggleAttribute('inert',!!pv);
   if(pv){
     if(RT.st==='load'){$('#rOptT').textContent='Calculando a melhor ordem…';$('#rOptOk').disabled=true}
@@ -2213,16 +2251,22 @@ function rRender(fit){
     if(b=t.closest('[data-ci]')){ci(+b.dataset.ci);return}
     if(b=t.closest('[data-un]')){RT.done.delete(+b.dataset.un);rRender('cur');return}
     if(b=t.closest('[data-en]')){toast('Enriquecimento solicitado para '+ALL.find(a=>a.id===+b.dataset.en).n.toLowerCase());return}
-    if(b=t.closest('[data-first]')){const id=+b.dataset.first;setPend([id,...pendIds().filter(i=>i!==id)]);RT.sel=null;rRender('cur');return}
     if(b=t.closest('[data-rm]')){const id=+b.dataset.rm;S.route.delete(id);RT.sel=null;rRender('keep');render();return}
     if(b=t.closest('[data-ra]')){$('#rMenu').hidden=true;$('#rMore').setAttribute('aria-expanded','false');rAct(b.dataset.ra);return}
     if(t.closest('#rBack2')){rCloseView();return}
-    const li=t.closest('.rs');if(li&&!t.closest('button')){RT.sel=+li.dataset.id;rRender('keep');const pt=RT.map&&rPt(ALL.find(a=>a.id===RT.sel));if(pt)RT.map.setView(pt,Math.max(RT.map.getZoom(),13))}
+    if(t.closest('#rEx')){rExample();return}
+    const li=t.closest('.rs');if(li&&!li.classList.contains('done')&&!t.closest('button,a')){RT.sel=+li.dataset.id;rRender('keep');const pt=RT.map&&rPt(ALL.find(a=>a.id===RT.sel));if(pt)RT.map.setView(pt,Math.max(RT.map.getZoom(),9))}
   });
   $('#rMore').onclick=e=>{e.stopPropagation();const m=$('#rMenu');m.hidden=!m.hidden;$('#rMore').setAttribute('aria-expanded',String(!m.hidden));if(!m.hidden)m.querySelector('button').focus()};
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#rMenu').hidden){$('#rMenu').hidden=true;$('#rMore').setAttribute('aria-expanded','false');$('#rMore').focus()}});
   $('#rBack').onclick=rCloseView;
   $('#rAll').onclick=()=>rFit();
+  $('#rTog').onclick=()=>{const c=$('#rBody').classList.toggle('col');const b=$('#rTog');b.setAttribute('aria-expanded',String(!c));b.setAttribute('aria-label',c?'Mostrar a lista':'Recolher a lista');b.innerHTML=`<i class="ph ph-panel-left-${c?'open':'close'}" aria-hidden="true"></i>`;setTimeout(()=>{RT.map&&RT.map.invalidateSize()},50)};
+  function rExample(){
+    const ref=GEO['Botucatu|SP'];
+    const c=ALL.map(x=>({x,p:rPt(x)})).filter(a=>a.p).map(a=>({...a,d:rKm(ref,a.p)})).sort((a,b)=>a.d-b.d).filter(a=>a.d<260).slice(0,6);
+    c.forEach(a=>S.route.add(a.x.id));rRender('all');render();toast('Rota de exemplo montada com clientes da região de Botucatu');
+  }
   $('#rCalc').onclick=()=>{if(RT.st==='est'){RT.key='';rRender('keep')}};
   async function rAct(a){
     if(a==='save'){try{localStorage.setItem('farol-rota',JSON.stringify(RT.order))}catch(_){}toast('Rota salva');return}
@@ -2262,7 +2306,7 @@ function rRender(fit){
   });
   const endDrag=()=>{
     if(!dg)return;const li=dg.li;li.style.transform='';li.classList.remove('drag');dg=null;
-    const nx=pendIds()[0];setPend([nx,...[...L_.children].map(c=>+c.dataset.id)]);rRender('keep');
+    setPend([...L_.children].map(c=>+c.dataset.id));rRender('keep');
   };
   L_.addEventListener('pointerup',endDrag);L_.addEventListener('pointercancel',endDrag);
   L_.addEventListener('keydown',e=>{
