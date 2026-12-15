@@ -86,16 +86,16 @@ button{cursor:pointer;touch-action:manipulation}
 :root{--ease-side:cubic-bezier(.32,.72,0,1);--t-side:.34s}
 .side{transition:width var(--t-side) var(--ease-side),transform var(--t-side) var(--ease-side),box-shadow var(--t-side) var(--ease-side),visibility 0s}
 .side.off{transition:width var(--t-side) var(--ease-side),transform var(--t-side) var(--ease-side),box-shadow var(--t-side) var(--ease-side),visibility 0s var(--t-side)}
-.brand{display:block;position:relative;padding:0;transition:height var(--t-side) var(--ease-side)}
+.brand{display:block;position:relative;padding:0;transition:height var(--t-side) var(--ease-side),margin var(--t-side) var(--ease-side)}
 .brand svg{position:absolute;left:20px;top:16px;transition:left var(--t-side) var(--ease-side),top var(--t-side) var(--ease-side)}
 .brand>span{position:absolute;left:48px;top:16px;height:32px;display:flex;align-items:center;white-space:nowrap;opacity:1;transition:opacity .2s ease .12s}
 .brand .sbtn{position:absolute;right:12px;top:16px;margin:0;transition:right var(--t-side) var(--ease-side),top var(--t-side) var(--ease-side)}
-.side.rail .brand{height:108px}
-.side.rail .brand svg{left:14px;top:18px}
+.side.rail .brand{height:96px;margin-bottom:4px}
+.side.rail .brand svg{left:14px;top:14px}
 .side.rail .brand>span{opacity:0;pointer-events:none;transition:opacity .1s ease}
-.side.rail .brand .sbtn{right:8px;top:66px}
+.side.rail .brand .sbtn{right:8px;top:58px}
 .sec{height:29px;border-top:1px solid transparent;white-space:nowrap;overflow:hidden;transition:height var(--t-side) var(--ease-side),padding var(--t-side) var(--ease-side),margin var(--t-side) var(--ease-side),border-color var(--t-side) ease,font-size var(--t-side) var(--ease-side),line-height var(--t-side) var(--ease-side)}
-.side.rail .sec{height:1px;font-size:0;line-height:0;padding:0;margin:8px 12px;border-top-color:var(--side-rule)}
+.side.rail .sec{height:1px;font-size:0;line-height:0;padding:0;margin:6px 12px;border-top-color:var(--side-rule)}
 .nav a,.nav button{position:relative;justify-content:flex-start;transition:width var(--t-side) var(--ease-side),margin var(--t-side) var(--ease-side),padding var(--t-side) var(--ease-side),border-radius var(--t-side) var(--ease-side),background-color .15s}
 .side.rail .nav a,.side.rail .nav button{width:calc(100% - 14px);margin:1px 7px;padding:8px 0 8px 8.5px;border-radius:12px}
 .nav .lb{opacity:1;transition:opacity .22s ease .12s}
