@@ -372,12 +372,13 @@ html.no-icons .cd-ib[data-fb]::after{content:attr(data-fb)}
 .cd-it{width:100%;min-width:0;border-collapse:collapse;font-size:12px;table-layout:fixed}
 .cd-it thead,.cd-it thead tr,.cd-it tbody tr,.cd-it tbody tr:hover,.cd-it tbody tr:nth-child(even){background:none}
 .cd-it td,.cd-it th{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.cd-it th:nth-child(1){width:72px}.cd-it th:nth-child(3){width:84px}.cd-it th:nth-child(4){width:110px}
+.cd-it th:nth-child(1){width:72px}.cd-it th:nth-child(3){width:84px}.cd-it th:nth-child(4){width:116px}.cd-it th:nth-child(5){width:110px}
 .cd-it tbody tr:first-child td{padding-top:8px}
 .cd-it td,.cd-it tbody tr{border:0}
 .cd-it th{text-align:left;font-size:10px;letter-spacing:.07em;text-transform:uppercase;color:var(--mute);font-weight:600;padding:8px 10px 6px 0;border-bottom:1px solid var(--line);background:none;position:static;box-shadow:none}
 .cd-it td{padding:4px 10px 4px 0;color:var(--ink);font-size:12.5px;font-weight:500;line-height:1.4}
 .cd-it th:nth-child(3),.cd-it td:nth-child(3){text-align:left}
+.cd-it td.un{color:var(--ink-2);font-weight:400;font-size:12px}
 .cd-it td.r:nth-child(3){color:var(--mute);font-weight:400;font-size:12px}
 .cd-it .r{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.cd-it th.r{padding-right:10px}.cd-it th.r:last-child{padding-right:0}.cd-it td.r:last-child{padding-right:0;color:var(--ink);font-weight:700;font-size:13px}
 .cd-it .cod{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;color:var(--mute);font-size:11px;font-weight:400}
@@ -1360,7 +1361,7 @@ const barPath=(x,y,w,h,r)=>{r=Math.min(r,w/2,h);return `M${x} ${y+h}V${y+r}Q${x}
 function mkItems(seed,total,k){const r=rngf(seed),pk=[];while(pk.length<k){const q=PRODS[Math.floor(r()*PRODS.length)];if(!pk.includes(q))pk.push(q)}
   const w=pk.map(()=>.3+r()),sw=w.reduce((a,b)=>a+b,0);let left=total;
   return pk.map((nm,i)=>{const v=i===k-1?left:Math.round(total*w[i]/sw);left-=v;const price=12+Math.floor(r()*220);return {cod:String(100000+Math.floor(r()*9999)),nm,q:Math.max(1,Math.round(v/price)),v}})}
-const itemsTbl=its=>`<table class="cd-it"><thead><tr><th scope="col">Cód.</th><th scope="col">Produto</th><th scope="col" class="r">Qtd</th><th scope="col" class="r">Vlr. líq. total</th></tr></thead><tbody>${its.map(i=>`<tr><td class="cod">${i.cod}</td><td>${esc(i.nm)}</td><td class="r">${i.q} un</td><td class="r">${brl(i.v)}</td></tr>`).join('')}</tbody></table>`;
+const itemsTbl=its=>`<table class="cd-it"><thead><tr><th scope="col">Cód.</th><th scope="col">Produto</th><th scope="col" class="r">Qtd</th><th scope="col" class="r">Vlr. unit. líq.</th><th scope="col" class="r">Vlr. líq. total</th></tr></thead><tbody>${its.map(i=>`<tr><td class="cod">${i.cod}</td><td>${esc(i.nm)}</td><td class="r">${i.q} un</td><td class="r un">${i.q?brl2(i.v/i.q):'—'}</td><td class="r">${brl(i.v)}</td></tr>`).join('')}</tbody></table>`;
 const fkm=v=>v>=1000?'R$ '+(v/1000).toLocaleString('pt-BR',{maximumFractionDigits:1})+' mil':'R$ '+Math.round(v);
 const fk=v=>v>=1000?'R$ '+(v/1000).toLocaleString('pt-BR',{maximumFractionDigits:1})+'k':'R$ '+Math.round(v);
 function cdData(x){
