@@ -528,9 +528,9 @@ html.no-icons .cd-dh>.ph,html.no-icons .cd-oh>.ph{display:block;visibility:hidde
 .pros td:nth-child(7),.pros th:nth-child(7){text-align:right}.pros td:nth-child(1){width:58%}
 .pros th:nth-child(n+3):nth-child(-n+6),.pros td:nth-child(n+3):nth-child(-n+6){display:none}
 .pill.on{background:var(--red);border-color:var(--red);color:var(--on-accent)}
-.shw{display:flex;align-items:center;flex-wrap:wrap;gap:var(--s-2) var(--s-4);min-height:48px;padding:var(--s-2) var(--s-4);border-bottom:1px solid var(--line);background:var(--paper);font-size:12px}
-.shw .shl{display:flex;align-items:baseline;gap:8px;color:var(--mute)}.shw .shl span{font-style:italic}.shw .shl strong{color:var(--ink);font-size:13px}
-.shw .shc{display:flex;align-items:center;flex-wrap:wrap;gap:var(--s-2)}
+#show{margin-left:auto;font-size:12px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+#show span{color:var(--mute);font-style:italic}
+#show strong{display:inline-block}
 .act{display:flex;align-items:center;flex-wrap:wrap;gap:var(--s-2);padding:var(--s-3) var(--s-4);border-bottom:1px solid var(--line);font-size:12px}
 .act[hidden]{display:none}
 .act .lbl{color:var(--mute);margin-right:2px}
@@ -1058,8 +1058,9 @@ th .ar .ph,th button .ph{font-size:14px;vertical-align:-.2em}
           <span id="opL" class="lbl" hidden>Mostrar só:</span><div class="pills" id="opF" role="group" aria-labelledby="opL" hidden></div>
           <span id="rfL" class="lbl" hidden>Refinar:</span><div class="pills" id="rf" role="group" aria-labelledby="rfL" hidden></div>
           <label class="sortwrap" for="sortSel"><span class="sortlbl">Ordenar por</span> <select id="sortSel" name="ordem" class="btn"><option value="">Padrão</option><option value="n:1">Empresa (A–Z)</option><option value="why:-1">Mais parado</option><option value="last:-1">Última compra</option><option value="v:-1">Maior compra 180d</option></select></label>
+          <div class="show" id="show" aria-live="polite" aria-atomic="true"></div>
         </div>
-        <div class="shw" id="show" aria-live="polite"></div>
+        <div class="act" id="act" role="group" aria-label="Filtros ativos" hidden></div>
         <h2 class="sr-only">Clientes</h2>
         <div class="tw">
           <table>
@@ -1195,7 +1196,9 @@ $('#nav2').innerHTML = NAV2.map(([i,t])=>link(i,t)).join('') + '<div class="ver"
 document.querySelectorAll('.side [data-nav]').forEach(a=>a.addEventListener('click',()=>{toast('Esta é uma réplica: só a tela Oportunidades está ativa.');if(mq.matches&&sideOpen)setSide(false,true)}));
 
 /* ---------- filtros ---------- */
-const OPG={p:['Priorizar','Retomada provável'],a:['Acompanhar','Reativar'],c:['Comprou recentemente']};
+const OPG={p:['Priorizar','Retomada provável'],a:['Acompanhar','Reativar'],c:['Comprou recentemente'],p1:['Priorizar'],p2:['Retomada provável'],a1:['Acompanhar'],a2:['Reativar']};
+const OPL={p:['flag','Priorizar / Retomada provável'],a:['eye','Acompanhar / Reativar'],c:['check','Comprou recente'],p1:['flag','Priorizar'],p2:['flag','Retomada provável'],a1:['eye','Acompanhar'],a2:['eye','Reativar']};
+const OPS={todos:['p','a','c'],ativos:['p1','a1','c'],inativos:['p2','a2','c']};
 function filtered(){
   const q=norm(S.q.trim());
   let r=ALL.filter(x=>{
@@ -1297,7 +1300,8 @@ function draw(){
   $('#sitL').hidden=pr;$('#sit').hidden=pr;$('#opL').hidden=!ca;$('#opF').hidden=!ca;$('#rfL').hidden=!pr;$('#rf').hidden=!pr;
   const ina=S.sit==='inativos';$('#tpL').hidden=!ina||pr;$('#tp').hidden=!ina||pr;
   $('#tp').innerHTML=[[null,'Todos'],['Quente','Quente'],['Morno','Morno'],['Frio','Frio']].map(([k,l])=>`<button type="button" class="pill ${S.temp===k?'on':''}" aria-pressed="${S.temp===k}" data-tp="${k||''}">${l}</button>`).join('');
-  $('#opF').innerHTML=[['p','flag','Priorizar / Retomada provável'],['a','eye','Acompanhar / Reativar'],['c','check','Comprou recente']].map(([k,i,l])=>`<button type="button" class="pill ${S.opp===k?'on':''}" aria-pressed="${S.opp===k}" data-op="${k}"><i class="ph ph-${i}" aria-hidden="true"></i>${l}</button>`).join('');
+  if(S.opp&&!OPS[S.sit].includes(S.opp))S.opp=null;
+  $('#opF').innerHTML=OPS[S.sit].map(k=>`<button type="button" class="pill ${S.opp===k?'on':''}" aria-pressed="${S.opp===k}" data-op="${k}"><i class="ph ph-${OPL[k][0]}" aria-hidden="true"></i>${OPL[k][1]}</button>`).join('');
   $('#rf').innerHTML=`<button type="button" class="pill ${S.conc?'on':''}" aria-pressed="${S.conc}" data-cc="1">Só quem compra da concorrência</button>`;
   $('#tbl').classList.toggle('pros',pr);
   $('#tbl').classList.toggle('shortwhy',S.tab!=='hoje');
@@ -1311,12 +1315,12 @@ function draw(){
   if(S.cons)fl.push(['cons','Consultor',CONSULTORES[S.cons]]);
   if(S.sit!=='todos')fl.push(['sit','Situação',S.sit==='ativos'?'Ativos':'Inativos']);
   if(S.temp&&S.sit==='inativos')fl.push(['temp','Temperatura',S.temp]);
-  if(S.opp)fl.push(['opp','Mostrar só',{p:'Priorizar / Retomada provável',a:'Acompanhar / Reativar',c:'Comprou recente'}[S.opp]]);
+  if(S.opp)fl.push(['opp','Mostrar só',OPL[S.opp][1]]);
   if(S.conc)fl.push(['conc','Refinar','Compra da concorrência']);
   if(S.grp)fl.push(['grp','Grupo econômico','Grupo '+S.grp]);
   const chH=fl.map(([k,l,v])=>`<span class="fchip"><small>${l}</small>${esc(v)}<button type="button" data-rm="${k}" aria-label="Remover filtro ${l}: ${esc(v)}"><i class="ph ph-x" aria-hidden="true"></i></button></span>`).join('')+(fl.length?`<button type="button" class="clr">Limpar tudo</button>`:'');
-  $('#show').innerHTML=`<div class="shl"><strong>Mostrando ${r.length.toLocaleString('pt-BR')} ${r.length===1?'cliente':'clientes'}</strong><span>${esc(label)}</span></div>${chH?`<div class="shc">${chH}</div>`:''}`;
-  const am=$('#actM');am.hidden=!fl.length;am.innerHTML=fl.length?`<span class="lbl">Filtros:</span>`+chH:'';
+  $('#show').innerHTML=`<strong>Mostrando ${r.length.toLocaleString('pt-BR')} ${r.length===1?'cliente':'clientes'}</strong><span>${esc(label)}</span>`;
+  ['#act','#actM'].forEach(id=>{const a=$(id);a.hidden=!fl.length;a.innerHTML=fl.length?`<span class="lbl">Filtros:</span>`+chH:''});
   document.querySelectorAll('.ar').forEach(a=>a.innerHTML=`<i class="ph ph-${S.sort.k===a.dataset.a?(S.sort.dir>0?'caret-up':'caret-down'):'caret-up-down'}" aria-hidden="true"></i>`);
   const none='<tr><td colspan="8"><div class="empty">Nenhum cliente com esses filtros. Limpe a busca ou escolha outra cidade.</div></td></tr>';
   $('#tb').innerHTML=slice.length?slice.map(x=>{const c=rowCells(x);return `<tr data-id="${x.id}"><td>${c.emp}</td><td>${c.st}</td><td>${c.opp}</td><td>${c.why}</td><td class="num">${x.last}${x.lastNote?`<div class="note">${esc(x.lastNote)}</div>`:''}</td><td class="num" title="${x.v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'})}">${fmtV(x.v)}</td><td class="r">${c.btn}</td><td>${c.kb}</td></tr>`}).join(''):none;
@@ -1401,10 +1405,10 @@ function clearF(k){
   if(k==='conc'||k==='all')S.conc=false;
   if(k==='grp'||k==='all')S.grp=null;
   S.page=1;render();
-  const nx=document.querySelector('#show [data-rm], #actM:not([hidden]) [data-rm]');
+  const nx=document.querySelector('.act:not([hidden]) [data-rm]');
   (nx||document.querySelector('#tabs .tab.on, .tabs .tab.on')).focus({preventScroll:true});
 }
-$('#wrap').addEventListener('click',e=>{const r=e.target.closest('.shw [data-rm], .act [data-rm]');if(r)return clearF(r.dataset.rm);if(e.target.closest('.shw .clr, .act .clr'))clearF('all')});
+$('#wrap').addEventListener('click',e=>{const r=e.target.closest('.act [data-rm]');if(r)return clearF(r.dataset.rm);if(e.target.closest('.act .clr'))clearF('all')});
 $('#cities').addEventListener('focusin',e=>{const c=e.target.closest('.city');if(c)c.scrollIntoView({inline:'nearest',block:'nearest'})});
 (()=>{const c=$('#cities');const f=()=>{const m=c.scrollWidth-c.clientWidth-c.scrollLeft;c.style.setProperty('--fl',c.scrollLeft>4?'40px':'0px');c.style.setProperty('--fr',m>4?'56px':'0px')};c.addEventListener('scroll',f,{passive:true});new ResizeObserver(f).observe(c);new MutationObserver(f).observe(c,{childList:true});window.cityFade=f})();
 {const m=$('#main'),mn=document.querySelector('.main');const f=()=>mn.style.setProperty('--sbw',(m.offsetWidth-m.clientWidth)+'px');new ResizeObserver(f).observe(m);f()}
@@ -1428,19 +1432,6 @@ function grpData(x){const r=rngf(x.id*7+3),n=2+Math.floor(r()*4),base=x.n.replac
   const cities=[[x.city,x.uf],['Ribeirão Preto','SP'],['Goiânia','GO'],['Uberlândia','MG'],['Londrina','PR'],['Cuiabá','MT']];
   return Array.from({length:n},(_,k)=>({me:k===0,n:k===0?x.n:base+' FILIAL '+String(k+1).padStart(2,'0'),cnpj:cn(k),c:cities[k%cities.length]}));}
 function closeGrp(ref){const p=document.querySelector('.gpop');if(p)p.remove();const b=document.querySelector('[data-grp][aria-expanded=true]');if(b){b.setAttribute('aria-expanded','false');if(ref&&b.isConnected)b.focus()}}
-function openGrp(btn){
-  if(btn.getAttribute('aria-expanded')==='true'){closeGrp(true);return}
-  closeGrp();closeMenu();
-  const x=ALL.find(a=>a.id===+btn.dataset.grp),g=grpData(x);
-  const d=document.createElement('div');d.className='gpop';d.setAttribute('role','dialog');d.setAttribute('aria-label','CNPJs do grupo empresarial');
-  d.innerHTML=`<h3>Grupo empresarial</h3><div class="gs">${g.length} CNPJs neste grupo</div><ul>${g.map(o=>`<li class="${o.me?'me':''}"><b title="${esc(o.n)}">${esc(o.n)}</b><small><span>${o.cnpj}</span><span>${esc(o.c[0])} <span class="uf">${o.c[1]}</span></span></small></li>`).join('')}</ul><div class="ex">Dados de exemplo</div>`;
-  d.addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation();closeGrp(true)}});
-  document.body.appendChild(d);btn.setAttribute('aria-expanded','true');
-  const r=btn.getBoundingClientRect(),h=d.offsetHeight;
-  d.style.left=Math.max(8,Math.min(r.left-8,innerWidth-d.offsetWidth-8))+'px';
-  d.style.top=(r.bottom+6+h>innerHeight-8?Math.max(8,r.top-6-h):r.bottom+6)+'px';
-  d.tabIndex=-1;d.focus({preventScroll:true});
-}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-grp]');if(b){e.stopPropagation();closeMenu();const x=ALL.find(a=>a.id===+b.dataset.grp);if(!x||!x.gid)return;S.grp=S.grp===x.gid?null:x.gid;S.tab='carteira';S.sit='todos';S.temp=null;S.opp=null;S.conc=false;S.page=1;S.sort={k:'last',dir:-1};render();return}if(!e.target.closest('.gpop'))closeGrp()},true);
 document.addEventListener('scroll',e=>{if(!e.target.closest||!e.target.closest('.gpop'))closeGrp()},true);
 function closeMenu(refocus){
