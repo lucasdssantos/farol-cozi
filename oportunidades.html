@@ -812,9 +812,9 @@ dialog.af[open]{display:flex}
 .af .afm h3,.af .afl{margin:0;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--mute)}
 .af .afw{display:flex;gap:8px;align-items:flex-start;padding:10px 12px;border-radius:var(--r-sm);background:#fef6d8;color:#7c4a03;line-height:1.4}
 .af .afw .ph{font-size:16px;margin-top:1px;flex:none}
-.af .afs{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:var(--s-4);align-items:end}
-.af .afs span{display:block;font-size:12px;color:var(--mute);line-height:1.3;min-height:31px}
-.af .afs b{display:block;margin-top:2px;font-size:15px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+.af .afs{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:var(--s-4);align-items:start}
+.af .afs span{display:block;margin-top:2px;font-size:12px;color:var(--mute);line-height:1.3}
+.af .afs b{display:block;font-size:15px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
 .af .afc{display:flex;align-items:center;gap:6px;color:var(--wine);font-weight:600}
 .af .afc .ph{font-size:15px}
 .af .afe{display:flex;align-items:center;gap:8px;color:var(--mute)}
@@ -1905,7 +1905,7 @@ const REQ=new Set();
     if(!has)m='<div class="afm"><div class="afe"><i class="ph ph-info" aria-hidden="true"></i>Sem dados de mercado para este cliente.</div></div>';
     else{const d=mkData(x);
       m=`<div class="afm"><h3>Dados de mercado</h3>${d.dias<=90?`<div class="afw" role="alert"><i class="ph ph-warning" aria-hidden="true"></i><span>Este cliente segue comprando no mercado (última compra há ${d.dias} ${d.dias===1?'dia':'dias'}). Confirme o motivo antes de afastar.</span></div>`:''}
-      <div class="afs"><div><span>Compras nos últimos 12 meses</span><b>${d.vol.toLocaleString('pt-BR',{style:'currency',currency:'BRL'})}</b></div><div><span>Indústrias fornecedoras</span><b>${d.ind}</b></div><div><span>Última compra no mercado</span><b>${d.lastD.toLocaleDateString('pt-BR')}</b></div></div>
+      <div class="afs"><div><b>${d.vol.toLocaleString('pt-BR',{style:'currency',currency:'BRL'})}</b><span>Compras nos últimos 12 meses</span></div><div><b>${d.ind}</b><span>Indústrias fornecedoras</span></div><div><b>${d.lastD.toLocaleDateString('pt-BR')}</b><span>Última compra no mercado</span></div></div>
       ${x.conc?'<div class="afc"><i class="ph ph-warning" aria-hidden="true"></i>Compra de concorrentes diretos</div>':''}</div>`}
     B.innerHTML=`<p>Ao aprovar, ${pr?'o cliente sai das listagens de prospect.':'o cliente entra na fila de afastamento no ERP (continua visível até o ERP refletir).'}</p>${m}
     <div class="afsec"><div class="afl" id="afLb">Motivo <small>OBRIGATÓRIO</small></div>
