@@ -809,6 +809,7 @@ dialog.af[open]{display:flex}
 .af .afb{padding:0 var(--s-4) var(--s-4);overflow:auto;display:grid;gap:var(--s-3);font-size:13px;color:var(--ink-2)}
 .af .afb p{margin:0}
 .af .afm{border:1px solid var(--line);border-radius:var(--r-sm);padding:var(--s-3);display:grid;gap:var(--s-3);background:var(--paper)}
+.af .afe{display:flex;align-items:center;gap:8px;padding:10px 12px;color:var(--ink-2)}.af .afe .ph{font-size:16px;color:var(--mute)}
 .af .afm h3{margin:0;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--mute)}
 .af .afw{display:flex;gap:8px;align-items:flex-start;padding:10px 12px;border-radius:var(--r-sm);background:#fef3c7;border:1px solid #fde68a;color:#7c4a03;line-height:1.4}
 .af .afw .ph{font-size:16px;margin-top:1px;flex:none}
@@ -1880,11 +1881,13 @@ const REQ=new Set();
     X=x;const pr=x.st==='Prospect';
     $('#afN').textContent=x.n;
     let m='';
-    if(pr){const d=mkData(x);
+    const has=pr||x.id%3===0; // clientes que já compram: parte deles tem dados de mercado
+    if(!has)m='<div class="afm afe"><i class="ph ph-info" aria-hidden="true"></i>Sem dados de mercado para este cliente.</div>';
+    if(has){const d=mkData(x);
       m=`<div class="afm"><h3>Dados de mercado</h3>${d.dias<=90?`<div class="afw" role="alert"><i class="ph ph-warning" aria-hidden="true"></i><span>Este cliente segue comprando no mercado (última compra há ${d.dias} ${d.dias===1?'dia':'dias'}). Confirme o motivo antes de afastar.</span></div>`:''}
       <div class="afs"><div><span>Compras nos últimos 12 meses</span><b>${d.vol.toLocaleString('pt-BR',{style:'currency',currency:'BRL'})}</b></div><div><span>Indústrias fornecedoras</span><b>${d.ind}</b></div><div><span>Última compra no mercado</span><b>${d.lastD.toLocaleDateString('pt-BR')}</b></div></div>
       ${x.conc?'<div class="afc"><i class="ph ph-warning" aria-hidden="true"></i>Compra de concorrentes diretos</div>':''}</div>`}
-    B.innerHTML=`<p>Ao aprovar, ${pr?'o cliente sai das listagens de prospect.':'o cliente sai das listas de ação.'}</p>${m}
+    B.innerHTML=`<p>Ao aprovar, ${pr?'o cliente sai das listagens de prospect.':'o cliente entra na fila de afastamento no ERP (continua visível até o ERP refletir).'}</p>${m}
     <label class="afl" for="afM">Motivo <small>obrigatório</small></label>
     <div class="afq" role="group" aria-label="Motivos mais comuns">${MOT.map(t=>`<button type="button" aria-pressed="false">${t}</button>`).join('')}</div>
     <textarea id="afM" rows="3" maxlength="400" placeholder="Descreva o motivo do afastamento" aria-describedby="afH"></textarea>
