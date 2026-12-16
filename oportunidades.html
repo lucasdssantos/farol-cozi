@@ -2661,7 +2661,7 @@ const REQ=new Set();
     const t=grab(el);if(!t)return;
     const norm=x=>x.replace(/\s+/g,' ').trim().toLowerCase();
     if(!el.closest('.side.rail')&&norm(t)===norm(el.textContent||'')&&![el,...el.querySelectorAll('*')].some(n=>n.scrollWidth>n.clientWidth+1))return; // já está legível na tela: sem tooltip
-    if(el.closest('.side:not(.rail)')&&!el.matches('.sair'))return; // menu aberto: o rótulo já está visível (o Sair é só ícone)
+    if(el.closest('.side:not(.rail)')&&!el.matches('.sair,.sbtn'))return; // menu aberto: o rótulo já está visível (Sair e o botão de recolher são só ícone)
     if(cur===el&&tip.classList.contains('on'))return;
     hide();cur=el;
     timer=setTimeout(()=>{raise(tip);tip.textContent=t;tip.classList.toggle('long',t.length>60);tip.classList.toggle('def',el.dataset.tipk==='def'||t.length>45);place(el);tip.classList.add('on')},delay);
