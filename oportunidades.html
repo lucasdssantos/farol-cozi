@@ -2848,7 +2848,7 @@ document.addEventListener('mouseleave',e=>{if(e.target.classList&&e.target.class
   }
   /* mostra "Ver mais" só quando o texto realmente passa de duas linhas */
   function measure(){
-    document.querySelectorAll('#adBody .ad-tx').forEach(t=>{const p=t.querySelector('p'),b=t.querySelector('.ad-more'),open=t.classList.contains('open');if(!b)return;b.hidden=!(open||p.scrollHeight>p.clientHeight+1)});
+    document.querySelectorAll('#adBody .ad-tx').forEach(t=>{const p=t.querySelector('p'),b=t.querySelector('.ad-more'),open=t.classList.contains('open');if(!b)return;if(open)t.classList.remove('open');const cut=p.scrollHeight>p.clientHeight+1;if(open)t.classList.add('open');b.hidden=!cut});
   }
   new ResizeObserver(()=>measure()).observe(document.getElementById('adBody'));
 
