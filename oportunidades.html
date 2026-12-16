@@ -1166,6 +1166,10 @@ body.inadm .top .search,body.inadm #rotaTop{display:none}
 .adm .bar{margin-bottom:var(--s-2)}
 .ad-sub{margin:0 0 var(--s-3);font-size:13px;line-height:1.45;color:var(--mute);max-width:110ch}
 .ad-sub strong{color:var(--ink-2);font-weight:600}
+.ad-warn{display:flex;gap:12px;align-items:flex-start;margin:0 0 var(--s-3);padding:12px 16px;border:1px solid #f1dfa3;border-radius:var(--r-md);background:#fef6d8;color:#7c4a03}
+.ad-warn>.ph{font-size:20px;flex:none;color:#b05a00;margin-top:1px}
+.ad-warn strong{display:block;font-size:15px;line-height:20px;font-weight:600;letter-spacing:-.15px;margin-bottom:2px;color:#7c4a03}
+.ad-warn span{display:block;font-size:13px;line-height:1.45}
 .ad-card{container-type:inline-size}
 .adm .filt{gap:var(--s-2) var(--s-3)}
 .adm .filt .search{flex:0 1 320px;min-width:200px}
@@ -1368,7 +1372,7 @@ dialog.ad-dlg{width:min(520px,calc(100% - 32px))}
         <div class="tabs" id="adTabs" role="group" aria-label="Etapa do afastamento"></div>
         <div class="acts"><button class="btn" id="adExp" type="button"><i class="ph ph-table" aria-hidden="true"></i>Exportar Excel</button></div>
       </div>
-      <p class="ad-sub" id="adSub"></p>
+      <div class="ad-sub" id="adSub"></div>
       <section class="tbl ad-card" aria-label="Solicitações">
         <div class="filt" id="adFilt">
           <div class="search"><i class="ph ph-magnifying-glass" aria-hidden="true"></i><input id="adQ" name="adq" type="search" placeholder="CNPJ, razão social ou cidade" aria-label="Buscar solicitação" autocomplete="off" spellcheck="false"><button type="button" class="sclr" id="adQc" aria-label="Limpar busca" hidden><i class="ph ph-x" aria-hidden="true"></i></button></div>
@@ -2757,7 +2761,8 @@ document.addEventListener('mouseleave',e=>{if(e.target.classList&&e.target.class
   const SUB={
     pend:()=>'Solicitações dos consultores que aguardam a sua decisão. Confira o motivo e a situação comercial do cliente antes de aprovar ou rejeitar.',
     fila:()=>{const l=R.filter(x=>x.s==='fila'),m=l.length?Math.max(...l.map(x=>ago(x.d))):0,n=l.filter(x=>ago(x.d)>=90).length;
-      return `<strong>Aprovado não significa afastado.</strong> O cliente continua visível até o ERP registrar o afastamento e, então, sai desta lista sozinho.${l.length?` Espera mais longa: ${m} dias${n?`. ${n} ${n===1?'aguarda':'aguardam'} há mais de 90`:''}.`:''}`},
+      if(!l.length)return '<strong>Aprovado não significa afastado.</strong> O cliente continua visível até o ERP registrar o afastamento e, então, sai desta lista sozinho.';
+      return `<i class="ph ph-warning" aria-hidden="true"></i><div><strong>${l.length} ${l.length===1?'afastamento aguardando':'afastamentos aguardando'} execução no ERP</strong><span>O mais antigo foi aprovado há ${m} ${m===1?'dia':'dias'}${n?`, e ${n} ${n===1?'aguarda':'aguardam'} há mais de 90 dias`:''}. Aprovado não significa afastado: cada cliente sai daqui sozinho quando o ERP registrar o afastamento.</span></div>`},
     hist:()=>'Solicitações que já tiveram uma decisão, com o motivo do consultor e a observação registrada.'
   };
   const base=t=>R.filter(x=>x.s===t);
@@ -2802,7 +2807,7 @@ document.addEventListener('mouseleave',e=>{if(e.target.classList&&e.target.class
     tb.innerHTML=TABS.map(([k,l])=>`<button type="button" class="tab ${S.tab===k?'on':''}" aria-pressed="${S.tab===k}" data-t="${k}">${l} <small>${c[k]}</small></button>`).join('');
     const nb=document.getElementById('navAfB');
     if(nb){nb.textContent=c.pend;nb.dataset.w=String(c.pend).length>2?'3':'';nb.hidden=!c.pend;const a=nb.closest('[data-view]');if(a)a.setAttribute('aria-label','Afastamentos'+(c.pend?`, ${c.pend} pendente${c.pend>1?'s':''}`:''))}
-    document.getElementById('adSub').innerHTML=SUB[S.tab]();
+    {const sb=document.getElementById('adSub'),h=SUB[S.tab]();sb.innerHTML=h;const w=S.tab==='fila'&&h.startsWith('<i');sb.className=w?'ad-warn':'ad-sub';if(w)sb.setAttribute('role','status');else sb.removeAttribute('role')}
     document.getElementById('adm').classList.toggle('p',S.tab==='pend');
     /* filtros do topo */
     const pills=S.tab==='hist'?[['todos','Todos'],['Aprovado','Aprovados'],['Rejeitado','Rejeitados'],['Readmitido','Readmitidos']]:[['todos','Todos'],['Inativo','Inativos'],['Ativo','Ativos'],['Prospect','Prospects']];
