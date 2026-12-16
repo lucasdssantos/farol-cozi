@@ -1162,7 +1162,8 @@ th .ar .ph,th button .ph{font-size:14px;vertical-align:-.2em}
 body.inadm .top .ttl{display:flex}
 body.inadm .top .search,body.inadm #rotaTop{display:none}
 .scroll[hidden]{display:none}
-.adm .bar{margin-bottom:var(--s-2)}
+.adm .bar{margin-bottom:var(--s-3)}
+.ad-sub:empty{display:none}
 .ad-sub{margin:0 0 var(--s-3);font-size:13px;line-height:1.45;color:var(--mute);max-width:110ch}
 .ad-sub strong{color:var(--ink-2);font-weight:600}
 .ad-warn{display:flex;gap:10px;align-items:center;margin:0 0 var(--s-3);padding:10px 16px;border:1px solid #f1dfa3;border-radius:var(--r-ctl);background:#fef6d8;color:#7c4a03;font-size:13px;line-height:20px;white-space:nowrap}
@@ -2759,11 +2760,11 @@ document.addEventListener('mouseleave',e=>{if(e.target.classList&&e.target.class
     fila:[['old','Aprovadas há mais tempo'],['new','Aprovadas mais recentemente'],['cli','Cliente (A a Z)']],
     hist:[['new','Mais recentes primeiro'],['old','Mais antigas primeiro'],['cli','Cliente (A a Z)']]};
   const SUB={
-    pend:()=>'Solicitações dos consultores que aguardam a sua decisão. Confira o motivo e a situação comercial do cliente antes de aprovar ou rejeitar.',
+    pend:()=>'',
     fila:()=>{const l=R.filter(x=>x.s==='fila'),m=l.length?Math.max(...l.map(x=>ago(x.d))):0,n=l.filter(x=>ago(x.d)>=90).length;
       if(!l.length)return '<strong>Aprovado não significa afastado.</strong> O cliente continua visível até o ERP registrar o afastamento e, então, sai desta lista sozinho.';
       return `<i class="ph ph-warning" aria-hidden="true"></i><div><strong>${l.length} na fila do ERP (mais antigo há ${m} ${m===1?'dia':'dias'}${n?` e ${n} há mais de 90 dias`:''}).</strong> ${l.length===1?'Sai':'Saem'} dessa tela automaticamente quando o registro for concluído.</div>`},
-    hist:()=>'Solicitações que já tiveram uma decisão, com o motivo do consultor e a observação registrada.'
+    hist:()=>''
   };
   const base=t=>R.filter(x=>x.s===t);
   const cnt=()=>({pend:base('pend').length,fila:base('fila').length,hist:base('hist').length});
