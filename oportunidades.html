@@ -1166,10 +1166,11 @@ body.inadm .top .search,body.inadm #rotaTop{display:none}
 .adm .bar{margin-bottom:var(--s-2)}
 .ad-sub{margin:0 0 var(--s-3);font-size:13px;line-height:1.45;color:var(--mute);max-width:110ch}
 .ad-sub strong{color:var(--ink-2);font-weight:600}
-.ad-warn{display:flex;gap:12px;align-items:flex-start;margin:0 0 var(--s-3);padding:12px 16px;border:1px solid #f1dfa3;border-radius:var(--r-md);background:#fef6d8;color:#7c4a03}
-.ad-warn>.ph{font-size:20px;flex:none;color:#b05a00;margin-top:1px}
-.ad-warn strong{display:block;font-size:15px;line-height:20px;font-weight:600;letter-spacing:-.15px;margin-bottom:2px;color:#7c4a03}
-.ad-warn span{display:block;font-size:13px;line-height:1.45}
+.ad-warn{display:flex;gap:10px;align-items:center;margin:0 0 var(--s-3);padding:10px 16px;border:1px solid #f1dfa3;border-radius:var(--r-md);background:#fef6d8;color:#7c4a03;font-size:13px;line-height:20px;white-space:nowrap}
+.ad-warn>.ph{font-size:18px;flex:none;color:#b05a00}
+.ad-warn>div{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.ad-warn strong{font-weight:700;color:#7c4a03}
+@media (max-width:900px){.ad-warn{align-items:flex-start;white-space:normal}.ad-warn>.ph{margin-top:1px}.ad-warn>div{overflow:visible}}
 .ad-card{container-type:inline-size}
 .adm .filt{gap:var(--s-2) var(--s-3)}
 .adm .filt .search{flex:0 1 320px;min-width:200px}
@@ -2762,7 +2763,7 @@ document.addEventListener('mouseleave',e=>{if(e.target.classList&&e.target.class
     pend:()=>'Solicitações dos consultores que aguardam a sua decisão. Confira o motivo e a situação comercial do cliente antes de aprovar ou rejeitar.',
     fila:()=>{const l=R.filter(x=>x.s==='fila'),m=l.length?Math.max(...l.map(x=>ago(x.d))):0,n=l.filter(x=>ago(x.d)>=90).length;
       if(!l.length)return '<strong>Aprovado não significa afastado.</strong> O cliente continua visível até o ERP registrar o afastamento e, então, sai desta lista sozinho.';
-      return `<i class="ph ph-warning" aria-hidden="true"></i><div><strong>${l.length} ${l.length===1?'afastamento aguardando':'afastamentos aguardando'} execução no ERP</strong><span>O mais antigo foi aprovado há ${m} ${m===1?'dia':'dias'}${n?`, e ${n} ${n===1?'aguarda':'aguardam'} há mais de 90 dias`:''}. Aprovado não significa afastado: cada cliente sai daqui sozinho quando o ERP registrar o afastamento.</span></div>`},
+      return `<i class="ph ph-warning" aria-hidden="true"></i><div><strong>${l.length} na fila do ERP (mais antigo há ${m} ${m===1?'dia':'dias'}${n?` e ${n} há mais de 90 dias`:''}).</strong> ${l.length===1?'Sai':'Saem'} daqui automaticamente quando o registro for concluído.</div>`},
     hist:()=>'Solicitações que já tiveram uma decisão, com o motivo do consultor e a observação registrada.'
   };
   const base=t=>R.filter(x=>x.s===t);
