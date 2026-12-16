@@ -2763,7 +2763,7 @@ document.addEventListener('mouseleave',e=>{if(e.target.classList&&e.target.class
     pend:()=>'',
     fila:()=>{const l=R.filter(x=>x.s==='fila'),m=l.length?Math.max(...l.map(x=>ago(x.d))):0,n=l.filter(x=>ago(x.d)>=90).length;
       if(!l.length)return '<strong>Aprovado não significa afastado.</strong> O cliente continua visível até o ERP registrar o afastamento e, então, sai desta lista sozinho.';
-      return `<i class="ph ph-warning" aria-hidden="true"></i><div><strong>${l.length} na fila do ERP (mais antigo há ${m} ${m===1?'dia':'dias'}${n?` e ${n} há mais de 90 dias`:''}).</strong> ${l.length===1?'Sai':'Saem'} dessa tela automaticamente quando o registro for concluído.</div>`},
+      return `<i class="ph ph-warning" aria-hidden="true"></i><div><strong>${l.length} na fila do ERP (mais antigo há ${m} ${m===1?'dia':'dias'}${n?` e ${n} há mais de 90 dias`:''}).</strong> ${l.length===1?'Sai':'Saem'} dessa tela automaticamente quando o registro no ERP for concluído.</div>`},
     hist:()=>''
   };
   const base=t=>R.filter(x=>x.s===t);
