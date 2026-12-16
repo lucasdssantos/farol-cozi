@@ -29,6 +29,7 @@ Estado em 15/12/2026. Leia junto com `CONTEXTO-FAROL.md` (visão geral do produt
 - Layout desktop-first: validar em 1366×768 e 1440×900, sem quebra a partir de 1280×720.
 - Vermelho é erro/alerta/ação principal da marca, não decoração (nem gráfico todo vermelho, nem asterisco). Verde bom, laranja meio-termo.
 - **Tooltips rápidas em todo o sistema (regra)**: espera de 70 ms (`TIP_DELAY`) e troca instantânea entre tooltips vizinhas (<500 ms). Nunca voltar a 350 ms.
+- **Cabeçalho (regra)**: título da página sem ícone; o conteúdo do cabeçalho alinha com as margens do conteúdo (esquerda e direita). A largura da barra de rolagem (`--sbw`) é medida na área visível (`#main` ou `#admMain`); telas novas devem ser incluídas em `sbwUpdate`.
 - Sem tooltip que repete texto visível, sem dropdown nem scrollbar nativos (tudo customizado com o visual do sistema, com busca nos dropdowns longos).
 - Gamificação da tela de rota foi **recusada**.
 - Tokens (`:root`): `--bg:#faf5ee --paper:#fffaf4 --card:#fffefc --ink:#2a1f1b --ink-2:#55453f --mute:#6f6159 --line:#eadfd4 --line-strong:#dccdbf --muted-bg:#f8eee2 --red:#dc2626 --red-soft --red-line --wine:#7f1d1d --green:#15803d --on-accent:#fff`, `--r-sm/--r-md/--r-ctl`, `--s-1..--s-5`. O visual dos cards segue o protótipo `cards-dashboard-v2` aplicado ao design system (usuário sentia tudo "frio e quadrado" e pediu cantos mais arredondados e calor).

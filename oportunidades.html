@@ -1159,7 +1159,6 @@ th .ar .ph,th button .ph{font-size:14px;vertical-align:-.2em}
 /* ---------- tela Afastamentos (administrador) ---------- */
 .top .ttl{display:none;align-items:center;gap:10px;min-width:0}
 .top .ttl h1{margin:0;font-size:17px;font-weight:700;line-height:1.2}
-.top .ttl i{font-size:19px;color:var(--wine)}
 body.inadm .top .ttl{display:flex}
 body.inadm .top .search,body.inadm #rotaTop{display:none}
 .scroll[hidden]{display:none}
@@ -1293,7 +1292,7 @@ dialog.ad-dlg{width:min(520px,calc(100% - 32px))}
   <div class="main">
     <header class="top">
       <button class="ico-btn" id="menuBtn" data-fb="Menu" aria-label="Recolher menu" aria-controls="side" aria-expanded="true" title="Recolher menu"><i class="ph ph-panel-left-open" aria-hidden="true"></i></button>
-      <div class="ttl"><i class="ph ph-calendar-x" aria-hidden="true"></i><h1 id="ttlT">Afastamentos</h1></div>
+      <div class="ttl"><h1 id="ttlT">Afastamentos</h1></div>
       <div class="search">
         <i class="ph ph-magnifying-glass" aria-hidden="true"></i>
         <input id="q" name="q" type="search" placeholder="Cidade, CNPJ, nome ou código…" aria-label="Buscar cliente" autocomplete="off" spellcheck="false">
@@ -1735,7 +1734,7 @@ function clearF(k){
 $('#wrap').addEventListener('click',e=>{const r=e.target.closest('.act [data-rm]');if(r)return clearF(r.dataset.rm);if(e.target.closest('.act .clr'))clearF('all')});
 $('#cities').addEventListener('focusin',e=>{const c=e.target.closest('.city');if(c)c.scrollIntoView({inline:'nearest',block:'nearest'})});
 (()=>{const c=$('#cities');const f=()=>{const m=c.scrollWidth-c.clientWidth-c.scrollLeft;c.style.setProperty('--fl',c.scrollLeft>4?'40px':'0px');c.style.setProperty('--fr',m>4?'56px':'0px')};c.addEventListener('scroll',f,{passive:true});new ResizeObserver(f).observe(c);new MutationObserver(f).observe(c,{childList:true});window.cityFade=f})();
-{const m=$('#main'),mn=document.querySelector('.main');const f=()=>mn.style.setProperty('--sbw',(m.offsetWidth-m.clientWidth)+'px');new ResizeObserver(f).observe(m);f()}
+{const mn=document.querySelector('.main'),ms=[$('#main'),$('#admMain')];const f=()=>{const m=ms.find(e=>e&&!e.hidden)||ms[0];mn.style.setProperty('--sbw',(m.offsetWidth-m.clientWidth)+'px')};const ro=new ResizeObserver(f);ms.forEach(e=>e&&ro.observe(e));window.sbwUpdate=f;f()}
 $('#ondeT').addEventListener('click',()=>{const p=$('#onde');p.classList.toggle('collapsed');try{localStorage.setItem('farol-onde',p.classList.contains('collapsed')?'closed':'open')}catch(e){}$('#ondeT').setAttribute('aria-expanded',!p.classList.contains('collapsed'))});
 document.querySelectorAll('th [data-s]').forEach(b=>b.addEventListener('click',()=>{
   const k=b.dataset.s; S.sort=S.sort.k===k?{k,dir:-S.sort.dir}:{k,dir:k==='n'?1:-1};render()}));
@@ -2857,7 +2856,7 @@ document.addEventListener('mouseleave',e=>{if(e.target.classList&&e.target.class
   window.afGo=(v,focus)=>{
     const af=v==='af';
     if(af&&document.getElementById('rview')&&!document.getElementById('rview').hidden)rCloseView();
-    mainEl.hidden=af;admEl.hidden=!af;document.body.classList.toggle('inadm',af);
+    mainEl.hidden=af;admEl.hidden=!af;document.body.classList.toggle('inadm',af);window.sbwUpdate&&window.sbwUpdate();
     document.querySelectorAll('.side [data-view]').forEach(a=>{const on=a.dataset.view===v;a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
     try{history.replaceState(null,'',af?'#afastamentos':'#oportunidades')}catch(_){}
     if(af){
